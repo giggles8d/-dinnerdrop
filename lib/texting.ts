@@ -29,6 +29,7 @@ import { reorderAsked, reorderCartReply } from '@/lib/reorder'
 import { sendFamilyText } from '@/lib/send-window'
 // Nov 22 2026 review: texts link to the no-sign-in list, not the signed-in /grocery-list page.
 import { listUrl } from '@/lib/list-link'
+import { itemsForFamily } from '@/lib/followup'
 import { keepInBudget } from '@/lib/budget'
 import { needsConfirmation, activeNeeds, applyNeeds, NEEDS_TIMING_ASK, type MemberNeed } from '@/lib/member-needs'
 
@@ -693,8 +694,21 @@ export async function handleInbound(admin: SupabaseClient, from: string, body: s
     case 'list': {
       if (!owner) break
       const { data: items } = await admin.from('list_items').select('name, quantity, unit, have, checked').eq('user_id', owner.id).eq('week_start', plan?.week_start ?? mondayOf(new Date())).is('ordered_at', null).order('category')
+      const lineOf = (i: { name: string; quantity?: string | null; unit?: string | null }) => `• ${i.name}${i.quantity ? ` (${i.quantity} ${i.unit ?? ''})`.replace(/\s+\)/, ')') : ''}`
+      const listReply = (need: Array<{ name: string; quantity?: string | null; unit?: string | null }>, tail = '') =>
+        `Grocery list (${need.length}):\n${need.slice(0, 30).map(lineOf).join('\n')}${need.length > 30 ? `\n…and ${need.length - 30} more` : ''}${tail}`
+      // Rows exist once the family has opened the list page. Before that (a new family texting LIST on day one —
+      // Naiyah, Nov 28 2026, told "the list is empty" twice while her first week had 5 dinners), the plan's own
+      // groceries are the list (lib/followup itemsForFamily), with the no-sign-in link that builds the real one.
+      if (!items?.length && plan?.meals.length) {
+        const { items: planItems } = await itemsForFamily(admin, owner.id)
+        if (planItems.length) return { reply: listReply(planItems, `\nOpen or edit it (no sign-in): ${listUrl(owner.id)}`), handled: true, member: m }
+      }
       const need = (items ?? []).filter((i) => !i.have && !i.checked)
-      return { reply: need.length ? `Grocery list (${need.length}):\n${need.slice(0, 30).map((i) => `• ${i.name}${i.quantity ? ` (${i.quantity} ${i.unit ?? ''})`.replace(/\s+\)/, ')') : ''}`).join('\n')}${need.length > 30 ? `\n…and ${need.length - 30} more` : ''}` : `The list is empty right now. Text ADD + anything to put it on.`, handled: true, member: m }
+      if (need.length) return { reply: listReply(need), handled: true, member: m }
+      // Everything on this week's list is ticked off or ordered: say so instead of calling the list empty.
+      if (items?.length) return { reply: `Everything on this week's list is checked off. Text ADD + anything to put more on it.`, handled: true, member: m }
+      return { reply: `The list is empty right now. Text ADD + anything to put it on.`, handled: true, member: m }
     }
     case 'allgood':
     case 'none':
