@@ -1,0 +1,30 @@
+{
+ "hook": "25-MINUTE DINNER",
+ "hook2": "About $10 for four",
+ "title": "Veggie Fried Rice",
+ "slug": "vegetable-fried-rice-with-egg-42ui",
+ "ingredients": [
+  "4 cups cold cooked rice",
+  "4 eggs + 2 cups peas & carrots",
+  "Green onions + 3 garlic cloves",
+  "Soy sauce, sesame oil, oil"
+ ],
+ "steps": [
+  "Scramble the eggs\nuntil just set,\nthen set aside",
+  "Stir-fry veggies 2 min,\npress in the rice,\nlet it crisp",
+  "Soy sauce +\nsesame oil, eggs back in,\ntop with green onion"
+ ],
+ "out": "2026-11-29_RecipeShort_VeggieFriedRice.mp4",
+ "speed": 1.12,
+ "end_lines": ["14 days of Family free. No card.", "We don't deliver food. We plan it."],
+ "vo": [
+  "Got leftover rice? Dinner is ready in twenty-five minutes.",
+  "Tonight: vegetable fried rice with egg.",
+  "You need cold cooked rice, four eggs, frozen peas and carrots, green onions, garlic, soy sauce and sesame oil.",
+  "Scramble the eggs in a hot pan until they're just set, then move them to a plate.",
+  "Stir-fry the peas, carrots, garlic and green onions for two minutes. Then press the rice into the pan and let it crisp.",
+  "Add the soy sauce and sesame oil, toss the eggs back in, and top it all with green onions.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ]
+}

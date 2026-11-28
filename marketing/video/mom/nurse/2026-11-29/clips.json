@@ -1,0 +1,11 @@
+{
+ "element": "04f41778-2a13-4136-afa8-86af51c849d6 (DinnerDrop-NurseMom-v2)",
+ "voice": "Hallie preset 10274bf1-fb93-554f-b59f-d620a920fd36 (voice_change on every clip)",
+ "model": "veo3_1 basic (credits 250 < 400); all 4 clips back in ~2 min, clean first take",
+ "start_frames": {"c1-c3": "f07c255d-9599-46dd-a12b-1303e1df0903 (kitchen table, homework; take 14e9a4ae had a brand tab on the fleece, ea52d8f8 unused)", "c4": "7b1b1762-cc3d-4c51-b480-3f04b51614a0 (reused Ep 6 table frame)"},
+ "video_jobs": {"c1": "56f8ec6e-3eea-4d1c-a96f-69a0b8c2413a", "c2": "9f7448cf-1b5f-4c7c-ac98-b0a0c1e3fc8e", "c3": "be5e00f2-7065-4143-a8d6-918de3864e9b", "c4": "120e8089-6a4c-49c8-be39-2282ca706ec5"},
+ "voice_changed": {"c1": "1aefe837-d377-4b14-9d5a-6843cce8c701", "c2": "19a15759-85f1-4a73-829d-7c9021bec969", "c3": "1f68b979-467b-4e76-b323-9f730b048300", "c4": "9a26ba45-16db-4406-80ae-215fb2bf9e95"},
+ "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/439ed5ef-2885-4829-950a-131b4985a04c.mp4",
+ "status": "SCHEDULED 2026-11-29 4:30 PM ET on TikTok, YouTube Shorts, Facebook Reels via Publer (by Claude, 11-28)",
+ "build": "python3 mom/build_mom.py mom/nurse/2026-11-29"
+}

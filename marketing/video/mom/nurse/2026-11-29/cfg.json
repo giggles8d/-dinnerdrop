@@ -1,0 +1,21 @@
+{
+ "out": "2026-11-29_NurseMom_Ep8_DinnerVote.mp4",
+ "ai_banner": false,
+ "end_ai_line": false,
+ "hook_text": ["ER nurse vs. the dinner vote"],
+ "bubbles": {
+  "c1.mp4": [["tacos??", 3.2, "in"], ["NOT tacos", 3.9, "in"], ["pasta pls", 4.6, "in"]],
+  "c2.mp4": [["Reply the numbers you want", 1.2, "out", 4.4], ["1 4 5", 2.2, "in", 4.4], ["3 4 5", 2.8, "in", 4.4]]
+ },
+ "app_over": {
+  "c2.mp4": {"face": 1.0, "segs": [[54, 62, "They vote by text. No app."]]},
+  "c3.mp4": {"face": 1.4, "segs": [[110, 122, "The winners. One grocery list."], [136, 152, "To your cart, one tap"]]}
+ },
+ "app_after": 0,
+ "app": [],
+ "cta_y": [1180, 1290],
+ "end_seconds": 1.8,
+ "clip_end": {"c1.mp4": 6.5},
+ "end": ["Kids vote. You cook.", "14 days of Family free. No card.", "dinnerdrop.app/go/nurse"],
+ "end_note": "We don't deliver food. We plan it."
+}
