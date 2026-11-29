@@ -265,7 +265,15 @@ export type Parsed =
   | { kind: 'suggest'; items: string[] }
   | { kind: 'save_recipe'; text: string }
   | { kind: 'text_only' }
+  | { kind: 'reaction'; tone: 'up' | 'down' }
   | { kind: 'unknown' }
+
+/**
+ * An iMessage tapback arrives as text: `Loved “<our text>”`, `Liked “…”`, `Disliked “…”`, `Laughed at “…”`,
+ * `Emphasized “…”`, `Questioned “…”` (Naiyah, Nov 28 2026: her Loved on the first-plan text got the help menu).
+ * A thumbs-up is not a question, so it gets no reply; a thumbs-down or ? on a menu gets the swap hint.
+ */
+export const REACTION_RE = /^(Loved|Liked|Disliked|Laughed at|Emphasized|Questioned|Reacted [^“"]{1,20} to)\s+[“"][\s\S]*[”"]\s*$/
 
 /** "save this: kielbasa and pierogies", "our recipe - …", "family recipe: …" → the family's own dinner, saved to favorites. */
 export const SAVE_RECIPE_RE = /^(?:save(?: this| that| it| our| my)?(?: recipe| dinner)?|our recipe|my recipe|family recipe|add (?:a |our |my )?recipe|new recipe)\s*[:\-–]?\s+([\s\S]+)$/i
@@ -275,6 +283,8 @@ export function parseInbound(raw: string): Parsed {
   const u = t.toUpperCase()
   // Whole-message commands only: "no i want that again" or "ok add milk" are sentences for the AI step, not NONE / YES.
   const end = String.raw`[\s.!?]*$`
+  const reaction = t.match(REACTION_RE)
+  if (reaction) return { kind: 'reaction', tone: /^(Disliked|Questioned)/.test(reaction[1]) ? 'down' : 'up' }
   if (new RegExp(`^(YES|Y|JOIN|YEP|YEAH|SURE|OK|OKAY)(\\s+(PLEASE|THANKS|THANK YOU))?${end}`).test(u)) return { kind: 'optin' }
   if (/^(STOP|STOPALL|UNSUBSCRIBE|CANCEL|END|QUIT)\b/.test(u)) return { kind: 'stop' }
   // Plain-English opt-outs (Nov 17 2026: "I'm not interested anymore" / "Take me off on your schedule" were answered, not honored).
@@ -481,6 +491,12 @@ export async function handleInbound(admin: SupabaseClient, from: string, body: s
   await admin.from('sms_messages').insert({ household_id: m.household_id, member_id: m.id, direction: 'in', from_number: phone, body, intent, twilio_sid: sid })
 
   if (dinnerNo) return { reply: 'No problem. 👍', handled: true, member: m }
+  // A tapback is not a question: a Loved/Liked gets no reply (an empty reply sends nothing); a Disliked/Questioned
+  // on a menu or ballot gets the one-line hint for changing it.
+  if (parsed.kind === 'reaction') {
+    if (parsed.tone === 'up') return { reply: '', handled: true, member: m }
+    return { reply: round ? `Not a fan? Reply the numbers of the dinners you DO want, e.g. "1 3 5".` : `Not a fan? Reply SWAP + its number (like SWAP 2) to change a dinner.`, handled: true, member: m }
+  }
   const owner = await ownerForHousehold(admin, m.household_id)
   const rawFirst = (owner?.full_name || '').trim().split(' ')[0]
   const family = rawFirst ? rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1) : 'your family'
