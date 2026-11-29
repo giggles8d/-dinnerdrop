@@ -1,0 +1,31 @@
+{
+ "hook": "30-MINUTE DINNER",
+ "hook2": "One pot, about $17 for six",
+ "title": "Broccoli Mac & Cheese",
+ "slug": "creamy-broccoli-mac-and-cheese-9cpa",
+ "ingredients": [
+  "1 lb elbow macaroni",
+  "4 cups veggie broth + water",
+  "2 cups small broccoli florets",
+  "Cream, milk, butter",
+  "3 cups shredded cheddar"
+ ],
+ "steps": [
+  "Boil the macaroni\nin the broth + water,\nstir often, 8 min",
+  "Add broccoli,\n3-4 min more\nuntil tender",
+  "Heat down: cream,\nmilk, butter, then\ncheddar a handful at a time"
+ ],
+ "out": "2026-11-30_RecipeShort_BroccoliMac.mp4",
+ "speed": 1.12,
+ "end_lines": ["14 days of Family free. No card.", "We don't deliver food. We plan it."],
+ "vo": [
+  "Mac and cheese with a sneaky vegetable. One pot, thirty minutes.",
+  "Tonight: creamy broccoli mac and cheese.",
+  "You need elbow macaroni, vegetable broth, broccoli, heavy cream, milk, butter, shredded cheddar and garlic powder.",
+  "Boil the macaroni right in the broth, with a cup of water and some garlic powder. Stir often for eight minutes.",
+  "Add small broccoli florets and cook three or four minutes more, until the pasta is tender and most of the liquid is gone.",
+  "Turn the heat down. Stir in the cream, milk and butter, then the cheddar, a handful at a time, until it's creamy.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ]
+}
