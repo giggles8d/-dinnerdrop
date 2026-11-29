@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
+import { adminClient } from '@/lib/admin-client'
 import { creditReferrals } from '@/lib/referrals'
 import { runOrderFollowups } from '@/lib/order-followup'
 import { runWeeklyReport } from '@/lib/weekly-report'
@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
   if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
-  const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
+  const admin = adminClient()  // no-store reads (lib/admin-client, Nov 29 2026)
   const now = new Date()
   const out: Record<string, unknown> = {}
   // The Sunday Drop (lib/sunday-drop) sends from runDailyReminders (planning day) and the texting poll's Sunday sweep.

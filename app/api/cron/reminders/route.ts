@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
+import { adminClient } from '@/lib/admin-client'
 import { runDailyReminders } from '@/lib/reminders'
 import { runTextingDay } from '@/lib/texting'
 import { runShopDayNudges } from '@/lib/shop-day'
@@ -21,7 +21,9 @@ export async function GET(request: NextRequest) {
   if (request.headers.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
-  const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
+  // Nov 29 2026: every read in this run skips the fetch cache (lib/admin-client) — the Sunday catch-up planned 81
+  // families a second week and vote closes inserted duplicate plan rows off a cached "no plan yet".
+  const admin = adminClient()
   const now = new Date()
   const out: Record<string, unknown> = {}
   try { out.reminders = await runDailyReminders(admin, now) } catch (e) { out.reminders = { error: String(e) } }
