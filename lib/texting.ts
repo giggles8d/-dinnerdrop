@@ -116,6 +116,25 @@ export async function latestPlan(admin: SupabaseClient, userId: string): Promise
   return data ? { id: data.id, week_start: data.week_start, meals: (data.meals as Meal[]) ?? [] } : null
 }
 
+/**
+ * The plan's own grocery list (meal_plans.grocery_list, built once per plan), for a LIST text sent before the
+ * list page has turned it into list_items rows. null = the list is not built yet ({} or missing); pantry trace
+ * amounts stay off, like the page's "You probably have" section.
+ */
+export async function planListItems(admin: SupabaseClient, planId: string): Promise<Array<{ name: string; quantity: string | null; unit: string | null }> | null> {
+  const { data } = await admin.from('meal_plans').select('grocery_list').eq('id', planId).maybeSingle()
+  const list = (data?.grocery_list ?? null) as Record<string, Array<{ name?: string; quantity?: string; unit?: string; pantry?: boolean }>> | null
+  if (!list || typeof list !== 'object' || !Object.keys(list).length) return null
+  const out: Array<{ name: string; quantity: string | null; unit: string | null }> = []
+  for (const category of Object.keys(list)) {
+    for (const item of Array.isArray(list[category]) ? list[category] : []) {
+      if (!item?.name || item.pantry === true) continue
+      out.push({ name: item.name, quantity: item.quantity ?? null, unit: item.unit ?? null })
+    }
+  }
+  return out
+}
+
 const DAY_INDEX: Record<string, number> = { mon: 0, tue: 1, wed: 2, thu: 3, fri: 4, sat: 5, sun: 6 }
 
 /**
@@ -264,7 +283,15 @@ export type Parsed =
   | { kind: 'suggest'; items: string[] }
   | { kind: 'save_recipe'; text: string }
   | { kind: 'text_only' }
+  | { kind: 'reaction'; tone: 'up' | 'down' }
   | { kind: 'unknown' }
+
+/**
+ * An iMessage tapback arrives as text: `Loved “<our text>”`, `Liked “…”`, `Disliked “…”`, `Laughed at “…”`,
+ * `Emphasized “…”`, `Questioned “…”` (Naiyah, Nov 28 2026: her Loved on the first-plan text got the help menu).
+ * A thumbs-up is not a question, so it gets no reply; a thumbs-down or ? on a menu gets the swap hint.
+ */
+export const REACTION_RE = /^(Loved|Liked|Disliked|Laughed at|Emphasized|Questioned|Reacted [^“"]{1,20} to)\s+[“"][\s\S]*[”"]\s*$/
 
 /** "save this: kielbasa and pierogies", "our recipe - …", "family recipe: …" → the family's own dinner, saved to favorites. */
 export const SAVE_RECIPE_RE = /^(?:save(?: this| that| it| our| my)?(?: recipe| dinner)?|our recipe|my recipe|family recipe|add (?:a |our |my )?recipe|new recipe)\s*[:\-–]?\s+([\s\S]+)$/i
@@ -274,6 +301,8 @@ export function parseInbound(raw: string): Parsed {
   const u = t.toUpperCase()
   // Whole-message commands only: "no i want that again" or "ok add milk" are sentences for the AI step, not NONE / YES.
   const end = String.raw`[\s.!?]*$`
+  const reaction = t.match(REACTION_RE)
+  if (reaction) return { kind: 'reaction', tone: /^(Disliked|Questioned)/.test(reaction[1]) ? 'down' : 'up' }
   if (new RegExp(`^(YES|Y|JOIN|YEP|YEAH|SURE|OK|OKAY)(\\s+(PLEASE|THANKS|THANK YOU))?${end}`).test(u)) return { kind: 'optin' }
   if (/^(STOP|STOPALL|UNSUBSCRIBE|CANCEL|END|QUIT)\b/.test(u)) return { kind: 'stop' }
   // Plain-English opt-outs (Nov 17 2026: "I'm not interested anymore" / "Take me off on your schedule" were answered, not honored).
@@ -480,6 +509,12 @@ export async function handleInbound(admin: SupabaseClient, from: string, body: s
   await admin.from('sms_messages').insert({ household_id: m.household_id, member_id: m.id, direction: 'in', from_number: phone, body, intent, twilio_sid: sid })
 
   if (dinnerNo) return { reply: 'No problem. 👍', handled: true, member: m }
+  // A tapback is not a question: a Loved/Liked gets no reply (an empty reply sends nothing); a Disliked/Questioned
+  // on a menu or ballot gets the one-line hint for changing it.
+  if (parsed.kind === 'reaction') {
+    if (parsed.tone === 'up') return { reply: '', handled: true, member: m }
+    return { reply: round ? `Not a fan? Reply the numbers of the dinners you DO want, e.g. "1 3 5".` : `Not a fan? Reply SWAP + its number (like SWAP 2) to change a dinner.`, handled: true, member: m }
+  }
   const owner = await ownerForHousehold(admin, m.household_id)
   const rawFirst = (owner?.full_name || '').trim().split(' ')[0]
   const family = rawFirst ? rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1) : 'your family'
@@ -693,8 +728,20 @@ export async function handleInbound(admin: SupabaseClient, from: string, body: s
     case 'list': {
       if (!owner) break
       const { data: items } = await admin.from('list_items').select('name, quantity, unit, have, checked').eq('user_id', owner.id).eq('week_start', plan?.week_start ?? mondayOf(new Date())).is('ordered_at', null).order('category')
-      const need = (items ?? []).filter((i) => !i.have && !i.checked)
-      return { reply: need.length ? `Grocery list (${need.length}):\n${need.slice(0, 30).map((i) => `• ${i.name}${i.quantity ? ` (${i.quantity} ${i.unit ?? ''})`.replace(/\s+\)/, ')') : ''}`).join('\n')}${need.length > 30 ? `\n…and ${need.length - 30} more` : ''}` : `The list is empty right now. Text ADD + anything to put it on.`, handled: true, member: m }
+      let need: Array<{ name: string; quantity?: string | null; unit?: string | null }> = (items ?? []).filter((i) => !i.have && !i.checked)
+      // The plan's lines only become list_items rows when the list page is first opened. A LIST text before that
+      // (Naiyah, Nov 28 2026: 15 min after "your week is ready") came back "empty" with 23 items waiting on the
+      // plan, so fall back to the plan's own list; a plan whose list is still being built says so.
+      let fromPlan = false
+      if (!need.length && plan) {
+        const planItems = await planListItems(admin, plan.id)
+        if (planItems === null) return { reply: `Your list is being built from this week's dinners. Open it here and it's ready in a few seconds: ${listUrl(owner.id)}`, handled: true, member: m }
+        need = planItems
+        fromPlan = true
+      }
+      if (!need.length) return { reply: `The list is empty right now. Text ADD + anything to put it on.`, handled: true, member: m }
+      const lines = need.slice(0, 30).map((i) => `• ${i.name}${i.quantity ? ` (${i.quantity} ${i.unit ?? ''})`.replace(/\s+\)/, ')') : ''}`).join('\n')
+      return { reply: `Grocery list (${need.length}):\n${lines}${need.length > 30 ? `\n…and ${need.length - 30} more` : ''}${fromPlan ? `\nCheck things off here, no sign-in: ${listUrl(owner.id)}` : ''}`, handled: true, member: m }
     }
     case 'allgood':
     case 'none':
