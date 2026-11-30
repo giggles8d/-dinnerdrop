@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { SafeResend } from '@/lib/email-guard'
 import { resolvePlanOwner } from '@/lib/household'
+import { limitAi } from '@/lib/rate-limit'
 import { bareEmail, fetchReceivedEmail, looksLikeReceipt, parseReceipt, receiptEmailAllowed, receiptText, reconcileReceipt, verifyResendSignature, type ReconcileResult } from '@/lib/receipts'
 
 export const dynamic = 'force-dynamic'
@@ -34,6 +35,8 @@ export async function POST(request: NextRequest) {
   const { data: prof } = await admin.from('profiles').select('id, email').ilike('email', fromEmail).limit(1).maybeSingle()
   if (!prof) return NextResponse.json({ ok: true, ignored: 'unknown_sender' })
   const { ownerId } = await resolvePlanOwner(admin, prof.id as string)
+  // Nov 30 2026 security fix: each receipt is an AI call; answer 200 so the mail service doesn't retry.
+  if (await limitAi(admin, prof.id as string, 'receipt')) return NextResponse.json({ ok: true, ignored: 'rate_limited' })
 
   const email = await fetchReceivedEmail(event.data.email_id)
   if (!email) return NextResponse.json({ error: 'fetch failed' }, { status: 502 })

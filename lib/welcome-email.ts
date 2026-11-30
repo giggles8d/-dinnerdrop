@@ -8,6 +8,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { SafeResend } from '@/lib/email-guard'
 import { cartOfferLive } from '@/lib/cart-offer'
+import { isTestProfile } from '@/lib/tracking-env'
 
 const APP = 'https://www.dinnerdrop.app'
 const FROM = 'Sarah Etzl <sarah@dinnerdrop.app>'
@@ -59,9 +60,10 @@ ${close.map((c) => p(link(c))).join('\n')}
 /** Welcome every account created in the last 12 hours that hasn't had one. */
 export async function sendWelcomeEmails(admin: SupabaseClient, now = new Date()): Promise<{ sent: number }> {
   if (!process.env.RESEND_API_KEY) return { sent: 0 }
-  const { data: profs } = await admin.from('profiles').select('id, email, full_name, email_unsubscribed')
+  const { data: profs } = await admin.from('profiles').select('id, email, full_name, email_unsubscribed, settings')
     .gte('created_at', new Date(now.getTime() - 12 * 3600000).toISOString()).limit(50)
-  const todo = (profs ?? []).filter((p) => p.email && !p.email_unsubscribed && !SKIP.test(String(p.email)) && String(p.email).toLowerCase() !== 'setzl1979@gmail.com')
+  const todo = (profs ?? []).filter((p) => p.email && !p.email_unsubscribed && !SKIP.test(String(p.email)) && String(p.email).toLowerCase() !== 'setzl1979@gmail.com'
+    && !isTestProfile(p)) // Nov 30 2026: no welcome for test or throwaway addresses (example.com, mailinator, …)
   if (!todo.length) return { sent: 0 }
   const resend = new SafeResend(process.env.RESEND_API_KEY)
   let sent = 0
@@ -79,9 +81,22 @@ export async function sendWelcomeEmails(admin: SupabaseClient, now = new Date())
       headers: { 'List-Unsubscribe': `<${APP}/api/email/unsubscribe?uid=${p.id}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
     })
     if (error) {
-      // Release the claim so the next poll (2–5 min) tries again; Resend allows 10 sends a second.
-      console.error('[welcome] send failed, will retry', p.id, error)
-      await admin.from('app_kv').delete().eq('key', `welcome:${p.id}`)
+      // Nov 30 2026: a permanent refusal (Resend 4xx such as 422 "invalid address") is final: keep the claim and
+      // record why, so the poll stops retrying it every few minutes. Only a rate limit, a Resend outage or a network
+      // error releases the claim for another try, and at most 5 tries per account.
+      const e = error as { statusCode?: number | null; name?: string; message?: string }
+      const status = Number(e.statusCode ?? 0)
+      const permanent = (status >= 400 && status < 500 && status !== 429) || /validation|invalid|not_found|restricted/i.test(String(e.name ?? ''))
+      const { data: prev } = await admin.from('app_kv').select('value').eq('key', `welcome_fail:${p.id}`).maybeSingle()
+      const tries = Number((prev?.value as { tries?: number } | null)?.tries ?? 0) + 1
+      await admin.from('app_kv').upsert({ key: `welcome_fail:${p.id}`, value: { tries, status, name: e.name ?? null, message: String(e.message ?? '').slice(0, 200), at: now.toISOString() }, updated_at: now.toISOString() })
+      if (permanent || tries >= 5) {
+        console.error('[welcome] send failed, giving up', p.id, status, e.name)
+        await admin.from('app_kv').update({ value: { at: now.toISOString(), failed: true, status, name: e.name ?? null }, updated_at: now.toISOString() }).eq('key', `welcome:${p.id}`)
+      } else {
+        console.error('[welcome] send failed, will retry', p.id, status, e.name)
+        await admin.from('app_kv').delete().eq('key', `welcome:${p.id}`)
+      }
     } else sent++
     await new Promise((r) => setTimeout(r, 300))
   }

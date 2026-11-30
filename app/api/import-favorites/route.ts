@@ -4,6 +4,7 @@ import { generateWithClaude, parseClaudeJSON } from '@/lib/claude'
 import type { Meal } from '@/types'
 import { createClient } from '@supabase/supabase-js'
 import { matchToLibrary } from '@/lib/import-match'
+import { limitAi } from '@/lib/rate-limit'
 
 /**
  * "Bring your favorites" (2026-10-18): the user types or pastes the names of
@@ -23,6 +24,8 @@ export async function POST(req: NextRequest) {
     const supabase = createServerSupabaseClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    const limited = await limitAi(null, user.id, 'import-favorites', req)
+    if (limited) return limited
 
     const body = await req.json().catch(() => ({}))
     const rawNames: unknown = body?.names

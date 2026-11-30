@@ -1,3 +1,4 @@
+import { safeFetch } from '@/lib/safe-fetch'
 /**
  * Store product links texted to the DinnerDrop number (Nov 1 2026, Sarah: "My kids are used to texting me Walmart links").
  * A Walmart link carries the product's item id (walmart.com/ip/<slug>/<id>), which is all the Walmart add-to-cart link
@@ -44,7 +45,8 @@ export async function resolveWalmartLink(raw: string): Promise<WalmartLink | nul
   let url = raw
   for (let hop = 0; hop < 4; hop++) {
     try {
-      const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(4000), headers: { 'User-Agent': 'Mozilla/5.0 (DinnerDrop link reader)' } })
+      // Nov 30 2026 security fix: each hop is checked for private/internal addresses (SSRF).
+      const res = await safeFetch(url, { redirect: 'manual', timeoutMs: 4000, maxBytes: 200_000, headers: { 'User-Agent': 'Mozilla/5.0 (DinnerDrop link reader)' } })
       const loc = res.headers.get('location')
       if (!loc) return null
       url = new URL(loc, url).toString()

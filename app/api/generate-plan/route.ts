@@ -24,6 +24,8 @@ import { varietyLimits, varietyOk, pickVaried, recentUsage, overusePenalty } fro
 import { completePlates } from '@/lib/full-plate'
 import { libraryWeek, weekOptions } from '@/lib/first-plan'
 import { pendingSuggestions, resolveSuggestion, markSuggestionsUsed } from '@/lib/suggestions'
+import { limitAi } from '@/lib/rate-limit'
+import { cleanBudget, cleanCookTime, cleanDiets, cleanFamilySize, cleanText } from '@/lib/profile-validate'
 
 // Extend serverless timeout — AI generation needs up to 55s
 /** Sit-down Sunday dinners in the library: roasts, bakes, braises and other big comforting dinners. */
@@ -77,6 +79,8 @@ export async function POST(request: Request) {
     if (!(await mayActFor(request, supabase, body.userId))) {
       return Response.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const limited = await limitAi(supabase, body.userId, 'generate-plan', request)
+    if (limited) return limited
 
     const settings: Settings = mergeSettings(profileRow.settings)
     // Library only (Sarah, Nov 14 2026): every week comes from the recipe library, so "plan from favorites" (an AI
@@ -86,11 +90,12 @@ export async function POST(request: Request) {
     const profile = {
       userId: body.userId as string,
       // Shared custody: an every-other-week schedule decides how many are eating the week being planned (lib/headcount).
-      familySize: headcountFor(settings, typeof body.tripKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.tripKey) ? body.tripKey : typeof body.weekStart === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.weekStart) ? body.weekStart : new Date().toISOString().slice(0, 10), Number(body.familySize) > 0 ? Number(body.familySize) : (profileRow.family_size || 4)),
-      weeklyBudget: body.weeklyBudget || profileRow.weekly_budget || '$150',
-      maxCookTime: Number(body.maxCookTime) > 0 ? Number(body.maxCookTime) : (profileRow.max_cook_time || 30),
-      cuisinePreference: body.cuisinePreference || profileRow.cuisine_preference || 'mixed',
-      dietaryNeeds: Array.isArray(body.dietaryNeeds) ? body.dietaryNeeds as string[] : (profileRow.dietary_needs || []),
+      familySize: headcountFor(settings, typeof body.tripKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.tripKey) ? body.tripKey : typeof body.weekStart === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.weekStart) ? body.weekStart : new Date().toISOString().slice(0, 10), cleanFamilySize(body.familySize, profileRow.family_size || 4)),
+      // Nov 30 2026 security fix: body values go into the AI prompt, so only well-formed ones are used.
+      weeklyBudget: cleanBudget(body.weeklyBudget, profileRow.weekly_budget || '$150'),
+      maxCookTime: cleanCookTime(body.maxCookTime, profileRow.max_cook_time || 30),
+      cuisinePreference: cleanText(body.cuisinePreference, 200, profileRow.cuisine_preference || 'mixed'),
+      dietaryNeeds: cleanDiets(body.dietaryNeeds, profileRow.dietary_needs || []),
       favoriteMeals: Array.isArray(body.favoriteMeals) ? body.favoriteMeals as Meal[] : [],
     }
     // "Keep my picks, fill the rest": dinners the family already chose this week. New options

@@ -23,7 +23,7 @@
  */
 import { Resend, type CreateEmailOptions, type CreateEmailRequestOptions, type CreateEmailResponse } from 'resend'
 import { createClient } from '@supabase/supabase-js'
-import { isTestProfile } from '@/lib/tracking-env'
+import { isReservedEmail, isTestProfile } from '@/lib/tracking-env'
 
 export type EmailKind = 'family' | 'direct' | 'admin'
 
@@ -58,10 +58,12 @@ async function flaggedTestEmails(): Promise<Set<string>> {
 export async function skipReason(email: string, kind: EmailKind = 'family'): Promise<string | null> {
   const e = email.trim().toLowerCase()
   if (!e) return 'empty address'
+  // Nov 30 2026: example.com, *.test, *.invalid … can never receive mail; Resend refuses them (422), for every kind.
+  if (isReservedEmail(e)) return 'reserved domain (cannot receive mail)'
   if (kind !== 'family') {
     return INTERNAL_DOMAIN.test(e) && !isRealInternalMailbox(e) ? 'internal address that is not a mailbox' : null
   }
-  if (isTestProfile({ email: e })) return 'test account (@dinnerdrop.app)'
+  if (isTestProfile({ email: e })) return 'test or throwaway address'
   if ((await flaggedTestEmails()).has(e)) return 'test account (settings.isTest)'
   return null
 }

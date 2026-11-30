@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { mayActFor } from '@/lib/route-auth'
 import { createClient } from '@supabase/supabase-js'
+import { limitAi } from '@/lib/rate-limit'
 
 const ALLOWED_MEDIA_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp']
 
@@ -27,6 +28,8 @@ export async function POST(request: Request) {
     if (!(await mayActFor(request, supabase, String(userId)))) {
       return Response.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const limited = await limitAi(supabase, String(userId), 'scan-pantry', request)
+    if (limited) return limited
 
     const client = new Anthropic()
 

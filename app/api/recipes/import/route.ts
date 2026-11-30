@@ -4,6 +4,8 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { generateWithClaude, generateWithClaudeImage, parseClaudeJSON } from '@/lib/claude'
 import { upsertRecipes } from '@/lib/recipe-library'
 import type { Meal } from '@/types'
+import { limitAi } from '@/lib/rate-limit'
+import { safeFetch, UnsafeUrlError } from '@/lib/safe-fetch'
 
 export const maxDuration = 60
 
@@ -66,6 +68,8 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => ({}))
 
     const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
+    const limited = await limitAi(admin, user.id, 'recipe-import', req)
+    if (limited) return limited
     const { data: profile } = await admin.from('profiles').select('family_size, dietary_needs').eq('id', user.id).single()
     const servings = Number(profile?.family_size) > 0 ? Number(profile?.family_size) : 4
     const schema = SCHEMA.replace(/\{servings\}/g, String(servings))
@@ -73,7 +77,12 @@ export async function POST(req: NextRequest) {
     let text = ''
     let sourceNote = ''
     if (typeof body.url === 'string' && /^https?:\/\//i.test(body.url)) {
-      const res = await fetch(body.url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; DinnerDropBot/1.0; +https://www.dinnerdrop.app)' }, redirect: 'follow' })
+      // Nov 30 2026 security fix: safeFetch refuses private/internal addresses and checks every redirect (SSRF).
+      let res: Response
+      try { res = await safeFetch(body.url, { timeoutMs: 12000, maxBytes: 3_000_000 }) } catch (e) {
+        if (e instanceof UnsafeUrlError) return NextResponse.json({ error: e.message }, { status: 400 })
+        return NextResponse.json({ error: 'Couldn\'t open that page.' }, { status: 400 })
+      }
       if (!res.ok) return NextResponse.json({ error: `Couldn't open that page (${res.status}).` }, { status: 400 })
       const html = await res.text()
       const ld = findRecipeJsonLd(html)

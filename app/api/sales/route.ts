@@ -3,6 +3,8 @@ import { createClient } from '@supabase/supabase-js'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { resolvePlanOwner } from '@/lib/household'
 import { currentSales, salesFromImage, salesFromText, salesFromUrl, saveSales, type SaleItem } from '@/lib/sales'
+import { limitAi } from '@/lib/rate-limit'
+import { UnsafeUrlError } from '@/lib/safe-fetch'
 
 export const maxDuration = 60
 
@@ -34,6 +36,8 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => ({})) as { images?: string[]; url?: string; text?: string; store?: string }
     const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
     const { ownerId, householdId } = await resolvePlanOwner(admin, user.id)
+    const limited = await limitAi(admin, user.id, 'sales', req)
+    if (limited) return limited
     const { data: prof } = await admin.from('profiles').select('full_name').eq('id', user.id).single()
     const addedBy = (prof?.full_name || '').split(' ')[0] || null
 
@@ -70,6 +74,7 @@ export async function POST(req: NextRequest) {
     const saved = await saveSales(admin, { userId: ownerId, householdId, store, validFrom, validTo, source, items, addedBy: addedBy ?? undefined })
     return NextResponse.json({ ok: true, id: saved.id, store, validFrom, validTo, count: saved.items.length, merged: saved.merged, items: saved.items })
   } catch (e) {
+    if (e instanceof UnsafeUrlError) return NextResponse.json({ error: e.message }, { status: 400 })
     console.error('sales import failed', e)
     return NextResponse.json({ error: e instanceof Error ? e.message : 'Import failed' }, { status: 500 })
   }

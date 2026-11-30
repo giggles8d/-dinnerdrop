@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { buildFamilyRecipes, describeDinnerFromPhotos, splitDescriptions } from '@/lib/family-recipes'
 import type { ClaudeImage } from '@/lib/claude'
+import { limitAi } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
@@ -16,6 +17,8 @@ export async function POST(req: Request) {
   const supabase = createServerSupabaseClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Please log in again.' }, { status: 401 })
+  const limited = await limitAi(null, user.id, 'family-recipe', req)
+  if (limited) return limited
   const body = await req.json().catch(() => ({})) as { text?: unknown; images?: unknown }
 
   const lines = splitDescriptions(String(body.text ?? '').slice(0, 4000))
