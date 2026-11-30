@@ -1,0 +1,33 @@
+{
+ "hook": "30-MINUTE DINNER",
+ "hook2": "About $16 for four",
+ "title": "Beef Taco Bowls",
+ "slug": "beef-taco-bowls-with-cilantro-lime-rice-j8kc",
+ "ingredients": [
+  "1.5 lb ground beef + taco seasoning",
+  "1.5 cups white rice",
+  "1 can black beans + cheese",
+  "2 limes + fresh cilantro"
+ ],
+ "steps": [
+  "Cook the rice.\nSave plain rice for kids,\nlime + cilantro in the rest",
+  "Brown the beef,\ntaco seasoning + water,\nsimmer 3 min",
+  "Warm the beans.\nRice, beef, beans,\ncheese on top"
+ ],
+ "out": "2026-12-01_RecipeShort_BeefTacoBowls.mp4",
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo": [
+  "Taco night in a bowl. Thirty minutes, about sixteen dollars.",
+  "Tonight: beef taco bowls with cilantro lime rice.",
+  "You need ground beef, taco seasoning, white rice, black beans, shredded cheese, two limes and fresh cilantro.",
+  "Cook the rice. Scoop out a plain portion for the kids, then stir lime juice and chopped cilantro into the rest.",
+  "Brown the beef, add the taco seasoning and a splash of water, and simmer three minutes.",
+  "Warm the black beans. Then build the bowls: rice, beef, beans, and a handful of cheese on top.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ]
+}
