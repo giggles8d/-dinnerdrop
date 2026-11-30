@@ -975,11 +975,18 @@ function helpFor(mode: 'round' | 'again' | 'week', family: string): string {
 
 export interface SmsContext { askedDinner?: boolean; lastAsk: 'again' | 'vote' | null; lastAskBody?: string; askedNeedsTiming?: boolean; lastList?: 'menu' | 'vote' | null; menuShown?: string[]; ownerMessage?: string; history: Array<{ who: 'DinnerDrop' | 'Them'; body: string }> }
 
+/** An outbound marketing text (sale / promo blast) — never context for reading a reply (exported for tests). */
+export function isMarketingRow(r: { direction: string; intent: string | null }): boolean {
+  return r.direction === 'out' && /^promo([_:-]|$)/i.test(r.intent ?? '')
+}
+
 /** The last few texts with this person (both ways) and the last question we asked them. */
 export async function smsContext(admin: SupabaseClient, memberId: string): Promise<SmsContext> {
   const since = new Date(Date.now() - 4 * 86400000).toISOString()
   const { data } = await admin.from('sms_messages').select('direction, body, intent, created_at').eq('member_id', memberId).gte('created_at', since).order('created_at', { ascending: false }).limit(14)
-  const rows = (data ?? []) as Array<{ direction: string; body: string | null; intent: string | null; created_at?: string }>
+  // Marketing blasts (intent promo_*) are not part of the conversation: with the Black Friday text in view the bot
+  // answered "I'm broke" with the sale (Nov 29 2026). They never reach the reader prompt.
+  const rows = ((data ?? []) as Array<{ direction: string; body: string | null; intent: string | null; created_at?: string }>).filter((r) => !isMarketingRow(r))
   const ask = rows.find((r) => r.direction === 'out' && (r.intent === 'again_request' || r.intent === 'vote_request'))
   const note = rows.find((r) => r.direction === 'out' && r.intent === 'owner_message')
   // The most recent numbered list this person saw: our MENU reply ("This week:\n1. Mon — Name") or a vote/again request.
@@ -1048,6 +1055,7 @@ Return ONLY JSON:
 - When needs is filled, still answer any food question in the message; clarify stays "". Never diagnose, never advise on treatment or medication, never promise to calculate a diet.
 - allGood / none: whole-list answers. question: they asked something or it's unrelated chat.
 - answer: you are also the family's food, cooking and grocery assistant. If question is true and it's about food, cooking, recipes, groceries, meal ideas, leftovers, storage, food safety, substitutions, kitchen how-to, the dinners, the vote, the list, the app or what they can text, answer it like a friendly, practical home cook: direct, specific, plain words, under 600 characters (SMS), no markdown. Use the facts above: tonight's recipe for cooking questions, the week and list for "what's for…" / "do we have…", and ALWAYS respect the household's allergies, won't-eats and needs in any suggestion. For "what can I make with X" give 1–2 concrete ideas with rough steps and time. Food safety: give standard USDA safe temperatures and storage times. Food questions tied to a health need ARE yours: suggest foods, swaps and dinners that fit what they told you (e.g. carbs at every meal, low carb, no lemon), and when they state a need, fill needs so it's noted. Only questions about the condition, symptoms, treatment or medication themselves go to their doctor — say so in one short line, then still help with the food part if there is one. For anything not about food or the household's meals, say briefly that you only help with food and groceries. Else "".
+- Never sell. answer never mentions a sale, discount, price, coupon, subscription, plan, upgrade or "Family" — not even if a promotion appears in the conversation above. If they say they can't afford food, have no money or income, are hungry, or are in a hard spot (homeless, lost a job), that is a question: no cheer, no pitch, no "if that helps". Say you're sorry in one plain line, give the 1–2 cheapest dinners from this week or 1–2 pantry/low-cost ideas as practical help, and one line that in the US calling or texting 211 (211.org) finds food banks and local help. Nothing else.
 - If they ask a question AND want an action (e.g. "how do I cook this, and add rice"), fill both the action fields and answer.
 - relay: true when the message is clearly meant for the planner or the family, not the bot — a reply to something the planner texted, "tell Sarah…", "I'll be late", "running to the store", a question only a person can answer. Then answer stays "".
 - clarify: if you genuinely can't tell what they mean, a short friendly question (under 140 characters) asking them, else "".`
