@@ -109,6 +109,66 @@ async function textAdults(admin: SupabaseClient, p: ProfileRow, settings: Settin
   for (const a of adults) await sendFamilyText(admin, { householdId: p.household_id, to: a.phone, body, intent }, opts)
 }
 
+/**
+ * The weekly auto-plan for one family: build and save the week `target` (unless it exists or they shopped in the last
+ * 24 h), then the plan-ready email or Sunday Drop, and the plan-ready / reorder text. Returns true when a week was built.
+ * Shared by the daily cron and /api/admin/plan-missing-weeks (Nov 30 2026: the Saturday run reached 111 of ~300
+ * families, the Sunday catch-up re-planned families that already had a week, and 132 active families started
+ * Monday with no week and no "your dinners are ready" email or text — there was no way to plan them after the fact).
+ */
+export async function planWeekAndNotify(
+  admin: SupabaseClient, p: ProfileRow, settings: Settings, target: string,
+  ctx: { now: Date; dropCfg: Awaited<ReturnType<typeof dropConfig>> },
+): Promise<boolean> {
+  const { now, dropCfg } = ctx
+  const canEmail = !!p.email && !p.email_unsubscribed
+  const family = isFamilyProfile(p)
+  const { data: existing } = await admin.from('meal_plans').select('id').eq('user_id', p.id).eq('week_start', target).limit(1)
+  // A family who sent a cart in the last 24 hours already shopped for this week: don't plan over it (Nov 25 2026).
+  const { count: justShopped } = await admin.from('grocery_handoffs').select('id', { count: 'exact', head: true })
+    .eq('user_id', p.id).gte('created_at', new Date(now.getTime() - 86400000).toISOString())
+  if (existing?.length || justShopped) return false
+  const meals = await autoPlan(admin, p, settings, target)
+  if (!meals) return false
+  const names = meals.map((m) => `${m.day}: ${m.name}`)
+  let dropSent = false
+  if (wantsEmail(settings.schedule.reminders.planReady) && canEmail && dropCfg.live) {
+    const r = await sendDrop(admin, p as unknown as DropProfile, dropCfg, { now, given: { weekStart: target, meals } })
+    dropSent = r.sent || (!r.recent && !r.error)
+    if (r.sent) await logFollowup(admin, p.id, 'plan_ready')
+  }
+  if (wantsEmail(settings.schedule.reminders.planReady) && canEmail && !dropSent) {
+    const withPhotos = await attachLibraryImages(admin, meals)
+    const weekLabel = new Date(`${target}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
+    await sendEmail(p.email!, planReadySubject(withPhotos), planReadyHtml({ firstName: firstName(p), meals: withPhotos, weekLabel, unsubscribeUrl: `${APP}/unsubscribe?uid=${p.id}`, shopUrl: shopUrl(p.id, 'plan_ready'), listLink: listUrl(p.id) }))
+    await logFollowup(admin, p.id, 'plan_ready')
+  }
+  if (!wantsSms(settings.schedule.reminders.planReady) && settings.schedule.reminders.planReady !== 'off' && await reorderByText(admin, p, settings, family)) {
+    await textAdults(admin, p, settings, reorderText(meals, p.id), REORDER_ASK)
+  } else if (wantsSms(settings.schedule.reminders.planReady) && family) {
+    if (settings.plan.pickMyOwn) await textAdults(admin, p, settings, `DinnerDrop: your dinner choices for the week are ready. Pick the ones you want: ${APP}/dashboard`, 'plan_ready')
+    else if (await hasOrdered(admin, p.id)) await textAdults(admin, p, settings, reorderText(meals, p.id), REORDER_ASK)
+    else await textAdults(admin, p, settings, `DinnerDrop: this week's dinners are planned:\n${names.join('\n')}\n${planTextLinks(p, settings)}`, 'plan_ready')
+  }
+  return true
+}
+
+/**
+ * The week a classic (one-trip, Monday-week) family's auto-plan targets when it runs on `weekday` in their timezone:
+ * planning on Sat/Sun targets the coming Monday; mid-week targets the week under way. Null when today is neither the
+ * plan day nor the catch-up day after it. Exported for /api/admin/plan-missing-weeks.
+ */
+export function autoPlanTarget(settings: Settings, weekday: string, now: Date): string | null {
+  const dayAfterPlanDay = WEEKDAYS[(WEEKDAYS.indexOf(settings.schedule.planDay) + 1) % 7]
+  if (settings.schedule.planDay !== weekday && dayAfterPlanDay !== weekday) return null
+  const planningDay = settings.schedule.planDay === weekday ? weekday : settings.schedule.planDay
+  const catchUp = planningDay !== weekday ? 1 : 0
+  const planNow = new Date(now.getTime() - catchUp * 86400000)
+  return (planningDay === 'sat' || planningDay === 'sun')
+    ? mondayOf(new Date(planNow.getTime() + 2 * 86400000 + (planningDay === 'sat' ? 86400000 : 0)))
+    : mondayOf(planNow)
+}
+
 export async function runDailyReminders(admin: SupabaseClient, now: Date = new Date(), opts: { onlyAutoPlan?: boolean } = {}): Promise<DailyReport> {
   const report: DailyReport = { checked: 0, autoPlans: 0, shopReminders: 0, cookReminders: 0, listNudges: 0, errors: [] }
   // One run at a time: two overlapping runs (the cron and a manual run, or a double request) each saw
@@ -181,48 +241,13 @@ export async function runDailyReminders(admin: SupabaseClient, now: Date = new D
 
       // ---- automatic weekly plan ----
       // Plan day, or the day after if the run ran out of time before reaching this family.
-      const dayAfterPlanDay = WEEKDAYS[(WEEKDAYS.indexOf(settings.schedule.planDay) + 1) % 7]
-      if (!tripMode && settings.schedule.autoPlan && (settings.schedule.planDay === weekday || dayAfterPlanDay === weekday) && Date.now() - started < 200_000) {
+      // Planning on Sat/Sun targets the coming Monday; mid-week targets this week (autoPlanTarget).
+      const target = !tripMode && settings.schedule.autoPlan ? autoPlanTarget(settings, weekday, now) : null
+      if (target && Date.now() - started < 200_000) {
         // The newest-plan test never closed (each Saturday's plan reset it), so plan emails ran forever. Now: no new week
         // and no plan-ready email for a family with no cart, visit or text in 14 days (Sarah approved Nov 22 2026).
         if (!(await isQuiet(admin, p, now))) {
-        const planningDay = settings.schedule.planDay === weekday ? weekday : settings.schedule.planDay
-        // Planning on Sat/Sun targets the coming Monday; mid-week targets this week.
-        const catchUp = planningDay !== weekday ? 1 : 0
-        const planNow = new Date(now.getTime() - catchUp * 86400000)
-        const target = (planningDay === 'sat' || planningDay === 'sun')
-          ? mondayOf(new Date(planNow.getTime() + 2 * 86400000 + (planningDay === 'sat' ? 86400000 : 0)))
-          : mondayOf(planNow)
-        const { data: existing } = await admin.from('meal_plans').select('id').eq('user_id', p.id).eq('week_start', target).limit(1)
-        // A family who sent a cart in the last 24 hours already shopped for this week: don't plan over it (Nov 25 2026).
-        const { count: justShopped } = await admin.from('grocery_handoffs').select('id', { count: 'exact', head: true })
-          .eq('user_id', p.id).gte('created_at', new Date(now.getTime() - 86400000).toISOString())
-        if (!existing?.length && !justShopped) {
-          const meals = await autoPlan(admin, p, settings, target)
-          if (meals) {
-            report.autoPlans++
-            const names = meals.map((m) => `${m.day}: ${m.name}`)
-            let dropSent = false
-            if (wantsEmail(settings.schedule.reminders.planReady) && canEmail && dropCfg.live) {
-              const r = await sendDrop(admin, p as unknown as DropProfile, dropCfg, { now, given: { weekStart: target, meals } })
-              dropSent = r.sent || (!r.recent && !r.error)
-              if (r.sent) await logFollowup(admin, p.id, 'plan_ready')
-            }
-            if (wantsEmail(settings.schedule.reminders.planReady) && canEmail && !dropSent) {
-              const withPhotos = await attachLibraryImages(admin, meals)
-              const weekLabel = new Date(`${target}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
-              await sendEmail(p.email!, planReadySubject(withPhotos), planReadyHtml({ firstName: firstName(p), meals: withPhotos, weekLabel, unsubscribeUrl: `${APP}/unsubscribe?uid=${p.id}`, shopUrl: shopUrl(p.id, 'plan_ready'), listLink: listUrl(p.id) }))
-              await logFollowup(admin, p.id, 'plan_ready')
-            }
-            if (!wantsSms(settings.schedule.reminders.planReady) && settings.schedule.reminders.planReady !== 'off' && await reorderByText(admin, p, settings, family)) {
-              await textAdults(admin, p, settings, reorderText(meals, p.id), REORDER_ASK)
-            } else if (wantsSms(settings.schedule.reminders.planReady) && family) {
-              if (settings.plan.pickMyOwn) await textAdults(admin, p, settings, `DinnerDrop: your dinner choices for the week are ready. Pick the ones you want: ${APP}/dashboard`, 'plan_ready')
-              else if (await hasOrdered(admin, p.id)) await textAdults(admin, p, settings, reorderText(meals, p.id), REORDER_ASK)
-              else await textAdults(admin, p, settings, `DinnerDrop: this week's dinners are planned:\n${names.join('\n')}\n${planTextLinks(p, settings)}`, 'plan_ready')
-            }
-          }
-        }
+          if (await planWeekAndNotify(admin, p, settings, target, { now, dropCfg })) report.autoPlans++
         }
       }
 
