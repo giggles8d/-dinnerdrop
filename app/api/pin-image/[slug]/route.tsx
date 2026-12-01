@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { createClient } from '@supabase/supabase-js'
 import { FULL_COLUMNS, toLibRow } from '@/lib/recipe-filters'
+import { safeFetch } from '@/lib/safe-fetch'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -25,7 +26,7 @@ export async function GET(req: Request, { params }: { params: { slug: string } }
   const sharp = (await import('sharp')).default
   let photo: string
   try {
-    const res = await fetch(r.image_url, { cache: 'no-store' })
+    const res = await safeFetch(r.image_url, { timeoutMs: 15000, maxBytes: 25_000_000 })
     if (!res.ok) throw new Error(String(res.status))
     const buf = await sharp(Buffer.from(await res.arrayBuffer())).rotate().resize({ width: 1000, height: 1000, fit: 'cover' }).jpeg({ quality: 85 }).toBuffer()
     photo = `data:image/jpeg;base64,${buf.toString('base64')}`

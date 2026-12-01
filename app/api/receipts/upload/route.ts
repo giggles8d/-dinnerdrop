@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { receiptFeatureAllowed } from '@/lib/receipts'
 import { readReceiptRequest, processReceipt } from '@/lib/receipt-upload'
+import { limitAi } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -24,6 +25,8 @@ export async function POST(request: NextRequest) {
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   if (!receiptFeatureAllowed(user.email)) return NextResponse.json({ error: 'Not available yet' }, { status: 403 })
+  const limited = await limitAi(null, user.id, 'receipt', request)
+  if (limited) return limited
 
   const input = await readReceiptRequest(request)
   if (input instanceof NextResponse) return input

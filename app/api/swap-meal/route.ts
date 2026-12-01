@@ -7,6 +7,7 @@ import type { Meal } from '@/types'
 import { ensurePortions } from '@/lib/portions'
 import { mergeSettings } from '@/lib/settings'
 import { upsertRecipes, pickLibraryRecipes, recipeToMeal, normalizeName } from '@/lib/recipe-library'
+import { limitAi } from '@/lib/rate-limit'
 
 interface SwapMealResponse {
   meal: Meal
@@ -38,6 +39,8 @@ export async function POST(request: Request) {
     if (!(await mayActFor(request, supabase, String(userId)))) {
       return Response.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const limited = await limitAi(supabase, String(userId), 'swap-meal', request)
+    if (limited) return limited
 
     // Household rules: allergies, never-ingredients, dislikes, kid safe foods.
     const settings = mergeSettings(profileRow.settings)

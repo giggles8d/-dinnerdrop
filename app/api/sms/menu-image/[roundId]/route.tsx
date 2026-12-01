@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { createClient } from '@supabase/supabase-js'
 import type { Meal } from '@/types'
+import { safeFetch } from '@/lib/safe-fetch'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -27,7 +28,7 @@ function sized(url: string): string {
 async function tilePhoto(url: string, w: number, h: number): Promise<string | null> {
   if (url.includes('images.unsplash.com')) return sized(url)
   try {
-    const res = await fetch(url, { cache: 'no-store' })
+    const res = await safeFetch(url, { timeoutMs: 15000, maxBytes: 25_000_000 })
     if (!res.ok) throw new Error(String(res.status))
     const sharp = (await import('sharp')).default
     const buf = await sharp(Buffer.from(await res.arrayBuffer())).rotate().resize({ width: w, height: h, fit: 'cover' }).jpeg({ quality: 72 }).toBuffer()

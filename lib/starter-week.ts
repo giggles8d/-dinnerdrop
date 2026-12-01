@@ -16,6 +16,7 @@ import { listUrl } from '@/lib/list-link'
 import { sendEmail } from '@/lib/notify'
 import { shopUrl, logFollowup } from '@/lib/followup'
 import type { Meal } from '@/types'
+import { isTestProfile } from '@/lib/tracking-env'
 
 const SARAH_EMAIL = 'setzl1979@gmail.com'
 export const STARTER_AFTER_MIN = 20
@@ -24,8 +25,9 @@ const IDLE_MIN = 10
 export async function buildStarterWeeks(admin: SupabaseClient, now = new Date(), max = 6): Promise<{ built: number; skipped: number }> {
   const from = new Date(now.getTime() - 3 * 86400000).toISOString()
   const until = new Date(now.getTime() - STARTER_AFTER_MIN * 60000).toISOString()
-  const { data: profs } = await admin.from('profiles').select('id, email, household_id').gte('created_at', from).lte('created_at', until).order('created_at')
-  const cands = (profs ?? []).filter((p) => String(p.email ?? '').toLowerCase() !== SARAH_EMAIL)
+  const { data: profs } = await admin.from('profiles').select('id, email, household_id, settings').gte('created_at', from).lte('created_at', until).order('created_at')
+  // Nov 30 2026: no starter week (an AI build plus an email) for test or throwaway sign-ups.
+  const cands = (profs ?? []).filter((p) => String(p.email ?? '').toLowerCase() !== SARAH_EMAIL && !isTestProfile(p))
   if (!cands.length) return { built: 0, skipped: 0 }
   const ids = cands.map((p) => p.id as string)
   const [{ data: plans }, { data: tried }, { data: owned }] = await Promise.all([

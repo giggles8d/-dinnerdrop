@@ -8,6 +8,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { sendSms, smsConfigured, normalizePhone } from '@/lib/notify'
 import { mergeSettings } from '@/lib/settings'
+import { isTestProfile } from '@/lib/tracking-env'
 
 const SARAH_EMAIL = 'setzl1979@gmail.com'
 const SARAH_PHONE_FALLBACK = '+16072871236'
@@ -22,7 +23,8 @@ export async function sendSignupAlerts(admin: SupabaseClient, now = new Date()):
   const { data: profs } = await admin.from('profiles')
     .select('id, email, full_name, created_at, family_size, dietary_needs, weekly_budget, signup_source, settings')
     .gte('created_at', from).lte('created_at', until).order('created_at')
-  const fresh = (profs ?? []).filter((p) => String(p.email ?? '').toLowerCase() !== SARAH_EMAIL)
+  // Nov 30 2026: no text to Sarah for test or throwaway sign-ups (example.com, *.test, mailinator, …).
+  const fresh = (profs ?? []).filter((p) => String(p.email ?? '').toLowerCase() !== SARAH_EMAIL && !isTestProfile(p))
   if (!fresh.length) return { sent: 0 }
   const { data: done } = await admin.from('app_kv').select('key').in('key', fresh.map((p) => `signup_alert:${p.id}`))
   const doneSet = new Set((done ?? []).map((d) => String(d.key)))

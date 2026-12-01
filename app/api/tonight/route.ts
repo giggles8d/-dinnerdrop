@@ -8,6 +8,7 @@ import { mergeSettings } from '@/lib/settings'
 import { guessCategory, normalizeItemName } from '@/lib/list'
 import { mondayOf } from '@/lib/plan'
 import type { ClaudeImage } from '@/lib/claude'
+import { limitAi } from '@/lib/rate-limit'
 
 export const maxDuration = 60
 export const dynamic = 'force-dynamic'
@@ -27,6 +28,10 @@ export async function POST(req: Request) {
   const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
   const body = await req.json().catch(() => ({}))
   const { ownerId, householdId } = await resolvePlanOwner(admin, user.id)
+  if (body.action !== 'add') {
+    const limited = await limitAi(admin, user.id, 'tonight', req)
+    if (limited) return limited
+  }
 
   if (body.action === 'add') {
     const names: string[] = (Array.isArray(body.items) ? body.items : []).filter((x: unknown): x is string => typeof x === 'string' && x.trim().length > 1).slice(0, 15)

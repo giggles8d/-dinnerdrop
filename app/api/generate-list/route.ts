@@ -8,6 +8,7 @@ import { scaleSideItems } from '@/lib/side-steps'
 import { preppedIngredients } from '@/lib/prepped'
 import { withShortcut } from '@/lib/shortcuts'
 import type { Meal } from '@/types'
+import { limitAi } from '@/lib/rate-limit'
 
 type GroceryListResponse = Record<GroceryCategory, GroceryItem[]>
 
@@ -37,6 +38,8 @@ export async function POST(request: Request) {
     if (!(await mayActFor(request, supabase, String(userId)))) {
       return Response.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const limited = await limitAi(supabase, String(userId), 'generate-list', request)
+    if (limited) return limited
 
     // Validate input — reject empty or malformed requests to protect AI API credits
     if (!Array.isArray(meals) || meals.length === 0) {

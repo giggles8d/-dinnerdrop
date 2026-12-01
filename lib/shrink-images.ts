@@ -6,6 +6,7 @@
  * photos as they're added) and from the admin route. Safe to re-run.
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { safeFetch } from '@/lib/safe-fetch'
 
 const PATTERN = '%/storage/v1/object/public/recipe-images/%'
 
@@ -20,7 +21,7 @@ export async function shrinkRecipeImages(admin: SupabaseClient, opts: { limit: n
   for (const r of rows ?? []) {
     if (Date.now() - started > opts.budgetMs) break
     try {
-      const res = await fetch(r.image_url as string, { signal: AbortSignal.timeout(15000) })
+      const res = await safeFetch(r.image_url as string, { timeoutMs: 15000, maxBytes: 25_000_000 })
       if (!res.ok) throw new Error(`download ${res.status}`)
       const input = Buffer.from(await res.arrayBuffer())
       const out = await sharp(input).rotate().resize({ width: 900, withoutEnlargement: true }).webp({ quality: 74 }).toBuffer()

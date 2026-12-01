@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { resolvePlanOwner } from '@/lib/household'
 import { estimatePrices } from '@/lib/prices'
+import { limitAi } from '@/lib/rate-limit'
 
 /** POST { ids: string[] } → estimates est_price for those list lines and returns {prices: {id: number}}. */
 export async function POST(req: NextRequest) {
@@ -15,6 +16,8 @@ export async function POST(req: NextRequest) {
   const { ownerId } = await resolvePlanOwner(admin, user.id)
   const { data: rows } = await admin.from('list_items').select('id, name, quantity, unit').eq('user_id', ownerId).in('id', ids.slice(0, 200)).is('est_price', null)
   if (!rows?.length) return NextResponse.json({ prices: {} })
+  const limited = await limitAi(admin, user.id, 'list-estimate', req)
+  if (limited) return limited
   const prices = await estimatePrices(rows)
   const out: Record<string, number> = {}
   await Promise.all(rows.map(async (r, i) => {

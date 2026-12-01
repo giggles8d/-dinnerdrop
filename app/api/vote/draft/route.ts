@@ -4,6 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { getDraft } from '@/lib/family-ask'
 import { editDraftRound, openRound, startVoteCycle } from '@/lib/texting'
 import type { Meal } from '@/types'
+import { limitAi } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -40,6 +41,8 @@ export async function POST(req: Request) {
   if (!c) return NextResponse.json({ error: 'Please log in again.' }, { status: 401 })
   if (!c.round) return NextResponse.json({ error: 'There\'s no vote waiting for review. It may have already gone out.' }, { status: 400 })
   const b = await req.json().catch(() => ({})) as { action?: string; n?: number; dish?: string; favorite?: string }
+  const limited = await limitAi(c.admin, c.profile.id, 'vote-draft', req)
+  if (limited) return limited
   if (b.action === 'send') {
     const r = await startVoteCycle(c.admin, c.profile.id, { sendDraft: true })
     return NextResponse.json({ ok: true, sent: r.voteTextsSent })

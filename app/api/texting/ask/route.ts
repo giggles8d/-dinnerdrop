@@ -4,6 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { isFamilyProfile } from '@/lib/access'
 import { getAsk, askIsLive } from '@/lib/family-ask'
 import { startFamilyAsk } from '@/lib/texting'
+import { limitAi } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
@@ -37,6 +38,8 @@ export async function POST(req: Request) {
   const kind = b.kind === 'takeout' ? 'takeout' : 'question'
   const text = String(b.text ?? '').trim().slice(0, 300)
   if (kind === 'question' && text.length < 3) return NextResponse.json({ error: 'Type your question first.' }, { status: 400 })
+  const limited = await limitAi(c.admin, c.profile.id, 'family-ask', req)
+  if (limited) return limited
   const r = await startFamilyAsk(c.admin, c.profile, kind, text)
   if (r.error) return NextResponse.json({ error: r.error }, { status: 400 })
   return NextResponse.json({ ok: true, sent: r.sent })

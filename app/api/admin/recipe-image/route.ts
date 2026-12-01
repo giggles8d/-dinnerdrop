@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
+import { safeFetch } from '@/lib/safe-fetch'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -62,7 +63,7 @@ export async function POST(request: NextRequest) {
     if (!m) return NextResponse.json({ error: 'bad dataUrl' }, { status: 400 })
     contentType = m[1]; bytes = Buffer.from(m[2], 'base64').buffer as ArrayBuffer
   } else if (typeof body.imageUrl === 'string' && /^https?:\/\//.test(body.imageUrl)) {
-    const res = await fetch(body.imageUrl, { signal: AbortSignal.timeout(20000) })
+    const res = await safeFetch(body.imageUrl, { timeoutMs: 20000, maxBytes: 25_000_000 }).catch((e: Error) => new Response(e.message, { status: 400 }))
     if (!res.ok) return NextResponse.json({ error: `download ${res.status}` }, { status: 502 })
     contentType = res.headers.get('content-type')?.split(';')[0] || 'image/jpeg'
     bytes = await res.arrayBuffer()

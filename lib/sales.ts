@@ -15,6 +15,7 @@ import { asWeeklySales, canonicalStore, storeDealsFor } from '@/lib/store-deals'
 export type { SaleItem, WeeklySales } from '@/lib/sales-shared'
 export { matchSale } from '@/lib/sales-shared'
 import type { SaleItem, WeeklySales } from '@/lib/sales-shared'
+import { safeFetch } from '@/lib/safe-fetch'
 
 type Img = { base64: string; mediaType: 'image/jpeg' | 'image/png' | 'image/webp' | 'image/gif' }
 
@@ -41,7 +42,8 @@ export async function salesFromText(text: string, hint = ''): Promise<{ store: s
 
 /** Fetch a weekly-ad link and read whatever text it exposes. Many retailer ads are JS-only; we say so instead of guessing. */
 export async function salesFromUrl(url: string): Promise<{ store: string; validFrom: string; validTo: string; items: SaleItem[]; pageText: number }> {
-  const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (DinnerDrop sales reader)' }, redirect: 'follow' })
+  // Nov 30 2026 security fix: safeFetch refuses private/internal addresses and checks every redirect (SSRF).
+  const res = await safeFetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (DinnerDrop sales reader)' }, timeoutMs: 15000, maxBytes: 8_000_000 })
   const ct = res.headers.get('content-type') ?? ''
   if (/image\/(jpeg|png|webp|gif)/.test(ct)) {
     const buf = Buffer.from(await res.arrayBuffer())
