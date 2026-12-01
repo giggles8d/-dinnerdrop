@@ -9,6 +9,8 @@ import EmailCodeSignIn from '@/components/EmailCodeSignIn'
 import { emailProblem } from '@/lib/email-check'
 import EmailTypoHint, { useEmailTypo } from '@/components/EmailTypoHint'
 import { rememberPickedStyle } from '@/lib/picked-style'
+import { useTurnstile } from '@/components/Turnstile'
+import { TURNSTILE_FAIL_MESSAGE, isCaptchaError } from '@/lib/turnstile'
 
 function SignupForm() {
   const [email, setEmail] = useState('')
@@ -30,6 +32,11 @@ function SignupForm() {
   const toTrial = !!nextUrl && nextUrl.startsWith('/subscribe')
 
   const supabase = createClient()
+  // Bot check on every sign-up call (Sarah, Nov 30 2026). A fresh token per call: tokens work once.
+  const turnstile = useTurnstile('signup')
+  async function captcha(): Promise<string | undefined | null> {
+    try { return await turnstile.getToken() } catch { setError(TURNSTILE_FAIL_MESSAGE); setLoading(false); return null }
+  }
 
   // Instant value: new users land straight on the dashboard, where their first
   // week of dinners auto-generates with smart defaults. The personalization
@@ -65,18 +72,24 @@ function SignupForm() {
     // strong random one they never see; returning users sign in via magic link).
     // This requires Supabase "Confirm email" to be OFF. If it's still on, or the
     // account already exists, we fall back to a one-click email link so nothing breaks.
+    let captchaToken = await captcha()
+    if (captchaToken === null) return
     const password = `${crypto.randomUUID()}${crypto.randomUUID()}`.replace(/-/g, "").slice(0, 64) // Supabase max is 72
     const { data, error: signUpError } = await supabase.auth.signUp({
       email,
       password,
-      options: { emailRedirectTo: buildCallbackUrl() },
+      options: { emailRedirectTo: buildCallbackUrl(), captchaToken },
     })
 
     if (signUpError) {
+      if (isCaptchaError(signUpError.message)) { setError(TURNSTILE_FAIL_MESSAGE); setLoading(false); return }
+      // signUp used up the token; the fallback below needs a new one.
+      captchaToken = await captcha()
+      if (captchaToken === null) return
       // Most likely an existing account. In the phone app, sign in with an emailed code
       // (a magic link would open Safari, not the app).
       if (isNativeApp()) {
-        const r = await fetch('/api/auth/email-code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, create: true }) })
+        const r = await fetch('/api/auth/email-code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, create: true, captchaToken }) })
         const j = await r.json().catch(() => ({}))
         setLoading(false)
         if (!r.ok) { setError(j.error || 'Could not send a code. Try again.'); return }
@@ -86,10 +99,10 @@ function SignupForm() {
       // Website: send a one-click sign-in link instead.
       const { error: otpError } = await supabase.auth.signInWithOtp({
         email,
-        options: { emailRedirectTo: buildCallbackUrl(), shouldCreateUser: true },
+        options: { emailRedirectTo: buildCallbackUrl(), shouldCreateUser: true, captchaToken },
       })
       if (otpError) {
-        setError(otpError.message)
+        setError(isCaptchaError(otpError.message) ? TURNSTILE_FAIL_MESSAGE : otpError.message)
         setLoading(false)
         return
       }
@@ -177,6 +190,8 @@ function SignupForm() {
             {error}
           </div>
         )}
+
+        {turnstile.element}
 
         <form onSubmit={handleSignup} className="space-y-4">
           <div>

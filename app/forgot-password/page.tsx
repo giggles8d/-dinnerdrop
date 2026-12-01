@@ -2,21 +2,27 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { useTurnstile } from '@/components/Turnstile'
+import { TURNSTILE_FAIL_MESSAGE } from '@/lib/turnstile'
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  // Bot check before we email a reset link (Sarah, Nov 30 2026).
+  const turnstile = useTurnstile('reset')
 
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
     setError('')
+    let captchaToken: string | undefined
+    try { captchaToken = await turnstile.getToken() } catch { setError(TURNSTILE_FAIL_MESSAGE); setLoading(false); return }
 
     // Our own reset email (works in any browser) — see app/api/auth/reset/route.ts
-    const res = await fetch('/api/auth/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) })
+    const res = await fetch('/api/auth/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, captchaToken }) })
     const j = await res.json().catch(() => ({}))
     setLoading(false)
     if (!res.ok && j?.error) { setError(j.error); return }
@@ -55,6 +61,8 @@ export default function ForgotPasswordPage() {
                 {error}
               </div>
             )}
+
+            {turnstile.element}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>

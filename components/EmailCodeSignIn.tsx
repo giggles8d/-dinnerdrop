@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase'
+import { useTurnstile } from '@/components/Turnstile'
+import { TURNSTILE_FAIL_MESSAGE } from '@/lib/turnstile'
 
 /**
  * "Enter the 6-digit code we emailed you" — the sign-in path inside the phone app,
@@ -13,6 +15,7 @@ export default function EmailCodeSignIn({ email, onBack, onDone }: { email: stri
   const [busy, setBusy] = useState(false)
   const [resent, setResent] = useState(false)
   const supabase = createClient()
+  const turnstile = useTurnstile('resend')
 
   async function verify(e: React.FormEvent) {
     e.preventDefault()
@@ -27,7 +30,9 @@ export default function EmailCodeSignIn({ email, onBack, onDone }: { email: stri
 
   async function resend() {
     setError(''); setResent(false)
-    const r = await fetch('/api/auth/email-code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) })
+    let captchaToken: string | undefined
+    try { captchaToken = await turnstile.getToken() } catch { setError(TURNSTILE_FAIL_MESSAGE); return }
+    const r = await fetch('/api/auth/email-code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, captchaToken }) })
     const j = await r.json().catch(() => ({}))
     if (!r.ok) setError(j.error || 'Could not send a new code.')
     else setResent(true)
@@ -41,6 +46,7 @@ export default function EmailCodeSignIn({ email, onBack, onDone }: { email: stri
         We sent a 6-digit code to <strong className="text-foreground">{email}</strong>. Type it here to sign in.
       </p>
       {error && <div className="bg-destructive/10 text-destructive text-sm p-3 rounded-md text-left">{error}</div>}
+      {turnstile.element}
       <form onSubmit={verify} className="space-y-4">
         <input
           inputMode="numeric"

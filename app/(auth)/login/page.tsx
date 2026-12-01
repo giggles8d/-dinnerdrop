@@ -6,6 +6,8 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase'
 import { isNativeApp, nativePlatform } from '@/lib/native'
 import EmailCodeSignIn from '@/components/EmailCodeSignIn'
+import { useTurnstile } from '@/components/Turnstile'
+import { TURNSTILE_FAIL_MESSAGE, isCaptchaError } from '@/lib/turnstile'
 
 function LoginForm() {
   const [email, setEmail] = useState('')
@@ -20,16 +22,23 @@ function LoginForm() {
   const redirect = searchParams.get('redirect') || '/dashboard'
 
   const supabase = createClient()
+  // Bot check on every sign-in call (Sarah, Nov 30 2026). A fresh token per call: tokens work once.
+  const turnstile = useTurnstile('login')
+  async function captcha(): Promise<string | undefined | null> {
+    try { return await turnstile.getToken() } catch { setError(TURNSTILE_FAIL_MESSAGE); setLoading(false); return null }
+  }
 
   async function handleMagicLink(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
     setError('')
+    const captchaToken = await captcha()
+    if (captchaToken === null) return
 
     // In the phone app a magic link would open Safari (the session would land there,
     // not in the app), so the app signs in with an emailed 6-digit code instead.
     if (isNativeApp()) {
-      const r = await fetch('/api/auth/email-code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) })
+      const r = await fetch('/api/auth/email-code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, captchaToken }) })
       const j = await r.json().catch(() => ({}))
       setLoading(false)
       if (!r.ok) { setError(j.error || 'Could not send a code. Try again.'); return }
@@ -44,11 +53,12 @@ function LoginForm() {
         emailRedirectTo: callbackUrl,
         // Login flow — don&apos;t auto-create new accounts here. Existing users only.
         shouldCreateUser: false,
+        captchaToken,
       },
     })
 
     if (error) {
-      setError(error.message)
+      setError(isCaptchaError(error.message) ? TURNSTILE_FAIL_MESSAGE : error.message)
       setLoading(false)
       return
     }
@@ -62,10 +72,12 @@ function LoginForm() {
     setLoading(true)
     setError('')
 
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    const captchaToken = await captcha()
+    if (captchaToken === null) return
+    const { error } = await supabase.auth.signInWithPassword({ email, password, options: { captchaToken } })
 
     if (error) {
-      setError(error.message)
+      setError(isCaptchaError(error.message) ? TURNSTILE_FAIL_MESSAGE : error.message)
       setLoading(false)
       return
     }
@@ -127,6 +139,8 @@ function LoginForm() {
           {error}
         </div>
       )}
+
+      {turnstile.element}
 
       {usePassword ? (
         <form onSubmit={handlePasswordLogin} className="space-y-4">

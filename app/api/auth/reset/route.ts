@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { SafeResend } from '@/lib/email-guard'
+import { verifyTurnstile } from '@/lib/turnstile-server'
+import { TURNSTILE_FAIL_MESSAGE } from '@/lib/turnstile'
 
 /**
  * POST { email } — emails a password-reset link that works in ANY browser.
@@ -12,9 +14,16 @@ import { SafeResend } from '@/lib/email-guard'
  * Always answers { sent: true } so it never reveals whether an email has an account.
  */
 export async function POST(req: NextRequest) {
-  const body = (await req.json().catch(() => ({}))) as { email?: string }
+  const body = (await req.json().catch(() => ({}))) as { email?: string; captchaToken?: string }
   const email = String(body.email ?? '').trim().toLowerCase()
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: 'Enter a valid email.' }, { status: 400 })
+
+  // Bot check (Sarah, Nov 30 2026): no reset emails for scripts.
+  const bot = await verifyTurnstile(req, body.captchaToken, ['reset'])
+  if (!bot.ok) {
+    console.warn('[reset] turnstile refused:', bot.reason)
+    return NextResponse.json({ error: TURNSTILE_FAIL_MESSAGE }, { status: 403 })
+  }
 
   const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
   const key = `reset:${email}`
