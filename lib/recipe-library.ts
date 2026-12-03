@@ -11,6 +11,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { cleanNutrition } from '@/lib/nutrition-shared'
 import { allergyConflicts } from '@/lib/allergens'
 import { mergeDiets } from '@/lib/diets'
+import { dislikeHits } from '@/lib/dislikes'
 import type { Meal } from '@/types'
 import { ensurePortions, scaleMeal } from '@/lib/portions'
 import { pickByQuota, proteinGroup } from '@/lib/protein-mix'
@@ -256,6 +257,10 @@ export async function pickLibraryRecipes(
     if (cuisines.length && r.cuisine && !cuisines.includes(r.cuisine.toLowerCase())) return false
     const hay = `${r.name} ${(r.ingredients ?? []).map((i) => i.name).join(' ')}`.toLowerCase()
     if (words.some((w) => hay.includes(w))) return false
+    // Setup saves won't-eats in the plural ("Bell peppers", "Onions"); ingredients are singular ("green bell pepper",
+    // "sweet onion"). Dec 2 2026: the substring check above let four people who won't eat bell peppers get a vote
+    // with five pepper dinners. Matched by word (singular or plural), seasonings like black pepper left alone.
+    if (dislikeHits(words, hay).length) return false
     if (!allowSoyMains && SOY_MAINS.test(hay)) return false
     if (!allowLowCarbSwaps && LOW_CARB_SWAPS.test(hay)) return false
     if (allergyList.length && allergyConflicts(r.ingredients ?? [], [{ name: '', allergies: allergyList }], r.name).length) return false
