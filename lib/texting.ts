@@ -269,6 +269,9 @@ export type Parsed =
 /** "save this: kielbasa and pierogies", "our recipe - …", "family recipe: …" → the family's own dinner, saved to favorites. */
 export const SAVE_RECIPE_RE = /^(?:save(?: this| that| it| our| my)?(?: recipe| dinner)?|our recipe|my recipe|family recipe|add (?:a |our |my )?recipe|new recipe)\s*[:\-–]?\s+([\s\S]+)$/i
 
+/** The only texts that re-enrol someone who opted out: the carrier keywords, plus a bare YES/JOIN. "ok thanks" is not one. */
+export const REJOIN_RE = /^\s*(YES|Y|START|UNSTOP|RESUME|JOIN)[\s.!?]*$/i
+
 export function parseInbound(raw: string): Parsed {
   const t = raw.trim()
   const u = t.toUpperCase()
@@ -479,6 +482,18 @@ export async function handleInbound(admin: SupabaseClient, from: string, body: s
   const intent = round && parsed.kind === 'skip' ? 'pick' : parsed.kind
   await admin.from('sms_messages').insert({ household_id: m.household_id, member_id: m.id, direction: 'in', from_number: phone, body, intent, twilio_sid: sid })
 
+  // Opted out (STOP, a plain-English stop, or we stopped them): only an explicit YES / START / UNSTOP brings them back.
+  // Anything else is logged and left unanswered, like the carrier after STOP. Dec 3 2026: Michele asked us to stop,
+  // thanked us for stopping, and the bot answered "Reply YES to join first" — she replied Yes and was re-enrolled.
+  if (m.phone_opted_out) {
+    if (REJOIN_RE.test(body)) {
+      await admin.from('household_members').update({ phone_opted_out: false, phone_opt_in_at: m.phone_opt_in_at ?? new Date().toISOString() }).eq('id', m.id)
+      const back = /^(me|myself|self|you|i)$/i.test((m.name ?? '').trim()) ? '' : (m.name ?? '').trim()
+      return { reply: `Welcome back${back ? `, ${back}` : ''}. Text MENU for this week's dinners or ADD + an item for the list. STOP to opt out.`, handled: true, member: m }
+    }
+    return { reply: '', handled: true, member: m }
+  }
+
   if (dinnerNo) return { reply: 'No problem. 👍', handled: true, member: m }
   const owner = await ownerForHousehold(admin, m.household_id)
   const rawFirst = (owner?.full_name || '').trim().split(' ')[0]
@@ -539,9 +554,12 @@ export async function handleInbound(admin: SupabaseClient, from: string, body: s
   }
   switch (parsed.kind) {
     case 'optin':
-      if (!m.phone_opt_in_at || m.phone_opted_out) {
-        await admin.from('household_members').update({ phone_opt_in_at: new Date().toISOString(), phone_opted_out: false }).eq('id', m.id)
+      // Already in: "ok thanks" / "sure" is an acknowledgement, not a sign-up (Nov 30 2026: "Ok thank you." got "You're in").
+      if (m.phone_opt_in_at) {
+        if (/THANK|THX/i.test(body)) return { reply: `Anytime${hi ? `, ${hi}` : ''} 🙂`, handled: true, member: m }
+        return { reply: `You're all set${hi ? `, ${hi}` : ''}. Text MENU for this week's dinners, LIST for the list, or ADD + an item.`, handled: true, member: m }
       }
+      await admin.from('household_members').update({ phone_opt_in_at: new Date().toISOString(), phone_opted_out: false }).eq('id', m.id)
       return { reply: `You're in${hi ? `, ${hi}` : ''}. You'll get ${family}'s dinners to vote on each week. Text ADD + anything for the grocery list anytime (e.g. "add bananas"). Text MENU for this week, LIST for the list, STOP to opt out.`, handled: true, member: m }
     case 'stop':
       // STOP is about the phone, not one row: opt out every member row with this number.
@@ -1423,7 +1441,9 @@ async function handlePhoto(admin: SupabaseClient, m: TwilioMsg): Promise<{ reply
   const member = rows?.[0] as MemberRow | undefined
   if (!member) return null
   await admin.from('sms_messages').insert({ household_id: member.household_id, member_id: member.id, direction: 'in', from_number: phone, body: m.body || '[photo]', intent: 'photo', twilio_sid: m.sid })
-  if (!member.phone_opt_in_at || member.phone_opted_out) return { reply: 'Reply YES to join the family texts first, then send the photo again.', householdId: member.household_id, memberId: member.id }
+  // Opted out: logged, no reply (see handleInbound). Never joined: ask once.
+  if (member.phone_opted_out) return { reply: '', householdId: member.household_id, memberId: member.id }
+  if (!member.phone_opt_in_at) return { reply: 'Reply YES to join the family texts first, then send the photo again.', householdId: member.household_id, memberId: member.id }
   if (!member.can_add) return { reply: `Adding to the list is turned off for you, ${member.name}.`, householdId: member.household_id, memberId: member.id }
   const owner = await ownerForHousehold(admin, member.household_id)
   if (!owner) return null
