@@ -17,6 +17,8 @@ export const DISLIKE_PATTERNS: Record<string, RegExp> = {
   seafood: new RegExp(`\\b(seafood|${FISH}|${SHELLFISH})\\b`),
   fish: new RegExp(`\\b(${FISH})\\b`),
   shellfish: new RegExp(`\\b(${SHELLFISH})\\b`),
+  // Guacamole is avocado (Dec 4 2026: a mom who won't eat avocado picked taquitos whose dip list carried 4 oz guacamole).
+  avocado: /\b(avocados?|guac(?:amole)?)\b/,
   // "chicken sausage" and "turkey bacon" are not pork; "hamburger" and "graham" are not ham.
   pork: /\b(pork|ham|prosciutto|pancetta|kielbasa|bratwurst|salami|pepperoni|chorizo|spare ?ribs|baby back ribs)\b|(?<!turkey |chicken |beef |vegan |plant[- ]based )\b(bacon|sausages?)\b/,
   // turkey / chicken / veggie versions of a burger or meatball are not beef; "steak" alone is (a ham or tuna steak says so).
