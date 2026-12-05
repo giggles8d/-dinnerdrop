@@ -13,6 +13,10 @@ const normalizeName = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g
 type Lite = Pick<Meal, 'name'> & { cuisine?: string | null; tags?: string[] | null }
 
 const TYPES: Array<[string, RegExp]> = [
+  // Philly-style dinners are one dish family whatever the shape (sliders, skillet bake, sandwiches, stuffed peppers):
+  // one a week, like tacos. Dec 4 2026: Victoria (likes Steak) got Cheesesteak Sliders, Philly Steak Skillet Bake and
+  // Chicken Philly Sandwiches Thu-Sat because each read as a different type; 11 families got 2+ in a week since Nov 21.
+  ['cheesesteak', /\b(philly|cheese ?steaks?)\b/],
   ['taco', /\b(tacos?|tostadas?|fajitas?|quesadillas?|burritos?|nachos|enchiladas?|chimichangas?|flautas?|taquitos?|tortas?|tamales?|carnitas|al pastor|gorditas?|sopes?|chalupas?|tinga)\b/],
   ['pasta', /\b(pasta|spaghetti|penne|rigatoni|ziti|lasagna|fettuccine|linguine|alfredo|mac|mac and cheese|macaroni|tortellini|ravioli|gnocchi|noodle bake|carbonara|orzo)\b/],
   ['soup', /\b(soup|chili|stew|chowder|pozole|gumbo)\b/],
@@ -68,7 +72,7 @@ export function varietyOk(m: Lite, chosen: Lite[], lim: VarietyLimits): boolean 
   const t = dishType(m)
   if (t) {
     const same = chosen.filter((c) => dishType(c) === t).length
-    if (same >= (t === 'taco' || t === 'burger' ? lim.taco : lim.perType)) return false
+    if (same >= (t === 'taco' || t === 'burger' || t === 'cheesesteak' ? lim.taco : lim.perType)) return false
   }
   const g = cuisineGroup(m)
   if (g && chosen.filter((c) => cuisineGroup(c) === g).length >= lim.perCuisine) return false
