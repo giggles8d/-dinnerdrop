@@ -109,12 +109,24 @@ async function voteOpenFor(admin: SupabaseClient, p: ProfileRow, weekStart: stri
   return !!data?.length
 }
 
-async function textAdults(admin: SupabaseClient, p: ProfileRow, settings: Settings, body: string, intent: string, opts: { at?: string; sameDayOnly?: boolean; weekStart?: string } = {}) {
+/**
+ * The family's text vote opens today (the texting job runs right after this one): the round isn't in the table yet
+ * when the plan text is about to go, but the vote result will set the week and text them within the day.
+ * Dec 5 2026: Heather's family got "your cart is ready" (7:00, this job) and the 8-dinner vote (7:01, the texting
+ * job) in the same minute, for the same week — the vote-open check above ran a minute too early. Classic weeks only;
+ * a trip's vote is already the day before its shop day (voteTripOn).
+ */
+function voteOpensToday(settings: Settings, weekday: string | undefined): boolean {
+  return !!weekday && isClassic(tripsConfig(settings)) && settings.texting.voteDay === weekday
+}
+
+async function textAdults(admin: SupabaseClient, p: ProfileRow, settings: Settings, body: string, intent: string, opts: { at?: string; sameDayOnly?: boolean; weekStart?: string; weekday?: string } = {}) {
   if (!smsConfigured() || !settings.texting.enabled || !p.household_id) return
   // Nov 23 2026: a family whose vote was still open got "your dinner choices are ready, pick the ones you want" and
   // "no votes came in, the week is set" in the same minute — the plan-day catch-up planned the week at 7:00 and the
   // vote closed at 7:05. While the vote for that week is open, the vote result is the only plan text they get.
-  if (opts.weekStart && (intent === 'plan_ready' || intent === REORDER_ASK) && (await voteOpenFor(admin, p, opts.weekStart))) return
+  if (opts.weekStart && (intent === 'plan_ready' || intent === REORDER_ASK)
+    && (isFamilyProfile(p) && voteOpensToday(settings, opts.weekday) || (await voteOpenFor(admin, p, opts.weekStart)))) return
   const adults = await optedInPhones(admin, p.household_id)
   // Held until the family's texting hours, or the reminder's own time (lib/send-window).
   for (const a of adults) await sendFamilyText(admin, { householdId: p.household_id, to: a.phone, body, intent }, opts)
@@ -223,11 +235,11 @@ export async function runDailyReminders(admin: SupabaseClient, now: Date = new D
               await logFollowup(admin, p.id, 'plan_ready')
             }
             if (!wantsSms(settings.schedule.reminders.planReady) && settings.schedule.reminders.planReady !== 'off' && await reorderByText(admin, p, settings, family)) {
-              await textAdults(admin, p, settings, reorderText(meals, p.id), REORDER_ASK, { weekStart: target })
+              await textAdults(admin, p, settings, reorderText(meals, p.id), REORDER_ASK, { weekStart: target, weekday })
             } else if (wantsSms(settings.schedule.reminders.planReady) && family) {
-              if (settings.plan.pickMyOwn) await textAdults(admin, p, settings, `DinnerDrop: your dinner choices for the week are ready. Pick the ones you want: ${APP}/dashboard`, 'plan_ready', { weekStart: target })
-              else if (await hasOrdered(admin, p.id)) await textAdults(admin, p, settings, reorderText(meals, p.id), REORDER_ASK, { weekStart: target })
-              else await textAdults(admin, p, settings, `DinnerDrop: this week's dinners are planned:\n${names.join('\n')}\n${planTextLinks(p, settings)}`, 'plan_ready', { weekStart: target })
+              if (settings.plan.pickMyOwn) await textAdults(admin, p, settings, `DinnerDrop: your dinner choices for the week are ready. Pick the ones you want: ${APP}/dashboard`, 'plan_ready', { weekStart: target, weekday })
+              else if (await hasOrdered(admin, p.id)) await textAdults(admin, p, settings, reorderText(meals, p.id), REORDER_ASK, { weekStart: target, weekday })
+              else await textAdults(admin, p, settings, `DinnerDrop: this week's dinners are planned:\n${names.join('\n')}\n${planTextLinks(p, settings)}`, 'plan_ready', { weekStart: target, weekday })
             }
           }
         }
