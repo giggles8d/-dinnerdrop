@@ -23,6 +23,7 @@ import { cartLink, listUrl, shopsInStore } from '@/lib/list-link'
 import { sendListWaitingText, type SetupProfile } from '@/lib/texting-setup'
 import { isFamilyProfile } from '@/lib/access'
 import { textMember, type MemberRow } from '@/lib/texting'
+import { voteOpenForWeek } from '@/lib/vote-open'
 import type { Meal } from '@/types'
 
 const APP = 'https://www.dinnerdrop.app'
@@ -255,9 +256,11 @@ export async function runDailyReminders(admin: SupabaseClient, now: Date = new D
 
       // ---- time to shop ----
       if (shop.channel !== 'off' && (tripMode ? !!shopTripToday : shop.day === weekday)) {
-        const q = admin.from('meal_plans').select('id, meals, created_at').eq('user_id', p.id)
+        const q = admin.from('meal_plans').select('id, meals, created_at, week_start').eq('user_id', p.id)
         const { data: plan } = await (shopTripToday ? q.eq('week_start', shopTripToday.key) : q).order('created_at', { ascending: false }).limit(1).single()
-        if (plan) {
+        // Dec 6 2026: the family's text vote for this week (or a later one) is still open — the list is about to
+        // change, and the vote-result text carries the list link. Hold the shop reminder (lib/vote-open).
+        if (plan && !(await voteOpenForWeek(admin, p.household_id, plan.week_start as string | null))) {
           const since = shopTripToday ? `${addDays(shopTripToday.shopDate, -1)}T00:00:00Z` : new Date(now.getTime() - 6 * 86400000).toISOString()
           const { count } = await admin.from('grocery_handoffs').select('id', { count: 'exact', head: true }).eq('user_id', p.id).gte('created_at', since)
           if (!count) {

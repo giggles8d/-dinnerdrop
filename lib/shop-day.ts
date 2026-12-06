@@ -28,6 +28,7 @@ import { isFamilyProfile } from '@/lib/access'
 import { textMember, type MemberRow } from '@/lib/texting'
 import { dropConfig } from '@/lib/sunday-drop'
 import { cartLink, listHtml, listUrl, loadSharedList, shopsInStore } from '@/lib/list-link'
+import { voteOpenForWeek } from '@/lib/vote-open'
 
 const KIND = 'shop_day'
 // Internal accounts, as the other bulk senders skip them (lib/checkin-campaign, lib/cart-ask-campaign).
@@ -127,6 +128,9 @@ export async function runShopDayNudges(admin: SupabaseClient, now: Date = new Da
       // A current plan: this week's or next week's, not an old one from weeks ago.
       const { data: plan } = await admin.from('meal_plans').select('week_start, meals').eq('user_id', p.id).order('created_at', { ascending: false }).limit(1).maybeSingle()
       if (!plan || !plan.week_start || plan.week_start < addDays(local.dateStr, -6)) { skip('no_current_plan'); continue }
+      // Dec 6 2026: the family's text vote for this week (or a later one) is still open — the vote result sets the
+      // week and carries the list link; a cart filled now is the wrong cart (lib/vote-open).
+      if (await voteOpenForWeek(admin, p.household_id, plan.week_start as string)) { skip('vote_open'); continue }
 
       // Not sent this week, and not nudged this week.
       const since = new Date(now.getTime() - 6 * 86400000).toISOString()
