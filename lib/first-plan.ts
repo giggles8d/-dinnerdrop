@@ -118,6 +118,11 @@ export async function libraryWeek(admin: SupabaseClient, userId: string, exclude
   // A won't-eat in the dinner's name ("Black Bean Salsa Soup" for someone who won't eat beans) stays off the week.
   const clear = picks.filter((r) => !dislikeHit(r.name.toLowerCase()).length)
   if (clear.length >= dinners) picks = clear
+  // A won't-eat cooked into the dinner ("Smoked Sausage Queso Pasta": onion and diced tomatoes, for a dad who won't eat
+  // either) also stays off when enough clean dinners remain (Dec 5 2026: the -3 penalty lost to kid-favorite +3 and
+  // "likes pasta" +2). With a thin pool (many won't-eats, strict diets) the penalty alone still ranks them last.
+  const clean = picks.filter((r) => !dislikePenalty(r as never))
+  if (clean.length >= want) picks = clean
   // First impressions: dinners with a photo first. Sized to the family (cost included).
   const size = p.family_size || 4
   const withPhoto = picks.filter((r) => r.image_url).map((r, i) => recipeToMeal(r, `L${i + 1}`, size))

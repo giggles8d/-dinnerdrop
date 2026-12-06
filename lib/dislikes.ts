@@ -44,8 +44,10 @@ export function dislikeWords(raw: Array<string | null | undefined>): string[] {
 /** Which of the won't-eat words a text (a dinner name, or its ingredients joined) contains.
  * "black pepper" is seasoning, not a pepper (removed before matching, so a list with both still counts the bell pepper). */
 export function dislikeHits(words: string[], text: string): string[] {
-  const t = text.toLowerCase().replace(/black pepper/g, '')
-  return words.filter((w) => (DISLIKE_PATTERNS[w] ?? new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?\\b`)).test(t))
+  // Seasonings are not the food ("onion powder" is not an onion, "black pepper" is not a pepper). Dec 5 2026.
+  const t = text.toLowerCase().replace(/black pepper|(onion|garlic|chili|chile) powder/g, '')
+  // "tomato" must also find "tomatoes" (Dec 5 2026: "diced tomatoes with green chilies" got past a Tomatoes won't-eat).
+  return words.filter((w) => (DISLIKE_PATTERNS[w] ?? new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:es|s)?\\b`)).test(t))
 }
 
 /** True when a dinner (name + ingredient names) contains any of these setup words: won't-eats, never-ingredients or
