@@ -25,8 +25,15 @@ export function honestTags(tags: string[], totalMinutes: number): string[] {
   })
 }
 
-/** Recipes that aren't a weeknight dinner (Nov 7 2026: "Warm Strawberry Brioche with Mascarpone" made a week). */
-const NOT_DINNER = /\b(brioche|pancakes?|waffles?|french toast|smoothies?|muffins?|oatmeal|overnight oats|parfaits?|(?<!crab |salmon |fish |potato |rice |corn |tuna |zucchini |chicken )cakes?|cookies?|brownies?|desserts?|scones?|granola|crepes?|cobbler|tarts?|pudding|power bowl|breakfast(?! for dinner))\b|\b(?<!pot |shepherd'?s |cottage |tamale |taco |pizza |chicken |turkey |meat )pies?\b/i
+/** Recipes that aren't a weeknight dinner (Nov 7 2026: "Warm Strawberry Brioche with Mascarpone" made a week; Dec 7 2026: a
+ * heart-healthy family's ballot offered "Double Chocolate Cherry Protein Power Shake" and "Honey Dijon Macaroni Salad" as
+ * two of its eight dinners — shakes and cold macaroni/pasta salads are drinks and sides, not dinners). */
+const NOT_DINNER = /\b(brioche|pancakes?|waffles?|french toast|smoothies?|(?:protein |power )?(?:milk ?)?shakes?(?! and bake)|protein (?:drinks?|powder)|muffins?|oatmeal|overnight oats|parfaits?|(?<!crab |salmon |fish |potato |rice |corn |tuna |zucchini |chicken )cakes?|cookies?|brownies?|desserts?|scones?|granola|crepes?|cobbler|tarts?|pudding|power bowl|ricotta bowls?|(?:macaroni|pasta) salad|breakfast(?! for dinner))\b|\b(?<!pot |shepherd'?s |cottage |tamale |taco |pizza |chicken |turkey |meat )pies?\b/i
+
+/** True when a recipe name is a breakfast, dessert, drink or side that must never be offered as a dinner. */
+export function notDinnerName(name: string): boolean {
+  return NOT_DINNER.test(name)
+}
 
 export function normalizeName(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ')
