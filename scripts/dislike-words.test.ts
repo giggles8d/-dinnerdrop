@@ -12,3 +12,10 @@ check('seasonings only', dislikeHits(w, 'chicken thighs | onion powder | garlic 
 check('potatoes + olives', dislikeHits(w, 'baby potatoes | kalamata olives | chicken'), ['potato', 'olive'])
 check('mushroom soup', dislikeHits(w, 'cream of mushroom soup | egg noodles'), ['mushroom'])
 check('clean', dislikeHits(w, 'chicken breast | rice | baby carrots | cajun seasoning'), [])
+
+// Dec 8 2026: "Spicy food" covers Thai curry paste and Szechuan heat; a spiced (not hot) curry and chili powder pass.
+const sp = dislikeWords(['Spicy food'])
+check('thai burgers', dislikeHits(sp, 'thai-spiced turkey burgers with crunchy napa slaw ground turkey | thai red curry paste | rice vinegar'), ['spicy'])
+check('red curry', dislikeHits(sp, 'thai red curry chicken | coconut milk | chicken thighs'), ['spicy'])
+check('kung pao', dislikeHits(sp, 'kung pao chicken | peanuts | rice'), ['spicy'])
+check('warm spice only', dislikeHits(sp, 'spiced chickpea and sweet potato curry with yogurt rice | curry powder | chickpeas | chili powder'), [])

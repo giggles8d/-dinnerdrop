@@ -16,7 +16,7 @@ import type { AutoPlanProfile } from '@/lib/autoplan'
 
 const ACTIVE_DAYS = 45
 const UNUSUAL = /\b(curry|thai|harissa|jerk|gochujang|korean|tikka|masala|risotto|polenta|scallops?|tofu|tempeh|miso|kimchi|ramen|pho|tagine|shakshuka)\b/i
-const SPICY = /\b(spicy|chipotle|jalape(n|ñ)o|sriracha|buffalo|cajun|blackened|habanero|chili crisp|hot honey)\b/i
+const SPICY = /\b(spicy|chipotle|jalape(n|ñ)o|sriracha|buffalo|cajun|blackened|habanero|chili crisp|hot honey|curry paste|(thai |red |green |panang |massaman )curry|vindaloo|szechuan|sichuan|kung pao|sambal|chili oil)\b/i
 
 export type DraftProfile = AutoPlanProfile & { settings: unknown; timezone: string | null; household_id: string | null; email: string | null }
 

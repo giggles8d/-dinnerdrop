@@ -13,7 +13,10 @@ const FISH = 'fish|salmon|tilapia|cod|tuna|halibut|mahi|catfish|haddock|trout|po
 const SHELLFISH = 'shellfish|shrimp|prawns?|crab|lobster|scallops?|clams?|mussels?|oysters?|crawfish|crayfish|calamari|squid|langostinos?'
 export const DISLIKE_PATTERNS: Record<string, RegExp> = {
   'bell pepper': /\b(bell )?peppers?\b(?!oni)/,
-  spicy: /\b(spicy|blackened|cajun|buffalo|chipotle|jalape[nñ]os?|habaneros?|serranos?|sriracha|hot sauce|nashville hot|diablo|arrabbiata|jerk|harissa|gochujang|chili crisp|red pepper flakes|crushed red pepper|cayenne)\b/,
+  // Dec 8 2026: a mild-spice family whose setup says "Spicy food" got Thai-Spiced Turkey Burgers (thai red curry paste) as
+  // their no-vote week; curry pastes and Thai/Szechuan heat count as spicy too ("spiced" alone does not: a spiced
+  // chickpea curry is warm, not hot).
+  spicy: /\b(spicy|blackened|cajun|buffalo|chipotle|jalape[nñ]os?|habaneros?|serranos?|sriracha|hot sauce|nashville hot|hot honey|diablo|arrabbiata|jerk|harissa|gochujang|chili crisp|chili oil|chili garlic|sambal|red pepper flakes|crushed red pepper|cayenne|curry paste|(?:thai |red |green |yellow |panang |massaman )curry|vindaloo|szechuan|sichuan|kung pao|peri[- ]peri|piri[- ]piri|thai chil(?:i|e)s?|hot italian sausage|pepper jack)\b/,
   seafood: new RegExp(`\\b(seafood|${FISH}|${SHELLFISH})\\b`),
   fish: new RegExp(`\\b(${FISH})\\b`),
   shellfish: new RegExp(`\\b(${SHELLFISH})\\b`),
