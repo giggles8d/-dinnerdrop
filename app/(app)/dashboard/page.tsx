@@ -292,10 +292,12 @@ function DashboardContent() {
     setLoading(true)
     try {
       const res = await fetch('/api/first-plan', { method: 'POST' })
-      const r = await res.json().catch(() => null) as { ok?: boolean; meals?: Meal[]; totalCost?: number; options?: Meal[]; pickCount?: number } | null
+      const r = await res.json().catch(() => null) as { ok?: boolean; meals?: Meal[]; totalCost?: number; options?: Meal[]; pickCount?: number; weekStart?: string | null } | null
       if (r?.ok && r.meals?.length) {
         // 12–15 dinners to choose from, with the starter week pre-picked (the saved week stays as a fallback).
         const offered = r.options ? offerOptions(r.options, r.meals, 'first') : false
+        // The week the server saved it under, so the family's picks replace that week (not the browser's Monday).
+        if (r.weekStart) setCurrentWeekStart(r.weekStart)
         setMeals(r.meals)
         setListSent(false)
         setTotalCost(r.totalCost ?? r.meals.reduce((s, m) => s + (Number(m.estimatedCost) || 0), 0))
@@ -560,6 +562,15 @@ function DashboardContent() {
         next.delete(meal.day)
       } else {
         next.add(meal.day)
+        // A week, not a wish list (Dec 7 2026: a family of 2 tapped 13 of 15 options and got an 82-item store list).
+        // Past the week's dinners (plus the one extra night the planner allows), the newest tap replaces the oldest
+        // pick — the pre-checked starters go first, since they were added first.
+        const limit = Math.min(Math.max(planShape.dinnersPerWeek, 1) + 1, 7)
+        while (next.size > limit) {
+          const oldest = next.values().next().value
+          if (oldest === undefined) break
+          next.delete(oldest)
+        }
       }
       return next
     })
@@ -571,7 +582,11 @@ function DashboardContent() {
     setGenerateError('')
     try {
       // pickedByFamily: they chose these themselves, so the "pick your week" options don't reopen (/api/week-options).
-      const confirmed = assignNights(selectedMeals, planShape).map((m) => ({ ...m, pickedByFamily: true }))
+      // Never more than a week of dinners (7 nights), whatever the picker let through.
+      const confirmed = assignNights(selectedMeals.slice(-7), planShape).map((m) => ({ ...m, pickedByFamily: true }))
+      // Picks from the week's options replace the week that was offered (its saved week_start); a plain confirm
+      // keeps the trip key or this Monday as before.
+      const fromOptions = pendingMeals[0]?.day === 'O1'
       const confirmedCost = confirmed.reduce((sum, m) => sum + m.estimatedCost, 0)
 
       // Library signal: what this family kept vs. passed on (fire and forget).
@@ -587,7 +602,7 @@ function DashboardContent() {
 
       await supabase.from('meal_plans').insert({
         user_id: user.id,
-        week_start: tripKey ?? mondayISO(),
+        week_start: tripKey ?? ((fromOptions && currentWeekStart) || mondayISO()),
         meals: confirmed,
         grocery_list: {},
         total_estimated_cost: confirmedCost,
@@ -604,7 +619,6 @@ function DashboardContent() {
       localStorage.setItem('current-meals', JSON.stringify(confirmed))
       // Nov 10 2026: 7 of 9 new families picked their week but only 1 sent it to a store. After picking from the
       // week's options, go straight to the list with the send button up top.
-      const fromOptions = pendingMeals[0]?.day === 'O1'
       setPendingMeals([])
       setSelectedIds(new Set())
       if (fromOptions) { firstPlanFlow.current = false; track('picked_to_list', { dinners: confirmed.length }); router.push('/grocery-list?picked=1') }

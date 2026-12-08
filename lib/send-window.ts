@@ -13,6 +13,7 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { sendSms } from '@/lib/notify'
+import { refreshCookTonight } from '@/lib/cook-tonight'
 
 export const UNKNOWN_TZ = 'America/Los_Angeles'
 const DEFAULT_TZ = 'America/New_York'
@@ -133,11 +134,23 @@ export async function flushOutbox(admin: SupabaseClient, budgetMs = 15000): Prom
       out.skipped++
       continue
     }
+    // "Tonight's dinner" was composed hours ago by the cron, off a plan that can be stale (cached cron read, a vote
+    // closing, a SWAP). Re-read the plan now: a changed dinner gets the fresh text, no dinner tonight means no text.
+    let body = row.body
+    if (row.intent === 'cook_tonight') {
+      const fresh = await refreshCookTonight(admin, row.household_id, row.body)
+      if (fresh === null) {
+        await admin.from('sms_outbox').update({ sent_at: new Date().toISOString(), skipped: true }).eq('id', row.id)
+        out.skipped++
+        continue
+      }
+      body = fresh
+    }
     // Claim the row first so two overlapping polls can't both send it.
-    const { data: claimed } = await admin.from('sms_outbox').update({ sent_at: new Date().toISOString() }).eq('id', row.id).is('sent_at', null).select('id')
+    const { data: claimed } = await admin.from('sms_outbox').update({ sent_at: new Date().toISOString(), body }).eq('id', row.id).is('sent_at', null).select('id')
     if (!claimed?.length) continue
-    const r = await sendSms(row.to_number, row.body, row.media_url ?? undefined)
-    await admin.from('sms_messages').insert({ household_id: row.household_id, member_id: row.member_id, direction: 'out', to_number: row.to_number, body: row.body, intent: row.intent, twilio_sid: r.sid ?? null })
+    const r = await sendSms(row.to_number, body, row.media_url ?? undefined)
+    await admin.from('sms_messages').insert({ household_id: row.household_id, member_id: row.member_id, direction: 'out', to_number: row.to_number, body, intent: row.intent, twilio_sid: r.sid ?? null })
     await admin.from('sms_outbox').update({ twilio_sid: r.sid ?? null }).eq('id', row.id)
     out.sent++
   }

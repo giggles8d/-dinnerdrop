@@ -19,15 +19,15 @@ import { shelfBudget } from '@/lib/budget'
 import type { Meal } from '@/types'
 
 export type FirstPlanResult =
-  | { ok: true; meals: Meal[]; totalCost: number; existing: boolean }
+  | { ok: true; meals: Meal[]; totalCost: number; existing: boolean; weekStart: string | null }
   | { ok: false; reason: string }
 
 export async function buildFirstPlan(admin: SupabaseClient, userId: string, opts: { afterSetup?: boolean } = {}): Promise<FirstPlanResult> {
   // Finished setup after we'd built them a starter week (lib/starter-week)? Rebuild it from their answers.
   if (opts.afterSetup) await dropStarterWeek(admin, userId).catch(() => false)
   // Never overwrite: anyone who already has a plan keeps it.
-  const { data: existing } = await admin.from('meal_plans').select('meals, total_estimated_cost').eq('user_id', userId).order('created_at', { ascending: false }).limit(1)
-  if (existing?.[0]) return { ok: true, meals: existing[0].meals as Meal[], totalCost: Number(existing[0].total_estimated_cost) || 0, existing: true }
+  const { data: existing } = await admin.from('meal_plans').select('meals, total_estimated_cost, week_start').eq('user_id', userId).order('created_at', { ascending: false }).limit(1)
+  if (existing?.[0]) return { ok: true, meals: existing[0].meals as Meal[], totalCost: Number(existing[0].total_estimated_cost) || 0, existing: true, weekStart: (existing[0].week_start as string | null) ?? null }
 
   // Every new family starts with 14 days of Family (texting, profiles, reminders) — no card.
   await grantNewFamilyTrial(admin, userId).catch(() => {})
@@ -36,10 +36,14 @@ export async function buildFirstPlan(admin: SupabaseClient, userId: string, opts
     if (built.reason === 'not enough library recipes') await trackStep(admin, userId, 'first_plan_failed', { found: built.found ?? 0 })
     return { ok: false, reason: built.reason }
   }
-  const saved = await savePlan(admin, userId, mondayOf(new Date()), built.meals, built.shape)
+  // The week this plan is saved under goes back to the dashboard: when the family then picks their dinners from
+  // the options, the picks replace THIS week, not whatever Monday their phone's clock says (Dec 7 2026: a Saturday
+  // night sign-up got her week saved for Monday Dec 7 by the server but her picks saved for Nov 30 by the browser).
+  const weekStart = mondayOf(new Date())
+  const saved = await savePlan(admin, userId, weekStart, built.meals, built.shape)
   const totalCost = saved.reduce((s, m) => s + (Number(m.estimatedCost) || 0), 0)
   await trackStep(admin, userId, 'first_plan_saved', { source: 'library', count: saved.length })
-  return { ok: true, meals: saved, totalCost, existing: false }
+  return { ok: true, meals: saved, totalCost, existing: false, weekStart }
 }
 
 /**

@@ -9,9 +9,10 @@ import { sendFamilyText } from '@/lib/send-window'
 import { hasOrdered, reorderText, REORDER_ASK } from '@/lib/reorder'
 import { leaderLabel } from '@/lib/family-ask'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { mergeSettings, WEEKDAY_LABEL, WEEKDAYS, tripsConfig, type Settings, type Channel } from '@/lib/settings'
-import { isClassic, resolveTrips, tripInstances, tonightTrip, voteTripOn, addDays } from '@/lib/trips'
-import { localNow, mondayOf, timeLabel } from '@/lib/plan'
+import { mergeSettings, WEEKDAYS, tripsConfig, type Settings, type Channel } from '@/lib/settings'
+import { isClassic, resolveTrips, tripInstances, voteTripOn, addDays } from '@/lib/trips'
+import { localNow, mondayOf } from '@/lib/plan'
+import { tonightFor } from '@/lib/cook-tonight'
 import { autoPlan } from '@/lib/autoplan'
 import { sendEmail, emailShell, smsConfigured } from '@/lib/notify'
 import { attachLibraryImages } from '@/lib/library-images'
@@ -132,7 +133,6 @@ export async function runDailyReminders(admin: SupabaseClient, now: Date = new D
       const settings = mergeSettings(p.settings)
       const tz = p.timezone || 'America/New_York'
       const { weekday } = localNow(tz, now)
-      const todayLabel = WEEKDAY_LABEL[weekday]
       const canEmail = !!p.email && !p.email_unsubscribed
       const family = isFamilyProfile(p)
       // Shopping trips (Nov 1 2026). Classic families (Monday week, one trip) skip every trip branch below.
@@ -285,24 +285,22 @@ export async function runDailyReminders(admin: SupabaseClient, now: Date = new D
       }
 
       // ---- tonight's dinner ----
+      // One helper (lib/cook-tonight) composes it here and again at send time, since the held text can go stale.
       const cook = settings.schedule.reminders.cookTonight
-      if (cook.channel !== 'off' && settings.plan.cookDays.includes(weekday)) {
-        const tt = tripMode ? tonightTrip(tcfg, today) : null
-        const cq = admin.from('meal_plans').select('meals').eq('user_id', p.id)
-        const { data: plan } = tripMode && !tt ? { data: null } : await (tt ? cq.eq('week_start', tt.key) : cq).order('created_at', { ascending: false }).limit(1).single()
-        const tonight = ((plan?.meals as Meal[]) ?? []).find((m) => m.day === todayLabel)
-        if (tonight) {
-          const line = `${tonight.name} — ${timeLabel(tonight)}`
+      if (cook.channel !== 'off') {
+        const t = await tonightFor(admin, p, now)
+        if (t) {
+          const tonight = t.meal
           if (wantsEmail(cook.channel) && canEmail) {
             await sendEmail(p.email!, `Tonight: ${tonight.name}`, emailShell(
               `Tonight's dinner`,
-              `<p><strong>${line}</strong></p>${tonight.steps?.length ? `<ol>${tonight.steps.slice(0, 5).map((s) => `<li>${s}</li>`).join('')}</ol>` : ''}`,
-              { label: 'Open cook mode', href: `${APP}/recipe/${encodeURIComponent(tonight.day.toLowerCase())}?cook=1` }
+              `<p><strong>${t.line}</strong></p>${tonight.steps?.length ? `<ol>${tonight.steps.slice(0, 5).map((s) => `<li>${s}</li>`).join('')}</ol>` : ''}`,
+              { label: 'Open cook mode', href: t.steps }
             ))
             report.cookReminders++
           }
           if (wantsSms(cook.channel) && family) {
-            await textAdults(admin, p, settings, `DinnerDrop tonight: ${line}. Steps: ${APP}/recipe/${encodeURIComponent(tonight.day.toLowerCase())}?cook=1`, 'cook_tonight', { at: cook.time, sameDayOnly: true })
+            await textAdults(admin, p, settings, t.body, 'cook_tonight', { at: cook.time, sameDayOnly: true })
             report.cookReminders++
           }
         }
