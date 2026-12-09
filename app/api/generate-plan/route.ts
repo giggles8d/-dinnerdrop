@@ -239,12 +239,35 @@ export async function POST(request: Request) {
     let bringBack: Meal[] = []
     if (mode === 'fresh' && profileRow.household_id) {
       try {
-        const { data: again } = await supabase.from('meal_votes').select('meal_name').eq('household_id', profileRow.household_id).eq('vote', 'again').gte('created_at', new Date(Date.now() - 30 * 86400000).toISOString())
+        const since = new Date(Date.now() - 30 * 86400000).toISOString()
+        const { data: again } = await supabase.from('meal_votes').select('meal_name, created_at').eq('household_id', profileRow.household_id).eq('vote', 'again').gte('created_at', since).order('created_at', { ascending: true })
         const lastPlanNames = new Set((((recentPlans ?? [])[0]?.meals as Meal[]) ?? []).map((m) => normalizeName(m.name)))
-        const wanted = Array.from(new Set((again ?? []).map((v) => normalizeName(v.meal_name)))).filter((n) => !lastPlanNames.has(n)).slice(0, 4)
+        // A bring-back is one ask, not a standing order: once a week saved after the AGAIN text has that dinner,
+        // it's been brought back and leaves the ballot. (Dec 9 2026: a family who texted AGAIN for four dinners on
+        // Nov 26 got the first two of them as options 1 and 2 on every ballot for two weeks, and because nobody
+        // voted, the no-vote close served those two every week — tortilla soup three times in nine days — while
+        // the other two asks were never offered.)
+        const { data: servedPlans } = await supabase.from('meal_plans').select('meals, created_at').eq('user_id', profile.userId).gte('created_at', since)
+        const servedSince = (name: string, votedAt: string) => (servedPlans ?? []).some((p) =>
+          String(p.created_at) > votedAt && (((p.meals as Meal[]) ?? []).some((m) => normalizeName(m.name) === name)))
+        const wanted: string[] = []
+        for (const v of again ?? []) {
+          const n = normalizeName(v.meal_name)
+          if (wanted.includes(n) || lastPlanNames.has(n) || servedSince(n, String(v.created_at))) continue
+          wanted.push(n)
+          if (wanted.length >= 4) break
+        }
         if (wanted.length) {
-          const { data: rows } = await supabase.from('recipes').select('*').in('normalized_name', wanted).limit(4)
-          bringBack = ((rows ?? []) as Parameters<typeof recipeToMeal>[0][]).slice(0, 2)
+          const { data: rows } = await supabase.from('recipes').select('*').in('normalized_name', wanted).limit(8)
+          // .in() returns rows in no particular order: keep the family's order (oldest ask first), one recipe per name.
+          type Row = Parameters<typeof recipeToMeal>[0]
+          const byName = new Map<string, Row>()
+          for (const r of (rows ?? []) as Row[]) {
+            const key = r.normalized_name || normalizeName(r.name)
+            const have = byName.get(key)
+            if (!have || (r.is_public && !have.is_public)) byName.set(key, r)
+          }
+          bringBack = wanted.map((n) => byName.get(n)).filter((r): r is Row => !!r).slice(0, 2)
             .map((r, i) => ({ ...recipeToMeal(r, `B${i + 1}`, profile.familySize), tags: ['family pick', ...((r as { tags?: string[] }).tags ?? []).slice(0, 2)] }))
         }
       } catch (e) {
