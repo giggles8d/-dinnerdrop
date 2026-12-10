@@ -111,9 +111,19 @@ export async function foodFacts(admin: SupabaseClient, m: MemberRow, owner: Owne
   return facts
 }
 
-export async function latestPlan(admin: SupabaseClient, userId: string): Promise<{ id: string; week_start: string; meals: Meal[] } | null> {
-  const { data } = await admin.from('meal_plans').select('id, week_start, meals').eq('user_id', userId).order('created_at', { ascending: false }).limit(1).single()
-  return data ? { id: data.id, week_start: data.week_start, meals: (data.meals as Meal[]) ?? [] } : null
+export async function latestPlan(admin: SupabaseClient, userId: string): Promise<{ id: string; week_start: string; created_at: string; meals: Meal[] } | null> {
+  const { data } = await admin.from('meal_plans').select('id, week_start, created_at, meals').eq('user_id', userId).order('created_at', { ascending: false }).limit(1).single()
+  return data ? { id: data.id, week_start: data.week_start, created_at: data.created_at, meals: (data.meals as Meal[]) ?? [] } : null
+}
+
+/**
+ * Has this week's list already gone to a store? (a grocery_handoffs row since the plan was built, same check as
+ * lib/sunday-drop). Dec 10 2026: a family sent their Instacart cart at 7:06 AM, swapped Monday by text at 7:10 and
+ * were told "Your list updates when you open it" — true for the list page, not for the cart they had just sent.
+ */
+async function cartSentSince(admin: SupabaseClient, userId: string, since: string): Promise<boolean> {
+  const { count } = await admin.from('grocery_handoffs').select('id', { count: 'exact', head: true }).eq('user_id', userId).gte('created_at', since)
+  return (count ?? 0) > 0
 }
 
 const DAY_INDEX: Record<string, number> = { mon: 0, tue: 1, wed: 2, thu: 3, fri: 4, sat: 5, sun: 6 }
@@ -1676,6 +1686,11 @@ export async function swapPlanDinners(admin: SupabaseClient, owner: OwnerRow, nu
   // grocery_list {} = the grocery page rebuilds this week's list from the new dinners (Nov 8 2026: a texted swap left the old
   // dinner's ingredients on the list). Lines already sent to a store are kept by the page.
   await admin.from('meal_plans').update({ meals, total_estimated_cost: total, grocery_list: {} }).eq('id', plan.id)
+  // A cart sent before this swap still holds the old dinner's items; say so instead of "your list updates".
+  const sentAlready = await cartSentSince(admin, owner.id, plan.created_at).catch(() => false)
+  const listNote = sentAlready
+    ? ` Heads-up: the cart you already sent has the old ${changed.length === 1 ? 'dinner' : 'dinners'}' items, so grab the new ones from your list → ${listUrl(owner.id)}`
+    : ' Your list updates when you open it.'
   const leader = leaderLabel(owner)
   const { data: fam } = await admin.from('household_members').select('*').eq('household_id', owner.household_id)
   let told = 0
@@ -1683,7 +1698,7 @@ export async function swapPlanDinners(admin: SupabaseClient, owner: OwnerRow, nu
     if (mm.profile_id === owner.id) continue
     if (await textMember(admin, mm, `${leader} changed the week: ${changed.map((c) => `${c.old.day || 'a night'} is now ${c.meal.name}`).join('; ')}.`, 'plan_change')) told++
   }
-  return `Done ✨ Your week now:\n${numberedWeek(meals, new Set(changed.map((c) => c.n)))}\nWant another change? Reply its number.${told ? ' I let the family know.' : ''} Your list updates when you open it.`
+  return `Done ✨ Your week now:\n${numberedWeek(meals, new Set(changed.map((c) => c.n)))}\nWant another change? Reply its number.${told ? ' I let the family know.' : ''}${listNote}`
 }
 
 /** "SWAP" with no number: show the week so one reply does it. */
