@@ -1,0 +1,4 @@
+{"episode": "Fruit Moms Ep 18 'Booked Every Night'", "frames": {"c211": "f45e84fa-0d9d-49c9-bbe2-983f4d9f2e85", "c212": "cc083c00-42af-4778-964c-5bedcc68482a", "c213": "a583003e-7b47-4d3f-a058-7a62cfeb2e88"},
+ "frame_model": "nano_banana_2 + image_references fe5de01d (single-panel cast)", "video_jobs": {"c211": "c9cba3ef-f0b1-45f4-be50-78d7079267ed", "c212": "248528e4-0e7d-49a3-aa05-c74b4f4475b9", "c213": "e64e559c-b523-43fe-aaae-532422906257"},
+ "model": "veo3_1 high, clean first take", "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/cfa56dec-39c6-4832-adc3-8c08da218d3a.mp4",
+ "build": "cp e18/c21?.mp4 clips/ && EP_DATE=2026-12-10 python3 assemble.py e18"}

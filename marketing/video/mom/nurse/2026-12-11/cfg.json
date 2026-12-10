@@ -1,0 +1,16 @@
+{
+ "out": "2026-12-11_NurseMom_Ep9_WhoEatsWhat.mp4",
+ "ai_banner": false,
+ "end_ai_line": false,
+ "hook_text": ["ER nurse vs. who eats what"],
+ "app_over": {
+  "c2.mp4": {"face": 1.6, "segs": [[54, 62, "Planned around each kid"]]},
+  "c3.mp4": {"face": 1.4, "segs": [[88, 97, "The whole week, for all 3"], [136, 152, "To your cart, one tap"]]}
+ },
+ "app_after": 0,
+ "app": [],
+ "cta_y": [1180, 1290],
+ "end_seconds": 1.8,
+ "end": ["Three kids. One plan.", "14 days of Family free. No card.", "dinnerdrop.app/go/nurse"],
+ "end_note": "We don't deliver food. We plan it."
+}

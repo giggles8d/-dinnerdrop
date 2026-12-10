@@ -1,0 +1,10 @@
+{"presenter": "DinnerDrop-Mom 43682e65-f5f6-4cb3-8ffa-c854db262259", "angle": "1 free to try, no card", "location": "school pickup line, inside parked car (then kitchen counter, stove)",
+ "start_frames": ["fb61af59-04aa-4d4c-b2f0-30f299b2fe8a", "8b8f7088-9fca-4afb-93f1-d63020beb21e", "beb64261-387f-443e-90ed-bd85b3008d42 (reused 11-28 stove)"],
+ "video_jobs": {"c1": "8d8457e7-4316-407e-9c7f-60eb9e39f7db", "c2": "5c879b2b-1bc6-4faf-9d5c-8420873255e1", "c3": "eeb324f8-d4f2-4db8-9d24-6df6dcf9685a"},
+ "lines": {"c1": "I'm in the pickup line with ten minutes and zero dinner plans. Watch this.",
+           "c2": "No card to try it. Three quick questions... and five dinners just showed up for the whole week.",
+           "c3": "The grocery list builds itself. One tap to Instacart. Free for fourteen days, no card."},
+ "model": "veo3_1 high (credits 3001), all clips back in ~3 min, clean first take",
+ "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/bb87dad8-058f-4afd-99f7-d0a803ff1cba.mp4",
+ "status": "SCHEDULED 2026-12-10 4:30 PM ET on TikTok, YouTube Shorts, Facebook Reels via Publer (by Claude, 12-10)",
+ "build": "python3 mom/build_mom.py mom/2026-12-10"}

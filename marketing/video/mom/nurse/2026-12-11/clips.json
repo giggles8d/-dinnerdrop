@@ -1,0 +1,11 @@
+{
+ "element": "04f41778-2a13-4136-afa8-86af51c849d6 (DinnerDrop-NurseMom-v2)",
+ "voice": "Hallie preset 10274bf1-fb93-554f-b59f-d620a920fd36 (voice_change on every clip)",
+ "model": "veo3_1 high (credits 3001); clips back in ~5 min",
+ "start_frames": {"c1": "bcbdb3f5-0f9a-4a76-a1e8-7940ff63dfc7 (break room, reused from Ep 7)", "c2": "3d01866a-e764-4cc7-a75f-26cff62b77a2 (kitchen counter, reused from Ep 6)", "c3": "1d578d31-bd04-4101-8d22-8528766239aa (stove, reused from Ep 6)", "c4": "2cddd6f0-1205-4003-93be-5e76256bdb86 (table, four plates, reused from Ep 7 v2)"},
+ "video_jobs": {"c1": "ccf6d0a8-0f65-4d75-a660-7cd8bd9fb556", "c2": "2fd88a77-f7d6-4400-b02f-e9f965239b86 (take 1 65b730fd rejected: finger counting read as a rude gesture)", "c3": "0f58c035-5e43-4606-a6ba-64fbff0c9f50", "c4": "491b5076-75da-43b2-a2a4-f31e338e7b83"},
+ "voice_changed": {"c1": "9f31c400-16ed-4c26-a40a-f98514611d38", "c2": "b6dbe626-c565-4127-a2e4-cc69adfdfc36", "c3": "20346ae9-af75-49b9-b4e2-4ee7477dcdf5", "c4": "4e4e25d1-97b5-4011-bf46-d01e0458877d"},
+ "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/3f479e25-3e3e-42dd-b199-7128b7094654.mp4",
+ "status": "SCHEDULED 2026-12-11 4:30 PM ET on TikTok, YouTube Shorts, Facebook Reels via Publer (by Claude, 12-10)",
+ "build": "python3 mom/build_mom.py mom/nurse/2026-12-11"
+}
