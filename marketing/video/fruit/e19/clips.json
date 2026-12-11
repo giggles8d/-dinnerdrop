@@ -1,0 +1,4 @@
+{"episode": "Fruit Moms Ep 19 'Cookies for Dinner'", "frames": {"c221": "0031d697-5802-4c28-8610-57a8aa3072ae", "c222": "393e0953-d854-4758-b6fe-0e46de5edc19", "c223": "ab6566b4-d6e9-4806-8b5d-d70a8b5efe75"},
+ "frame_model": "nano_banana_2 (ran as nano_banana_flash) + image_references fe5de01d (single-panel cast)", "video_jobs": {"c221": "71934b64-3c24-4401-a6ad-ca26f6d6693c", "c222": "66c9389c-e2f0-452c-80bf-6f681a3da1ec", "c223": "04a605d3-3d16-4227-a359-7a59046e3cc5"},
+ "model": "veo3_1 high, clean first take", "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/138fba2f-c9d0-4300-b3d4-4468348019b4.mp4",
+ "build": "cp e19/c22?.mp4 clips/ && EP_DATE=2026-12-11 python3 assemble.py e19"}

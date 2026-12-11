@@ -1,0 +1,10 @@
+{"presenter": "DinnerDrop-Mom 43682e65-f5f6-4cb3-8ffa-c854db262259", "angle": "7 type the dinners you loved and it rebuilds them", "location": "couch after bedtime, Saturday night (then kitchen counter at night, stove)",
+ "start_frames": ["6d1567ef-0009-4d59-9d12-8e470013fcff (couch)", "b18b57ff-25cf-4bcd-a2ac-e7cf346adb22 (night counter)", "b6c3f6db-b8e0-4d7e-b325-21ffe484c69d (stove, spaghetti; first try 64f9e8fd had labeled spice jars)"],
+ "video_jobs": {"c1": "c479b685-b4ac-4679-9b8a-06fcf99a3f5e", "c2": "5cc4b126-bd2c-4b13-a7ca-a1c7d5351752", "c3": "cd7df8c7-cd0b-4c4c-99bf-79b433ebaed1"},
+ "lines": {"c1": "Kids are finally asleep... and I just realized I have zero dinners planned for next week. Watch this.",
+           "c2": "I just typed in the dinners my family actually loved... and it rebuilt them into next week's plan.",
+           "c3": "Five dinners, one grocery list, one tap to Instacart. Free for fourteen days, no card."},
+ "model": "veo3_1 high, clean first take, ~3 min",
+ "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/d59bf10f-7363-40e0-972c-cf2662defe24.mp4",
+ "status": "SCHEDULED 2026-12-12 4:30 PM ET on TikTok, YouTube Shorts, Facebook Reels via Publer (by Claude, 12-11)",
+ "build": "python3 mom/build_mom.py mom/2026-12-12"}

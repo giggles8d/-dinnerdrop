@@ -1,0 +1,12 @@
+{
+ "out": "2026-12-12_Mom_CouchRebuildFavorites.mp4",
+ "hook_text": ["Kids asleep.", "Zero dinners planned."],
+ "labels": {"c2.mp4": "Type the dinners you loved", "c3.mp4": "One tap to your cart"},
+ "app": [[54, 62, "Your favorites, rebuilt"], [110, 122, "The grocery list, done"]],
+ "app_after": 1,
+ "app_seconds": 6.5,
+ "ai_banner": false,
+ "end": ["Switching from eMeals?", "14 days of Family free. No card.", "dinnerdrop.app/emeals"],
+ "end_note": "We don't deliver food. We plan it.",
+ "end_ai_line": false
+}
