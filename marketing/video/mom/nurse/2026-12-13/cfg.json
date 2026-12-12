@@ -1,0 +1,16 @@
+{
+ "out": "2026-12-13_NurseMom_Ep10_WeeklyAd.mp4",
+ "ai_banner": false,
+ "end_ai_line": false,
+ "hook_text": ["ER nurse vs. the weekly ad"],
+ "app_over": {
+  "c2.mp4": {"face": 1.6, "segs": [[54, 62, "Built around this week's ads"]]},
+  "c3.mp4": {"face": 1.4, "segs": [[110, 122, "One grocery list"], [136, 152, "To your cart, one tap"]]}
+ },
+ "app_after": 0,
+ "app": [],
+ "cta_y": [1180, 1290],
+ "end_seconds": 1.8,
+ "end": ["Your stores' ads, read.", "14 days of Family free. No card.", "dinnerdrop.app/go/nurse"],
+ "end_note": "We don't deliver food. We plan it."
+}

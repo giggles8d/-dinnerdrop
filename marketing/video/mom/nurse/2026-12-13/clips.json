@@ -1,0 +1,11 @@
+{
+ "element": "04f41778-2a13-4136-afa8-86af51c849d6 (DinnerDrop-NurseMom-v2)",
+ "voice": "Hallie preset 10274bf1-fb93-554f-b59f-d620a920fd36 (voice_change on every clip)",
+ "model": "veo3_1 high (credits 2422); clips back in ~4 min",
+ "start_frames": {"c1": "be2efe2c-d9f8-4577-81ec-34f91a2cec11 (hospital garage car, reused from Ep 5)", "c2": "3d01866a-e764-4cc7-a75f-26cff62b77a2 (counter)", "c3": "1d578d31-bd04-4101-8d22-8528766239aa (stove)", "c4": "40135963-3ce7-4391-b197-e34aa06a45ec (uploaded still from take-1 c4 at 1.6 s — close table selfie)"},
+ "video_jobs": {"c1": "930dc5f3-10b2-4f70-ae4c-3e97dd46b654", "c2": "56e5fa01-4569-4307-a512-060e6474aa54", "c3": "997dde34-85ee-4b42-a744-2e2f11ae07da", "c4": "d08b13d7-d9ef-474a-8704-6f6311d84f51 (take 1 4a8c398e from table frame 2cddd6f0 morphed/zoomed from the wide table shot into a close selfie over the first ~1 s while she was already talking — rejected)"},
+ "voice_changed": {"c1": "3b41033c-397b-4dde-aa85-d3ee1603a17c", "c2": "2f6d9114-6114-4464-8009-73f109b6a830", "c3": "37d72aa6-77fb-4c54-9c80-5bda3d14ab8b", "c4": "af468903-ec53-44a2-9b75-7b7f4b766f5c"},
+ "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/bf5bbbd9-c573-4e51-8886-23c3f7e0233a.mp4",
+ "status": "SCHEDULED 2026-12-13 4:30 PM ET on TikTok, YouTube Shorts, Facebook Reels via Publer (by Claude, 12-12)",
+ "build": "python3 mom/build_mom.py mom/nurse/2026-12-13"
+}

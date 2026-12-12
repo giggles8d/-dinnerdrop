@@ -1,0 +1,4 @@
+{"episode": "Fruit Moms Ep 20 'Wrapped Up'", "frames": {"c241": "eef1f0a3-90f3-47a4-affc-6b4a05a910f0", "c242": "b7a2df16-5c66-40bc-b985-34dd2e468cfa", "c243": "c5183e41-b322-476d-813b-e5d04cbb1cd4"},
+ "frame_model": "nano_banana_2 (ran as nano_banana_flash) + image_references fe5de01d (single-panel cast)", "video_jobs": {"c241": "50a26dd5-5d64-4c88-bb36-c755a6ece7e7", "c242": "59615030-993e-41cf-a27a-e9df13420ed0", "c243": "9948c41d-a5e6-4173-8d80-7c48c46ec7d3"},
+ "model": "veo3_1 high, clean first take", "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/da8d82ec-c6af-44bd-8ce5-75f532774fa8.mp4",
+ "build": "cp e20/c24?.mp4 clips/ && EP_DATE=2026-12-12 python3 assemble.py e20"}
