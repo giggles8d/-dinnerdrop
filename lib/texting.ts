@@ -155,8 +155,10 @@ function againListFrom(body: string | null | undefined): string[] {
 
 async function sentThisWeek(admin: SupabaseClient, memberId: string): Promise<number> {
   const since = new Date(Date.now() - 7 * 86400000).toISOString()
-  // Only proactive texts count toward the weekly cap — replies to their own messages and the opt-in don't.
-  const { count } = await admin.from('sms_messages').select('id', { count: 'exact', head: true }).eq('member_id', memberId).eq('direction', 'out').gte('created_at', since).not('intent', 'in', '("reply","opt_in","dinner_ask")')
+  // Only proactive texts count toward the weekly cap — replies to their own messages, the opt-in and a care text
+  // about their own issue (admin_message) don't. Dec 12 2026: two care texts + the ballot + shop day hit Heather's
+  // cap of 4, so her next ballot was never sent and the no-vote week went out instead.
+  const { count } = await admin.from('sms_messages').select('id', { count: 'exact', head: true }).eq('member_id', memberId).eq('direction', 'out').gte('created_at', since).not('intent', 'in', '("reply","opt_in","dinner_ask","admin_message")')
   return count ?? 0
 }
 

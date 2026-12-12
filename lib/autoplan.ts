@@ -45,6 +45,10 @@ export async function buildWeekMeals(admin: SupabaseClient, p: AutoPlanProfile, 
   const { data: favs } = await admin.from('favorites').select('meal_data').eq('user_id', p.id)
   const res = await fetch(`${base}/api/generate-plan`, {
     method: 'POST',
+    // Never from Next's fetch cache: the weekly cron is a GET route handler, and Next 14 caches even POST fetches
+    // there by URL + body. A family's body is the same every week, so from Nov 15 to Dec 12 2026 every ballot and
+    // auto-plan came back as the first week's answer (23 of 26 voting families got the identical ballot 3 weeks running).
+    cache: 'no-store',
     headers: { 'Content-Type': 'application/json', authorization: `Bearer ${process.env.CRON_SECRET}` },
     body: JSON.stringify({
       userId: p.id,
@@ -104,6 +108,7 @@ export async function generateCandidates(admin: SupabaseClient, p: AutoPlanProfi
   const { data: favs } = await admin.from('favorites').select('meal_data').eq('user_id', p.id)
   const res = await fetch(`${base}/api/generate-plan`, {
     method: 'POST',
+    cache: 'no-store',   // see buildWeekMeals: never Next's fetch cache
     headers: { 'Content-Type': 'application/json', authorization: `Bearer ${process.env.CRON_SECRET}` },
     body: JSON.stringify({
       userId: p.id,
@@ -168,6 +173,7 @@ export async function rebuildWeek(admin: SupabaseClient, p: AutoPlanProfile, set
   const { data: favs } = await admin.from('favorites').select('meal_data').eq('user_id', p.id)
   const res = await fetch(`${base}/api/generate-plan`, {
     method: 'POST',
+    cache: 'no-store',   // see buildWeekMeals: never Next's fetch cache
     headers: { 'Content-Type': 'application/json', authorization: `Bearer ${process.env.CRON_SECRET}` },
     body: JSON.stringify({
       userId: p.id,
