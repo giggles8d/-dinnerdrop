@@ -1,0 +1,4 @@
+{"episode": "Fruit Moms Ep 21 'Party Week'", "frames": {"c251": "5b9a9989-868b-40d4-a1f4-cdcb6233b924", "c252": "f76eb2cd-8497-493c-974b-d79a3c7bb743", "c253": "aef7fba9-c876-48a9-ab60-402cb9019e2d"},
+ "frame_model": "nano_banana_2 (ran as nano_banana_flash) + image_references fe5de01d (single-panel cast)", "video_jobs": {"c251": "ccc3f3f2-9ac6-49f2-be0e-d49721f90a55", "c252": "c8dc6ab7-e6f8-4204-ba90-df6113e6841b", "c253": "0c04ee53-bae0-4961-a064-85cfbad30a36"},
+ "model": "veo3_1 high, clean first take", "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/5a24f7c7-b3e1-40fe-bbfb-7f91bd86fdef.mp4",
+ "build": "cp e21/c25?.mp4 clips/ && EP_DATE=2026-12-13 python3 assemble.py e21"}

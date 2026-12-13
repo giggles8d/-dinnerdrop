@@ -1,0 +1,10 @@
+{"presenter": "DinnerDrop-Mom 43682e65-f5f6-4cb3-8ffa-c854db262259", "angle": "3 family votes by text", "location": "grocery store parking lot, inside parked car (then kitchen counter, stove)",
+ "start_frames": ["1423ca15-26f7-466d-96fb-86aa25274a23 (reused 11-14 grocery lot)", "8b8f7088-9fca-4afb-93f1-d63020beb21e (reused 12-10 counter)", "beb64261-387f-443e-90ed-bd85b3008d42 (reused 11-28 stove)"],
+ "video_jobs": {"c1": "aae3eb99-f4c1-4c75-bdda-b404df3adbc4", "c2": "80de8fef-d937-483e-b569-9c8626e78e7d", "c3": "08dbdd23-e5f9-481e-9594-2cfedbd5cb39"},
+ "lines": {"c1": "Monday grocery run. And every night it's the same fight over dinner. So I stopped picking. Watch this.",
+           "c2": "Now everybody votes on dinner by text. Five dinners for the week... and they picked every one.",
+           "c3": "One grocery list, one tap to Instacart. And no arguing at the table. Free for fourteen days, no card."},
+ "model": "veo3_1 high, clean first take, ~3 min",
+ "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/2e5420e9-53d8-4ea9-81b0-8e64bf9e6063.mp4",
+ "status": "SCHEDULED 2026-12-14 4:30 PM ET on TikTok, YouTube Shorts, Facebook Reels via Publer (by Claude, 12-13)",
+ "build": "python3 mom/build_mom.py mom/2026-12-14"}
