@@ -3,13 +3,18 @@
  * missing the starch or the vegetable, a simple side is added (rice, potatoes, bread; green beans, broccoli, salad)
  * and it goes on the grocery list. Low-carb / keto families get a second vegetable instead of the starch.
  * On by default; Settings → Food → "Full plate" turns it off. Client-safe, no AI.
+ *
+ * Dec 12 2026: Diabetic-friendly counts as low-carb here. A new diabetic family's first week came with frozen garlic
+ * bread on three dinners and steamed rice on a fourth; the Diabetic-friendly style promises "lower carb, carbs from
+ * vegetables and whole grains in modest portions", and texting already treats it like keto/low-carb. The starch the
+ * recipe itself brings (potatoes with steak tips) stays; only the added bread/rice side becomes a second vegetable.
  */
 import type { Ingredient, Meal } from '@/types'
 import { SIDES, SOUP, ASIAN, MEX, MED, type Side } from '@/lib/sides'
 
 const STARCH = /\b(rice|pasta|spaghetti|penne|rigatoni|ziti|macaroni|orzo|noodles?|tortillas?|potato(es)?|fries|tots|hash ?browns?|bread|buns?|rolls?|biscuits?|cornbread|naan|pitas?|flatbreads?|couscous|quinoa|polenta|grits|gnocchi|lasagna|pizza|sandwich|wraps?|tacos?|burritos?|quesadillas?|tostadas?|enchiladas?|pierogi|dumplings?|stuffing|baguette|croutons|tater|sliders?|hoagie|sub rolls?|english muffins?|pancakes?|waffles?)\b/
 const VEG = /\b(broccoli|broccolini|green beans|asparagus|brussels|zucchini|carrots?|(?:bell|sweet|red|green|yellow|orange|mini|poblano|banana) peppers?|peppers|squash|cauliflower|peas|snap peas|snow peas|corn(?! tortillas?| chips| ?starch| syrup| ?meal| ?bread| flakes)|spinach|kale|salad|greens|lettuce|romaine|arugula|slaw|cabbage|cucumbers?|bok choy|eggplant|mushrooms?|okra|beets?|edamame|vegetables?(?! oil| broth| stock| spray| shortening)|veggies?|celery|sweet potato(es)?|butternut)\b/
-const LOW_CARB = /low[- ]?carb|keto|paleo|atkins/i
+const LOW_CARB = /low[- ]?carb|keto|paleo|atkins|diabetic/i
 
 const extra = {
   roastPotatoes: { name: 'Roasted potatoes', minutes: 25, items: [{ name: 'Baby potatoes', quantity: '1.5', unit: 'lb', category: 'Produce' as const }] },
