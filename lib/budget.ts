@@ -6,7 +6,7 @@
  * the budget in Settings brings back more choice).
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { Settings } from '@/lib/settings'
+import { WEEKDAY_LABEL, type Settings, type Weekday } from '@/lib/settings'
 import { dinnerBudget, listRatio, storeFactor } from '@/lib/budget-math'
 import type { Meal } from '@/types'
 import { varietyLimits, varietyOk } from '@/lib/variety'
@@ -29,11 +29,24 @@ export function shelfBudget(weeklyBudget: string | null | undefined, settings: P
 const cost = (m: Meal) => Number(m.estimatedCost) || 0
 
 /** Swap the priciest dinners for cheaper ones until the week fits; swapped-in dinners carry budgetPick. */
-export async function keepInBudget(admin: SupabaseClient, userId: string, meals: Meal[], weeklyBudget: string | null | undefined, settings: Pick<Settings, 'stores'>, opts: { prefer?: Meal[] } = {}): Promise<Meal[]> {
+export async function keepInBudget(admin: SupabaseClient, userId: string, meals: Meal[], weeklyBudget: string | null | undefined, settings: Pick<Settings, 'stores'> & Partial<Pick<Settings, 'plan'>>, opts: { prefer?: Meal[] } = {}): Promise<Meal[]> {
   const cap = shelfBudget(weeklyBudget, settings)
   let total = meals.reduce((s, m) => s + cost(m), 0)
   if (!cap || total <= cap) return meals
   const { libraryWeek } = await import('@/lib/first-plan')
+  // A stand-in takes the outgoing dinner's night, so it has to fit that night's time (Dec 14 2026: a 30-minute family
+  // with a 2-hour Sunday dinner got a 90-minute Beef Stew on Tuesday). A night named by the planner (suggestedNight)
+  // or already assigned (day) uses that night's time; an unassigned dinner gets the family's usual time.
+  const { data: prof } = await admin.from('profiles').select('max_cook_time').eq('id', userId).maybeSingle()
+  const baseCook = Number(prof?.max_cook_time) || 30
+  const nightTimes = settings.plan?.weekdayCookTimes ?? {}
+  const minutesFor = (m: BudgetMeal) => {
+    const label = m.suggestedNight ?? m.day
+    const key = (Object.keys(WEEKDAY_LABEL) as Weekday[]).find((k) => WEEKDAY_LABEL[k] === label)
+    const v = key ? nightTimes[key] : undefined
+    return typeof v === 'number' && v > 0 ? v : baseCook
+  }
+  const fitsNight = (s: Meal, slot: BudgetMeal) => (Number(s.cookTime) || 0) <= minutesFor(slot)
   // Other dinners the family already liked (e.g. the next vote winners) first, then the library.
   const spares: Meal[] = (opts.prefer ?? []).filter((m) => cost(m) > 0 && !meals.some((x) => x.name === m.name))
   for (let i = 0; i < 2 && spares.length < 12; i++) {
@@ -54,7 +67,7 @@ export async function keepInBudget(admin: SupabaseClient, userId: string, meals:
   while (total > cap && spares.length) {
     const i = out.reduce((best, m, idx) => (cost(m) > cost(out[best]) ? idx : best), 0)
     const rest = out.filter((_, j) => j !== i)
-    const cheaper = spares.filter((s) => cost(s) < cost(out[i]))
+    const cheaper = spares.filter((s) => cost(s) < cost(out[i]) && fitsNight(s, out[i]))
     if (!cheaper.length) break
     const varied = cheaper.filter((s) => varietyOk(s, rest, lim))
     // Never break the variety rules to save money (Nov 11 2026: four soups in one week); a little over budget is better.

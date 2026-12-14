@@ -21,7 +21,10 @@ const TYPES: Array<[string, RegExp]> = [
   // turkey burgers and black bean burgers in the same week).
   ['burger', /\b(burgers?|sliders?|sloppy joes?|patty melts?)\b/],
   ['sandwich', /\b(sandwich(es)?|melts?|wraps?|pitas?|flatbreads?|subs?|hoagies?|paninis?)\b/],
-  ['bowl', /\b(bowls?|stir[- ]?fry|fried rice|lo mein)\b/],
+  // Fried rice is one dish whatever the name: once a week, like tacos (Dec 14 2026: a $75 family got "Veggie Egg Fried
+  // Rice" Monday and "Vegetable Fried Rice with Egg" Saturday as budget stand-ins; both read as "bowl", two allowed).
+  ['friedrice', /\bfried rice\b/],
+  ['bowl', /\b(bowls?|stir[- ]?fry|lo mein)\b/],
   ['bake', /\b(casserole|bake|hotdish)\b/],
   ['pizza', /\b(pizza|calzone|stromboli)\b/],
   ['curry', /\b(curry|tikka|masala|korma)\b/],
@@ -68,7 +71,7 @@ export function varietyOk(m: Lite, chosen: Lite[], lim: VarietyLimits): boolean 
   const t = dishType(m)
   if (t) {
     const same = chosen.filter((c) => dishType(c) === t).length
-    if (same >= (t === 'taco' || t === 'burger' ? lim.taco : lim.perType)) return false
+    if (same >= (t === 'taco' || t === 'burger' || t === 'friedrice' ? lim.taco : lim.perType)) return false
   }
   const g = cuisineGroup(m)
   if (g && chosen.filter((c) => cuisineGroup(c) === g).length >= lim.perCuisine) return false

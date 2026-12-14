@@ -4,7 +4,7 @@
  * confirm step. If they leave and come back, their dinners are already there.
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { mergeSettings, cookTimeFor, type Weekday } from '@/lib/settings'
+import { mergeSettings, cookTimeFor, WEEKDAY_LABEL, type Weekday } from '@/lib/settings'
 import { pickLibraryRecipes, recipeToMeal, fitBudget } from '@/lib/recipe-library'
 import { pickWithOverlap } from '@/lib/overlap'
 import { proteinGroup, scaleMix } from '@/lib/protein-mix'
@@ -117,10 +117,28 @@ export async function libraryWeek(admin: SupabaseClient, userId: string, exclude
   // A won't-eat in the dinner's name ("Black Bean Salsa Soup" for someone who won't eat beans) stays off the week.
   const clear = picks.filter((r) => !dislikeHit(r.name.toLowerCase()).length)
   if (clear.length >= dinners) picks = clear
+  // The library was read with the longest night's time (Sunday family dinner: 120 min), so a dinner longer than the
+  // family's usual night only comes when a night allows it, and it is pinned to that night (Dec 14 2026: a 30-minute
+  // family with a 2-hour Sunday dinner got a 90-minute Beef Stew as a Tuesday budget stand-in). One long dinner per
+  // long night; the rest stay off the week.
+  const baseCook = p.max_cook_time || 30
+  const longNights = cookDays.filter((d) => cookTimeFor(d, settings, baseCook) > baseCook)
+  const nightOf = new Map<string, Weekday>()
+  const usedNights = new Set<Weekday>()
+  picks = picks.filter((r) => {
+    const ct = r.cook_time ?? 30
+    if (ct <= baseCook) return true
+    const night = longNights.find((d) => !usedNights.has(d) && cookTimeFor(d, settings, baseCook) >= ct)
+    if (!night) return false
+    usedNights.add(night)
+    nightOf.set(r.id, night)
+    return true
+  })
+  const pin = (r: { id: string }, m: Meal): Meal => (nightOf.has(r.id) ? { ...m, suggestedNight: WEEKDAY_LABEL[nightOf.get(r.id)!] } : m)
   // First impressions: dinners with a photo first. Sized to the family (cost included).
   const size = p.family_size || 4
-  const withPhoto = picks.filter((r) => r.image_url).map((r, i) => recipeToMeal(r, `L${i + 1}`, size))
-  const noPhoto = picks.filter((r) => !r.image_url).map((r, i) => recipeToMeal(r, `N${i + 1}`, size))
+  const withPhoto = picks.filter((r) => r.image_url).map((r, i) => pin(r, recipeToMeal(r, `L${i + 1}`, size)))
+  const noPhoto = picks.filter((r) => !r.image_url).map((r, i) => pin(r, recipeToMeal(r, `N${i + 1}`, size)))
   // Within the photo-first order, lead with dinners that share fresh ingredients (whole packages get used).
   const lim = varietyLimits(dinners)
   let pool = [...pickWithOverlap(withPhoto, withPhoto.length, [], (m, ch) => varietyOk(m, ch.slice(0, dinners), lim)), ...noPhoto]
