@@ -1,0 +1,10 @@
+{
+ "element": "04f41778-2a13-4136-afa8-86af51c849d6 (DinnerDrop-NurseMom-v2)",
+ "voice": "Hallie preset 10274bf1-fb93-554f-b59f-d620a920fd36 (voice_change on every clip)",
+ "model": "veo3_1 high (credits 1949); clips back in ~3 min, clean first take",
+ "start_frames": {"c1": "d1d2a5f1-5c43-4618-add3-3cf31971efbe (new: laundry room 10 PM, plain machines, no bottles)", "c2": "3d01866a-e764-4cc7-a75f-26cff62b77a2 (counter)", "c3": "1d578d31-bd04-4101-8d22-8528766239aa (stove)", "c4": "40135963-3ce7-4391-b197-e34aa06a45ec (close table selfie still)"},
+ "video_jobs": {"c1": "e9630e87-531e-47fe-8fe8-feaf18e51fe7", "c2": "df4ed2cb-c8fa-4d3e-a605-b4718f0ba667", "c3": "5d3e840b-1579-45f7-a044-cc74cc8f848e", "c4": "39e94fc1-984f-44c7-a0bc-a9b34dbf5563"},
+ "voice_changed": {"c1": "c66b3263-8397-4581-8505-caabf6414e8b", "c2": "f9542aa2-07b8-45b3-8103-65620b69895d", "c3": "1f38ede9-d2c8-47cc-8ed8-c5499751458f", "c4": "63a05972-596c-484c-bdb5-0da2c84b516b"},
+ "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/fe671756-c4bf-4bc9-b370-56219c4f22f1.mp4",
+ "build": "python3 mom/build_mom.py mom/nurse/2026-12-15"
+}

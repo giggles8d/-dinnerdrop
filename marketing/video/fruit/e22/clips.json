@@ -1,0 +1,4 @@
+{"episode": "Fruit Moms Ep 22 'Snow Day'", "frames": {"c261": "0701960c-515f-4e98-adf1-99d07104f62f (take 1 frame c9cadf50 had brand-style chip bags — retaken with 'NO chip bags, NO snack packages')", "c262": "e70b3e9c-7e7c-4245-b225-d3f1e9dd998c", "c263": "265306b6-c75e-477d-918e-9c171aa40bca"},
+ "frame_model": "nano_banana_2 (ran as nano_banana_flash) + image_references fe5de01d (single-panel cast)", "video_jobs": {"c261": "507fa9db-e7b9-42c1-bbb6-1b3075461427 (take 1 62d4c557 rejected: Blueberry morphed into a big crownless blueberry at ~5 s)", "c262": "4b28cc38-d22e-4123-bd22-332a725ccbc0", "c263": "0b58c2d6-5e88-457c-8226-bcce1312ea1f"},
+ "model": "veo3_1 high", "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/399c43eb-6631-47c2-9c5d-bfd13ee8ccda.mp4",
+ "build": "cp e22/c26?.mp4 clips/ && EP_DATE=2026-12-14 python3 assemble.py e22"}
