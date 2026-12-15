@@ -1,0 +1,4 @@
+{"episode": "Fruit Moms Ep 23 'Concert Night'", "frames": {"c271": "b8451143-72cd-4b7a-877a-e4e6aa19a224", "c272": "b7f8b37d-632c-43a2-b454-e5292c259b5f", "c273": "95787aed-2520-4c71-a8bd-7a5aeefd7c6d"},
+ "frame_model": "nano_banana_2 (ran as nano_banana_flash) + image_references fe5de01d (single-panel cast)", "video_jobs": {"c271": "0788c5e2-81aa-4c12-b22e-79dd04b8eb55", "c272": "37005bee-85ad-4783-8579-98e7a25c28c4", "c273": "adbbb3df-3580-46da-b9b2-5ecbb8584604"},
+ "model": "veo3_1 high, clean first take", "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/bfe43efe-bca4-482b-9af6-da28d6524a89.mp4",
+ "build": "cp e23/c27?.mp4 clips/ && EP_DATE=2026-12-15 python3 assemble.py e23"}

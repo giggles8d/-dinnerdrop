@@ -1,0 +1,10 @@
+{"presenter": "DinnerDrop-Mom 43682e65-f5f6-4cb3-8ffa-c854db262259", "angle": "4 snap the fridge", "location": "kitchen at 5 PM (then open fridge, stove)",
+ "start_frames": ["45a92c27-7fb2-40b3-826c-bc0a2257570f (NEW clear-counter kitchen; old 11-10 frame 2a1dee40 has brand-style cereal/cracker boxes on the counter — retired)", "67682de8-191b-478a-a6c9-b1588e53c44e (reused 11-04 fridge)", "beb64261-387f-443e-90ed-bd85b3008d42 (reused 11-28 stove)"],
+ "video_jobs": {"c1": "02269688-36c4-4a31-990e-5ce3e799f3b6 (take 1 06555680 rejected: brand-style boxes in background)", "c2": "c5951ec0-5a8a-4f7f-85f9-a8832a1cef90", "c3": "349fe1d7-6cdd-4882-afaf-ea3b02790397"},
+ "lines": {"c1": "It's five o'clock. No plan, and no idea what's even in my fridge. Watch this.",
+           "c2": "I just snap the fridge... and it tells me what we can make for dinner tonight.",
+           "c3": "Dinner from what we already had. The rest of the week goes to Instacart in one tap. Free for fourteen days, no card."},
+ "model": "veo3_1 high, ~3 min",
+ "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/27791204-d0b4-49b0-bf9d-163c3cd5a111.mp4",
+ "status": "SCHEDULED 2026-12-16 4:30 PM ET on TikTok, YouTube Shorts, Facebook Reels via Publer (by Claude, 12-15)",
+ "build": "python3 mom/build_mom.py mom/2026-12-16"}

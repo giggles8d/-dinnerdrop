@@ -1,0 +1,12 @@
+{
+ "out": "2026-12-16_Mom_KitchenSnapFridge.mp4",
+ "hook_text": ["5 PM. No plan.", "Snap the fridge."],
+ "labels": {"c2.mp4": "Snap the fridge", "c3.mp4": "Dinner from what you have"},
+ "app": [[54, 62, "Dinner ideas, done"], [110, 122, "The grocery list, done"]],
+ "app_after": 1,
+ "app_seconds": 6.5,
+ "ai_banner": false,
+ "end": ["Switching from eMeals?", "14 days of Family free. No card.", "dinnerdrop.app/emeals"],
+ "end_note": "We don't deliver food. We plan it.",
+ "end_ai_line": false
+}
