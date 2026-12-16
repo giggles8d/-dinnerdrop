@@ -1,0 +1,4 @@
+{"episode": "Fruit Moms Ep 24 'In-Laws Incoming'", "frames": {"c281": "bb70a279-cb12-4a3c-bb24-b39bfd647210", "c282": "0b2ccd06-4c3e-45d8-bbe1-bab7d14dd695", "c283": "1030256b-22ff-4fd2-b6ec-ddd0f31e6fa7"},
+ "frame_model": "nano_banana_2 (ran as nano_banana_flash) + image_references fe5de01d (single-panel cast)", "video_jobs": {"c281": "75a13e3d-23ff-40fd-b48d-6fdf3e786f42", "c282": "04649dba-9980-4ab9-9bc7-9917488f9121", "c283": "8ea0e2e9-5fb1-4ca5-82b3-fb2dc53238c7"},
+ "model": "veo3_1 high, clean first take", "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/d7d675c8-4a15-4817-b94d-668a2b03f29c.mp4",
+ "build": "cp e24/c28?.mp4 clips/ && EP_DATE=2026-12-16 python3 assemble.py e24"}

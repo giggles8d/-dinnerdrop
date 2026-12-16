@@ -1,0 +1,9 @@
+{
+ "element": "04f41778-2a13-4136-afa8-86af51c849d6 (DinnerDrop-NurseMom-v2)",
+ "voice": "Hallie preset 10274bf1-fb93-554f-b59f-d620a920fd36 (voice_change on every clip)",
+ "model": "veo3_1 high (credits 1439); clips back in ~3 min; c1 retaken once (burned-in 'panic.' subtitle)",
+ "start_frames": {"c1": "f07c255d-9599-46dd-a12b-1303e1df0903 (kitchen table, homework)", "c2": "f07c255d (same)", "c3": "1d578d31-bd04-4101-8d22-8528766239aa (stove, chicken + peppers)", "c4": "40135963-3ce7-4391-b197-e34aa06a45ec (close table selfie still)"},
+ "video_jobs": {"c1": "8d93a7cd-f4ff-4a96-98ec-6019228f9491 (take 1 975c8dbc rejected)", "c2": "18deb230-e6d5-4026-b948-247d6d2d05d1", "c3": "2762f526-0271-4986-8ccc-3db49b827f2b", "c4": "7c0ea378-2074-49f4-88ff-5617eef7a31b"},
+ "voice_changed": {"c1": "39d855e4-ade0-454b-a3de-03a140e8b36d", "c2": "fcf397e0-178f-47d1-aa0b-451c4bf7349a", "c3": "4ed4ba62-1e97-4a99-95a5-ff199583502f", "c4": "0425be25-c91a-4570-9ff3-febaca7556db"},
+ "build": "python3 mom/build_mom.py mom/nurse/2026-12-17"
+}

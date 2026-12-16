@@ -1,0 +1,15 @@
+{
+ "out": "2026-12-17_NurseMom_Ep12_TextACook.mp4",
+ "ai_banner": false,
+ "end_ai_line": false,
+ "hook_text": ["ER nurse vs. chicken + peppers"],
+ "bubbles": {"c2.mp4": [["chicken, peppers, 20 min, go", 3.0, "out"], ["Fajita skillet. One pan.", 5.6, "in"]]},
+ "labels": {"c2.mp4": "Text it like a person"},
+ "app_over": {"c3.mp4": {"face": 2.0, "segs": [[88, 97, "Then the rest of the week"], [136, 152, "List to your cart, one tap"]]}},
+ "app_after": 0,
+ "app": [],
+ "cta_y": [1180, 1290],
+ "end_seconds": 1.8,
+ "end": ["It texts me back.", "14 days of Family free. No card.", "dinnerdrop.app/go/nurse"],
+ "end_note": "We don't deliver food. We plan it."
+}
