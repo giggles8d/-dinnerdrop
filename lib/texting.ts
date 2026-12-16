@@ -445,7 +445,19 @@ async function joinByText(admin: SupabaseClient, phone: string, body: string, si
   const name = (j[2] || '').replace(/[^A-Za-z0-9À-ÿ '.-]/g, '').trim().split(/\s+/)[0]?.slice(0, 30) || 'Family'
   const nice = name.charAt(0).toUpperCase() + name.slice(1)
   const now = new Date().toISOString()
-  const { data: row } = await admin.from('household_members').insert({ household_id: owner.household_id, name: nice, role: 'adult', age_band: 'adult', phone, phone_opt_in_at: now, phone_opted_out: false, can_vote: true, can_add: true }).select('*').single()
+  // Dec 16 2026: the planner usually sets the family up first (names, roles, won't-eats, safe foods) and then shares
+  // the join link. If a member with this first name and no phone already exists, attach the phone to that row so the
+  // kid's role and no-lists stay with the person texting — instead of adding a second "Kid1" with none of them.
+  const { data: existing } = await admin.from('household_members').select('*').eq('household_id', owner.household_id).is('phone', null).ilike('name', nice).order('created_at', { ascending: true }).limit(1)
+  let row: MemberRow | null = null
+  if (existing?.[0]) {
+    const { data: upd } = await admin.from('household_members').update({ phone, phone_opt_in_at: now, phone_opted_out: false, can_vote: true, can_add: true }).eq('id', (existing[0] as MemberRow).id).select('*').single()
+    row = (upd as MemberRow | null) ?? null
+  }
+  if (!row) {
+    const { data: ins } = await admin.from('household_members').insert({ household_id: owner.household_id, name: nice, role: 'adult', age_band: 'adult', phone, phone_opt_in_at: now, phone_opted_out: false, can_vote: true, can_add: true }).select('*').single()
+    row = (ins as MemberRow | null) ?? null
+  }
   await admin.from('sms_messages').insert({ household_id: owner.household_id, member_id: row?.id ?? null, direction: 'in', from_number: phone, body, intent: 'join', twilio_sid: sid })
   try { await admin.from('activation_events').insert({ user_id: owner.id, step: 'texting_setup', meta: { via: 'join_link' } }) } catch { /* tracking only */ }
   const first = (owner.full_name || '').trim().split(' ')[0]
@@ -456,7 +468,7 @@ async function joinByText(admin: SupabaseClient, phone: string, body: string, si
   return {
     reply: `DinnerDrop: welcome${nice !== 'Family' ? `, ${nice}` : ''}! You're in ${fam}'s dinner texts. You'll get the week's dinner ideas to vote on, and you can text ADD + anything (like ADD granola bars) to put it on the grocery list. Reply STOP anytime.`,
     handled: true,
-    member: row as MemberRow | undefined,
+    member: row ?? undefined,
   }
 }
 
