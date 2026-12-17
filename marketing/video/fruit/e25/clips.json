@@ -1,0 +1,5 @@
+{"episode": "Fruit Moms Ep 25 'Winter Break'", "frames": {"c291": "b6c45ad3-b522-4d18-81b8-78d711d5c07c (NEW entryway, Peach + Lemon only; first try 5158325e rejected: Peach held a kid drawing of human stick figures)", "c292": "0b2ccd06-4c3e-45d8-bbe1-bab7d14dd695 (reused Ep 24 kitchen island)", "c293": "1030256b-22ff-4fd2-b6ec-ddd0f31e6fa7 (reused Ep 24 dining table)"},
+ "frame_model": "nano_banana_2 (ran as nano_banana_flash) + image_references fe5de01d (single-panel cast)",
+ "video_jobs": {"c291": "58c26ad4-11ee-4ed3-8ab4-899760728de1 (take 1 e5fd3ba1 rejected: burned-in gibberish subtitles)", "c292": "33c14dfe-efc5-4923-bdb4-156b13f16bef (take 1 fb159ca9 rejected: burned-in gibberish subtitles)", "c293": "63b50ce4-54f7-440c-bb45-92abc0a85183"},
+ "model": "veo3_1 high", "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/bea85cb1-d506-4584-8033-f6335f8b86bd.mp4",
+ "build": "cp e25/c29?.mp4 clips/ && EP_DATE=2026-12-17 python3 assemble.py e25"}

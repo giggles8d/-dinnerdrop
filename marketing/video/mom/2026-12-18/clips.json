@@ -1,0 +1,10 @@
+{"presenter": "DinnerDrop-Mom 43682e65-f5f6-4cb3-8ffa-c854db262259", "angle": "6 one menu for a picky eater AND a fish-hater", "location": "work parking lot, inside parked car (then kitchen counter, stove)",
+ "start_frames": ["f7b535d1-93c3-467c-91d4-7f3ed9507ee7 (reused 11-12 office-lot car frame)", "3f232cbd-1c11-436a-bbe0-748db47d5118 (reused 11-28 counter: chicken thighs, noodles, salmon)", "beb64261-387f-443e-90ed-bd85b3008d42 (reused stove)"],
+ "video_jobs": {"c1": "e98e5bd6-7737-421d-a490-b62898d24a6e", "c2": "a83b7013-8412-47f7-bf90-8d0b15669add", "c3": "6e7e23ed-a128-4257-aa88-cb8057433296"},
+ "lines": {"c1": "Friday, still in the work parking lot. One kid eats about five foods. The other won't touch fish. Watch this.",
+           "c2": "So I told it both. Now it plans one menu that works for both of them. No more cooking two dinners.",
+           "c3": "Five dinners, one grocery list, one tap to Instacart. Free for fourteen days, no card."},
+ "model": "veo3_1 high, ~3-5 min, clean first take",
+ "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/a209961f-0caf-4821-a46b-81ed95812374.mp4",
+ "status": "SCHEDULED 2026-12-18 4:30 PM ET on TikTok, YouTube Shorts, Facebook Reels via Publer (by Claude, 12-17)",
+ "build": "python3 mom/build_mom.py mom/2026-12-18"}
