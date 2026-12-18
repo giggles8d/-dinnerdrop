@@ -1,0 +1,11 @@
+{
+ "element": "04f41778-2a13-4136-afa8-86af51c849d6 (DinnerDrop-NurseMom-v2)",
+ "voice": "Hallie preset 10274bf1-fb93-554f-b59f-d620a920fd36 (voice_change on every clip)",
+ "model": "veo3_1 high (credits 909); all four clean first take, back in ~3 min",
+ "start_frames": {"c1": "bcbdb3f5-0f9a-4a76-a1e8-7940ff63dfc7 (break room)", "c2": "3d01866a-e764-4cc7-a75f-26cff62b77a2 (kitchen counter)", "c3": "1d578d31-bd04-4101-8d22-8528766239aa (stove, chicken + peppers)", "c4": "40135963-3ce7-4391-b197-e34aa06a45ec (close table selfie still)"},
+ "video_jobs": {"c1": "69071930-0f83-45e1-a111-f24c0a4a9b76", "c2": "ce30e3ca-6ad5-420f-9334-6e0e50780349", "c3": "5ae641e2-2cb4-4919-bfcd-baf4cd811ba6", "c4": "5e8296f5-f18c-4daf-9d80-75b06191dd15"},
+ "voice_changed": {"c1": "11c5ee5c-8237-4079-85a1-d9c3b377169f", "c2": "07355061-939a-41fc-9af9-833046340d26", "c3": "5f8c6935-536d-4438-907c-5c515658e641", "c4": "c1730f07-2e4b-41ad-9074-e274f9ce5a85"},
+ "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/45053403-5eb0-4a55-bc2a-c0fc06b7c18a.mp4",
+ "status": "SCHEDULED 2026-12-19 4:30 PM ET on TikTok, YouTube Shorts, Facebook Reels via Publer (by Claude, 12-18)",
+ "build": "python3 mom/build_mom.py mom/nurse/2026-12-19"
+}

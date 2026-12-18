@@ -1,0 +1,15 @@
+{
+ "out": "2026-12-19_NurseMom_Ep13_TeenTextsTheList.mp4",
+ "ai_banner": false,
+ "end_ai_line": false,
+ "hook_text": ["ER nurse vs. peanut butter"],
+ "bubbles": {"c2.mp4": [["we're out of peanut butter", 2.6, "out"], ["Added to this week's list.", 5.4, "in"]]},
+ "labels": {"c2.mp4": "Kids text the list"},
+ "app_over": {"c3.mp4": {"face": 2.0, "segs": [[88, 97, "The whole week, planned"], [136, 152, "List to your cart, one tap"]]}},
+ "app_after": 0,
+ "app": [],
+ "cta_y": [1180, 1290],
+ "end_seconds": 1.8,
+ "end": ["Nobody had to ask me.", "14 days of Family free. No card.", "dinnerdrop.app/go/nurse"],
+ "end_note": "We don't deliver food. We plan it."
+}

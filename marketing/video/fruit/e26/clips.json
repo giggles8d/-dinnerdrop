@@ -1,0 +1,5 @@
+{"episode": "Fruit Moms Ep 26 'Last-Minute Shopping'", "frames": {"c301": "6593cd32-734b-4b5b-96d0-6af7d4503c48 (NEW living room at dusk, Peach + Lemon only, plain unprinted shopping bags + boxes, small lit tree)", "c302": "0b2ccd06-4c3e-45d8-bbe1-bab7d14dd695 (reused kitchen island)", "c303": "1030256b-22ff-4fd2-b6ec-ddd0f31e6fa7 (reused dining table)"},
+ "frame_model": "nano_banana_2 (ran as nano_banana_flash) + image_references fe5de01d (single-panel cast)",
+ "video_jobs": {"c301": "f49cee81-d62b-4219-ae68-28c0e8c46a9c", "c302": "4ec60eab-40c1-4ba4-be43-a93a040e2282", "c303": "11c0512f-71b6-4918-b65b-3cc0bb9134ed"},
+ "model": "veo3_1 high, all clean first take (no burned-in subtitles with the 'clean animation master / NO text track' wording)", "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/1d65b63e-06a1-447c-830d-22d33c491b27.mp4",
+ "build": "cp e26/c30?.mp4 clips/ && EP_DATE=2026-12-18 python3 assemble.py e26"}
