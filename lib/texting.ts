@@ -31,6 +31,7 @@ import { sendFamilyText } from '@/lib/send-window'
 import { listUrl } from '@/lib/list-link'
 import { keepInBudget } from '@/lib/budget'
 import { needsConfirmation, activeNeeds, applyNeeds, NEEDS_TIMING_ASK, type MemberNeed } from '@/lib/member-needs'
+import { dinnerSkipped, skipReply, DINNER_ASK_UNREAD } from '@/lib/dinner-ask'
 
 export interface MemberRow {
   id: string
@@ -262,7 +263,7 @@ export type Parsed =
   | { kind: 'use_up'; items: string[] }
   | { kind: 'tally' } | { kind: 'tonight' } | { kind: 'recipe'; number: number }
   | { kind: 'suggest'; items: string[] }
-  | { kind: 'save_recipe'; text: string }
+  | { kind: 'save_recipe'; text: string; implicit?: boolean }
   | { kind: 'text_only' }
   | { kind: 'unknown' }
 
@@ -474,13 +475,18 @@ export async function handleInbound(admin: SupabaseClient, from: string, body: s
   const ctx = await smsContext(admin, m.id)
   // Bare numbers answer the question we asked: after "which should come back?" they mean AGAIN, not skip.
   if (parsed.kind === 'skip' && !parsed.explicit && !round && ctx.lastAsk === 'again') parsed = { kind: 'again', numbers: parsed.numbers }
-  if (ctx.askedDinner && (parsed.kind === 'unknown' || parsed.kind === 'suggest') && body.trim().length >= 3 && !/^(no|nope|nothing|skip|leftovers?|out|takeout|take out|pizza delivery|ate out|we went out)\b/i.test(body.trim())) parsed = { kind: 'save_recipe', text: body.trim() }
-  const dinnerNo = !!ctx.askedDinner && /^(no|nope|nah|skip|nothing|n\/a|leftovers?|ate out|takeout|take out|we went out)\b/i.test(body.trim())
-  const intent = round && parsed.kind === 'skip' ? 'pick' : parsed.kind
+  // "Skipped dinner. Had a party. Still need to make the Mongolian beef" is a skip, not a recipe (care fix Dec 17 2026).
+  const dinnerNo = !!ctx.askedDinner && dinnerSkipped(body)
+  if (ctx.askedDinner && !dinnerNo && (parsed.kind === 'unknown' || parsed.kind === 'suggest') && body.trim().length >= 3) parsed = { kind: 'save_recipe', text: body.trim(), implicit: true }
+  const intent = dinnerNo ? 'skip_dinner' : round && parsed.kind === 'skip' ? 'pick' : parsed.kind
   await admin.from('sms_messages').insert({ household_id: m.household_id, member_id: m.id, direction: 'in', from_number: phone, body, intent, twilio_sid: sid })
 
-  if (dinnerNo) return { reply: 'No problem. 👍', handled: true, member: m }
   const owner = await ownerForHousehold(admin, m.household_id)
+  if (dinnerNo) {
+    // If the reply names a dinner that is still on the week, say so — that's usually why they mentioned it.
+    const cur = owner ? await latestPlan(admin, owner.id) : null
+    return { reply: skipReply(body, cur?.meals ?? []), handled: true, member: m }
+  }
   const rawFirst = (owner?.full_name || '').trim().split(' ')[0]
   const family = rawFirst ? rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1) : 'your family'
   const settings = mergeSettings(owner?.settings)
@@ -674,7 +680,7 @@ export async function handleInbound(admin: SupabaseClient, from: string, body: s
       try {
         const { data: prof } = await admin.from('profiles').select('family_size, dietary_needs').eq('id', owner.id).single()
         const meals = await buildFamilyRecipes([parsed.text.slice(0, 400)], { servings: Number(prof?.family_size) || 4, dietary: (prof?.dietary_needs as string[] | null) ?? [], by: m.profile_id ? undefined : (hi || undefined) })
-        if (!meals.length) return { reply: `I couldn't tell what dinner that is. Try "save this: kielbasa and pierogies with onions".`, handled: true, member: m }
+        if (!meals.length) return { reply: parsed.implicit ? DINNER_ASK_UNREAD : `I couldn't tell what dinner that is. Try "save this: kielbasa and pierogies with onions".`, handled: true, member: m }
         const r = await saveFamilyRecipes(admin, owner.id, meals)
         const name = meals[0].name
         if (!r.saved.length) return { reply: `"${name}" is already in ${family}'s family recipes. 👍`, handled: true, member: m }
