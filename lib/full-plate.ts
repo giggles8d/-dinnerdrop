@@ -7,7 +7,7 @@
 import type { Ingredient, Meal } from '@/types'
 import { SIDES, SOUP, ASIAN, MEX, MED, type Side } from '@/lib/sides'
 
-const STARCH = /\b(rice|pasta|spaghetti|penne|rigatoni|ziti|macaroni|orzo|noodles?|tortillas?|potato(es)?|fries|tots|hash ?browns?|bread|buns?|rolls?|biscuits?|cornbread|naan|pitas?|flatbreads?|couscous|quinoa|polenta|grits|gnocchi|lasagna|pizza|sandwich|wraps?|tacos?|burritos?|quesadillas?|tostadas?|enchiladas?|pierogi|dumplings?|stuffing|baguette|croutons|tater|sliders?|hoagie|sub rolls?|english muffins?|pancakes?|waffles?)\b/
+const STARCH = /\b(rice|risotto|pasta|spaghetti|penne|rigatoni|ziti|macaroni|orzo|noodles?|ravioli|tortellini|fettuccine|linguine|rotini|farfalle|cavatappi|bucatini|tagliatelle|pappardelle|manicotti|shells|lo mein|ramen|udon|soba|farro|barley|bulgur|tortillas?|potato(es)?|fries|tots|hash ?browns?|bread|buns?|rolls?|biscuits?|cornbread|naan|pitas?|flatbreads?|couscous|quinoa|polenta|grits|gnocchi|lasagna|pizza|sandwich|wraps?|tacos?|burritos?|quesadillas?|tostadas?|enchiladas?|pierogi|dumplings?|stuffing|baguette|croutons|tater|sliders?|hoagie|sub rolls?|english muffins?|pancakes?|waffles?)\b/
 const VEG = /\b(broccoli|broccolini|green beans|asparagus|brussels|zucchini|carrots?|(?:bell|sweet|red|green|yellow|orange|mini|poblano|banana) peppers?|peppers|squash|cauliflower|peas|snap peas|snow peas|corn(?! tortillas?| chips| ?starch| syrup| ?meal| ?bread| flakes)|spinach|kale|salad|greens|lettuce|romaine|arugula|slaw|cabbage|cucumbers?|bok choy|eggplant|mushrooms?|okra|beets?|edamame|vegetables?(?! oil| broth| stock| spray| shortening)|veggies?|celery|sweet potato(es)?|butternut)\b/
 const LOW_CARB = /low[- ]?carb|keto|paleo|atkins/i
 
