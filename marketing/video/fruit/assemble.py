@@ -126,6 +126,11 @@ VIDEOS = {
    ('c302.mp4', ["DinnerDrop plans five easy\ndinners for the week and\nbuilds the whole list.", "Even this close\nto Christmas?"], WEEK, '5 easy dinners + the list.', 0, None),
    ('c303.mp4', ["And the whole list went straight\nto my Instacart cart.", "Shopping week?\nDinner's covered!"], CART, 'Whole list in Instacart, 1 tap', 0, None),
   ], ['Shopping week? Dinner: handled.', "We don't deliver food. We plan it."], 26, ('Mall all day. Gifts missing...', 'and zero dinners')),
+ 'e27': ('FruitMoms_Ep27_SleepoverSaturday', [
+   ('c311.mp4', ["Six kids sleeping over\ntonight... and nobody\nplanned dinner!", "And they all want\npancakes in the morning!"], None, None, None, 'FRUIT MOMS  EP 27'),
+   ('c312.mp4', ["DinnerDrop plans five easy\ndinners for the week and\nbuilds the whole list.", "Even for a\nsleepover?"], WEEK, '5 easy dinners + the list.', 0, None),
+   ('c313.mp4', ["And the whole list went straight\nto my Instacart cart.", "Sleepover?\nDinner's covered!"], CART, 'Whole list in Instacart, 1 tap', 0, None),
+  ], ['Sleepover? Dinner: handled.', "We don't deliver food. We plan it."], 27, ('Six kids sleeping over...', 'and zero dinners')),
 }
 DATE = os.environ.get('EP_DATE', '2026-10-29')
 

@@ -1,0 +1,34 @@
+{
+ "hook": "25-MINUTE DINNER",
+ "hook2": "Feeds four for about $12",
+ "title": "Spaghetti Carbonara",
+ "slug": "spaghetti-carbonara-rigi",
+ "ingredients": [
+  "Spaghetti + thick-cut bacon",
+  "Pasteurized eggs + parmesan",
+  "Garlic + black pepper",
+  "Frozen peas + broccoli"
+ ],
+ "steps": [
+  "Boil the water. Crisp\nthe bacon + garlic,\nthen heat off",
+  "Whisk eggs, parmesan,\npepper. Broccoli + peas\ngo in with the pasta",
+  "Toss it all with pasta\nwater till creamy\n(160°F). Picky? Plain"
+ ],
+ "out": "2026-12-20_RecipeShort_SpaghettiCarbonara.mp4",
+ "vo": [
+  "Twenty-five minutes, about twelve dollars, and it feeds four.",
+  "Tonight: spaghetti carbonara, with a little hidden green.",
+  "You need spaghetti, thick-cut bacon, pasteurized eggs, parmesan, garlic, black pepper, frozen peas, and broccoli florets.",
+  "Get the pasta water boiling. Cook the chopped bacon until it's crisp, add the garlic for the last minute, then turn off the heat.",
+  "Whisk the eggs, parmesan and lots of black pepper. Cook the spaghetti, and drop the broccoli in for the last four minutes and the peas for the last two. Save a cup of pasta water.",
+  "Toss the hot pasta with the bacon, pour in the eggs, and keep tossing with splashes of pasta water until it's creamy. If it isn't hot enough yet, stir it over low heat until it reaches one sixty. Picky eater? Plain spaghetti with parmesan. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "vo_jobs": ["c62f9d69-78bb-4208-98d7-0b9835948485", "e6429b3e-3f80-4a6a-a031-cb1bc0387f6c", "850f5731-9c92-4e6b-9835-7765dc48cccb", "d942b8ca-3860-452b-a7d5-8166a4573b5a", "96ae0fca-fd52-483c-a70a-16dfa78a59d8", "ffa9391f-ecf2-45f6-9bd6-d95c32c790b3", "897795d7-542a-409c-b8dc-f801cacb4797", "4791aa05-f07e-4b28-a429-107ccaf9750b"],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ]
+}

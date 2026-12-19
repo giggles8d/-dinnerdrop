@@ -1,0 +1,5 @@
+{"episode": "Fruit Moms Ep 27 'Sleepover Saturday'", "frames": {"c311": "43948600-e8c3-4be0-9a4d-aa0dfa80aa0c (NEW living room at dusk, Peach + Lemon only, plain sleeping bags + pillows, lit tree)", "c312": "0b2ccd06-4c3e-45d8-bbe1-bab7d14dd695 (reused kitchen island)", "c313": "1030256b-22ff-4fd2-b6ec-ddd0f31e6fa7 (reused dining table)"},
+ "frame_model": "nano_banana_2 (ran as nano_banana_flash) + image_references fe5de01d (single-panel cast)",
+ "video_jobs": {"c311": "8116b827-6d1e-4c42-9dd7-006992ce9b4c", "c312": "28f8ce61-14f9-4b28-8dcd-f77fdb713b81", "c313": "37785a9e-7e8f-4c9d-aabd-29428227e97f"},
+ "model": "veo3_1 high, all clean first take with the 'clean animation master / NO text track' wording", "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/54a7bc24-9791-4e6e-b87f-49f555c5d796.mp4",
+ "build": "cp e27/c31?.mp4 clips/ && EP_DATE=2026-12-19 python3 assemble.py e27"}
