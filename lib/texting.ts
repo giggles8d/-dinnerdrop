@@ -269,6 +269,33 @@ export type Parsed =
 /** "save this: kielbasa and pierogies", "our recipe - …", "family recipe: …" → the family's own dinner, saved to favorites. */
 export const SAVE_RECIPE_RE = /^(?:save(?: this| that| it| our| my)?(?: recipe| dinner)?|our recipe|my recipe|family recipe|add (?:a |our |my )?recipe|new recipe)\s*[:\-–]?\s+([\s\S]+)$/i
 
+/**
+ * The dish in "put the Mongolian beef back on my menu next week", "bring back the chicken parm", "can we have tacos again",
+ * "I want the steak tips again soon" — or null when it isn't that shape, names a number, or is about the grocery list.
+ */
+export function bringBackDish(raw: string): string | null {
+  const t = raw.trim().replace(/[.!?]+$/, '')
+  const when = String.raw`(?:\s+(?:next|this|some)\s+week|\s+soon|\s+sometime|\s+please)*`
+  const where = String.raw`(?:\s+(?:on|to|in|into)\s+(?:my|our|the)\s+(?:menu|week|rotation|plan|dinners?|weeknights?|lineup|schedule))?`
+  const patterns = [
+    new RegExp(String.raw`^(?:please\s+|can you\s+|could you\s+)?(?:put|bring)\s+(?:the\s+|that\s+|those\s+)?(.+?)\s+back${where}${when}$`, 'i'),
+    new RegExp(String.raw`^(?:please\s+|can you\s+|could you\s+)?bring\s+back\s+(?:the\s+|that\s+)?(.+?)${where}${when}$`, 'i'),
+    new RegExp(String.raw`^(?:please\s+)?(?:can|could|may)\s+(?:we|i)\s+(?:have|do|make|get)\s+(?:the\s+|that\s+)?(.+?)\s+again${when}$`, 'i'),
+    new RegExp(String.raw`^(?:please\s+)?(?:i|we)(?:'?d| would)?\s+(?:want|like|love|need)\s+(?:to\s+(?:have|do|make)\s+)?(?:the\s+|that\s+)?(.+?)\s+again${when}$`, 'i'),
+  ]
+  for (const re of patterns) {
+    const m = t.match(re)
+    if (!m) continue
+    const dish = m[1].trim().replace(/^(?:the|that|those|some)\s+/i, '')
+    if (dish.length < 3 || dish.length > 60) return null
+    if (/^#?\s*\d/.test(dish) || /\b(list|cart|order)\b/i.test(dish)) return null
+    if (/^(it|that|this|them|those|one|dinner|meal|menu|week|everything|all of (?:them|it))$/i.test(dish)) return null
+    return dish
+  }
+  // "…back on the list" means groceries, never a dinner.
+  return null
+}
+
 export function parseInbound(raw: string): Parsed {
   const t = raw.trim()
   const u = t.toUpperCase()
@@ -299,6 +326,12 @@ export function parseInbound(raw: string): Parsed {
     const what = (suggest[1] ?? suggest[2] ?? '').trim().replace(/[?!.]+$/, '')
     if (!/^\d[\d\s,and&]*$/.test(what)) return { kind: 'suggest', items: /^(meals?|dinners?|something|a meal|a dinner|ideas?|one|things?|food|)$/i.test(what) ? [] : splitDishes(what) }
   }
+  // A dinner they name and want back ("Put the Mongolian beef back on my menu next week", "bring back the chicken parm",
+  // "can we have tacos again") is an idea for a coming week — saved, so it really is on the next vote (wildthings,
+  // Dec 20 2026: the AI step answered "I'll add Mongolian Beef with Rice to next week's dinner vote" and saved nothing).
+  // Numbers ("bring back 2") stay with the AGAIN command below; "…back on the list" is left to the AI step (groceries).
+  const back = bringBackDish(t)
+  if (back) return { kind: 'suggest', items: splitDishes(back) }
   if (new RegExp(`^(ALL ?GOOD|ALL|GOOD|KEEP ?ALL|LOOKS GOOD|👍|LGTM|FINE|ALL OF THEM)${end}`).test(u)) return { kind: 'allgood' }
   if (new RegExp(`^(NONE|NO|NOPE|NAH|NONE OF THEM)${end}`).test(u)) return { kind: 'none' }
   if (new RegExp(`^(THANKS|THANK YOU|THANKS!|THX|TY|COOL|GREAT|AWESOME|❤️|🙏)( SO MUCH| YOU)?${end}`).test(u)) return { kind: 'thanks' }
@@ -1042,7 +1075,7 @@ Return ONLY JSON:
 - correction: true if they're saying DinnerDrop got their last answer wrong ("oh no", "I meant", "not that"); then fill picks/skips/again with what they actually meant.
 - removeLastAdded: true only if they say something DinnerDrop just added to the grocery list was wrong or wasn't meant for the list.
 - add: only real grocery/household products they clearly want added, as product names with any amount. Otherwise []. A vague category ("some snacks", "breakfast foods", "stuff for lunches", "something sweet") is NOT a product: never add a guessed item for it. Instead put 4–6 specific options for that category in answer (fitting the household's allergies, won't-eats and needs, and what they've said they like), ending with "Reply with the ones you want and I'll add them." Still add the specific products named in the same message.
-- suggest: dishes or meal ideas they propose for a future week ("how about tacos", "we should do pizza night", "can I recommend chicken parm", "can we have spaghetti and meatballs", "I want to cook chicken, bacon and brussels sprouts over rice" → "chicken, bacon & brussels sprouts over rice") — one entry per dish ("spaghetti and meatballs" is ONE dish), not grocery items. A side they want with it ("peas on the side") belongs in the dish name, not in add. Otherwise [].
+- suggest: dishes or meal ideas they propose for a future week ("how about tacos", "we should do pizza night", "can I recommend chicken parm", "can we have spaghetti and meatballs", "I want to cook chicken, bacon and brussels sprouts over rice" → "chicken, bacon & brussels sprouts over rice", "put the Mongolian beef back on my menu next week", "bring back the chicken parm", "can we have tacos again") — one entry per dish ("spaghetti and meatballs" is ONE dish), not grocery items. A dish they want back that is NOT one of the numbered dinners goes in suggest (if it IS numbered, use again). A side they want with it ("peas on the side") belongs in the dish name, not in add. Otherwise []. Filling suggest is what puts a dish on the family's next vote: never promise in answer to add a dish to a vote, menu or week yourself — if the dish is in suggest, leave answer "".
 - likes / dislikes / allergies: foods or dishes they say they personally love, won't eat, or are allergic to ("I don't like mushrooms", "I'm allergic to shellfish", "I love anything with chicken"). These update THEIR OWN taste profile. Only what they state about themselves; otherwise []. A health or medical need is NOT a like: never put "carbs" or a nutrient in likes.
 - needs: health-driven eating needs they state for themselves or a named family member — a medical condition, medicine or doctor's rule about what they must or can't eat ("I need carbs in every meal or my pancreatitis flares", "on her medicine she can only have 100 carbs a day"). One entry per person: {"who": "me" or the person's first name, "carbs": "every_meal" (must have carbs/starch at every meal) | "limit" (must keep carbs down) | "", "carbsPerDay": the daily gram limit as a number if they gave one else null, "note": a short neutral summary under 60 characters, no diagnosis (e.g. "carbs at every meal — stomach condition")}. Keep tracking across the conversation: "for me" after a question about who means "me". Food intolerances that come with it ("lemons are no good for me") are dislikes. Otherwise [].
 - When needs is filled, still answer any food question in the message; clarify stays "". Never diagnose, never advise on treatment or medication, never promise to calculate a diet.
