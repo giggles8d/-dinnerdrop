@@ -1,0 +1,11 @@
+{
+ "element": "04f41778-2a13-4136-afa8-86af51c849d6 (DinnerDrop-NurseMom-v2)",
+ "voice": "Hallie preset 10274bf1-fb93-554f-b59f-d620a920fd36 (voice_change on every clip)",
+ "model": "veo3_1 high (credits 480 at start)",
+ "start_frames": {"c1": "a484441d-f7e6-44e2-b8db-d6ef167cd956 (gym bleachers, empty rows, reused from Ep 4)", "c2": "d6dffaa5-81d5-424d-88c8-fccd0869098d (open fridge, counter cam, reused from Ep 3)", "c3": "1d578d31-bd04-4101-8d22-8528766239aa (stove, chicken + peppers)", "c4": "40135963-3ce7-4391-b197-e34aa06a45ec (close table selfie still)"},
+ "video_jobs": {"c1": "9d6827a6-9445-476d-ae59-7e270a5b3b23 (take 1 a3008397 rejected: veo said 'I cannot find one dinner' twice)", "c2": "e742b380-8957-4406-94de-df420abd5afa", "c3": "0ced7263-2f2f-46d5-96a9-eaccc2e64b7e", "c4": "24a155bd-5f11-4e79-8ca9-341917ec4aea"},
+ "voice_changed": {"c1": "486e1d7b-d33c-4424-b10e-ae7d03c19549", "c2": "0ed8867b-3186-449d-be11-80841a39d09f", "c3": "4dcb4d68-8d21-4f87-bef3-bd4cab6f5f15", "c4": "0f81a673-5634-4845-94fe-993da79fb85c"},
+ "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/91d8063c-49d7-4997-920d-46beef3056ff.mp4",
+ "status": "SCHEDULED 2026-12-21 4:30 PM ET on TikTok, YouTube Shorts, Facebook Reels via Publer (by Claude, 12-20)",
+ "build": "python3 mom/build_mom.py mom/nurse/2026-12-21"
+}

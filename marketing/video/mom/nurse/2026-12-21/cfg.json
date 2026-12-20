@@ -1,0 +1,15 @@
+{
+ "out": "2026-12-21_NurseMom_Ep14_SnapTheFridge.mp4",
+ "ai_banner": false,
+ "end_ai_line": false,
+ "hook_text": ["ER nurse vs. the full fridge"],
+ "bubbles": {"c1.mp4": [["what's for dinner", 3.2, "in"], ["mom??", 4.6, "in"]]},
+ "labels": {"c2.mp4": "Snap the fridge"},
+ "app_over": {"c3.mp4": {"face": 2.2, "segs": [[88, 97, "Then the rest of the week"], [136, 152, "List to your cart, one tap"]]}},
+ "app_after": 0,
+ "app": [],
+ "cta_y": [1180, 1290],
+ "end_seconds": 1.8,
+ "end": ["Dinner was already here.", "14 days of Family free. No card.", "dinnerdrop.app/go/nurse"],
+ "end_note": "We don't deliver food. We plan it."
+}

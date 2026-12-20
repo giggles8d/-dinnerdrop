@@ -1,0 +1,4 @@
+{"episode": "Fruit Moms Ep 28 'The Morning After' (follows Ep 27 Sleepover Saturday)", "frames": {"c321": "43948600-e8c3-4be0-9a4d-aa0dfa80aa0c (reused Ep 27 living room, sleeping bags left on the rug)", "c322": "0b2ccd06-4c3e-45d8-bbe1-bab7d14dd695 (reused kitchen island)", "c323": "1030256b-22ff-4fd2-b6ec-ddd0f31e6fa7 (reused dining table)"},
+ "video_jobs": {"c321": "58def54e-3762-47c0-a564-cc6c2037ce4d", "c322": "f6c42b3c-9577-4fa3-9db5-564e169c1f4e", "c323": "f2c606bd-2ce8-4f70-80ba-80c02c0a7f3a"},
+ "model": "veo3_1 high, all clean first take ('clean animation master / NO text track' wording); no new frames", "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/9ae44cc5-d521-4deb-98bc-9822449ad189.mp4",
+ "build": "cp e28/c32?.mp4 clips/ && EP_DATE=2026-12-20 python3 assemble.py e28"}

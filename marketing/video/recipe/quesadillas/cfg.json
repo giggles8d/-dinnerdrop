@@ -1,0 +1,43 @@
+{
+ "hook": "30-MINUTE DINNER",
+ "hook2": "Feeds five for about $15",
+ "title": "Taco Beef Quesadillas",
+ "slug": "taco-beef-and-corn-quesadillas-eerh",
+ "ingredients": [
+  "Ground beef + onion",
+  "Taco seasoning + salsa",
+  "Frozen corn + tortillas",
+  "Monterey Jack, sour cream"
+ ],
+ "steps": [
+  "Brown the beef +\nonion, about 7 min.\nDrain the fat",
+  "Stir in seasoning,\nsalsa, tomato paste\n+ corn. Simmer 3 min",
+  "Cheese, beef, cheese.\nFold + cook till\ngolden. Cut wedges"
+ ],
+ "out": "2026-12-21_RecipeShort_TacoBeefQuesadillas.mp4",
+ "vo": [
+  "Thirty minutes, about fifteen dollars, and it feeds five.",
+  "Tonight: taco beef and corn quesadillas.",
+  "You need ground beef, an onion, taco seasoning, tomato paste, mild salsa, frozen corn, flour tortillas, shredded Monterey Jack, sour cream, and two bell peppers.",
+  "Brown the beef with the diced onion for about seven minutes, then drain the fat.",
+  "Stir in the taco seasoning, tomato paste, salsa, corn and a splash of water, and let it simmer about three minutes until it's thick.",
+  "Lay a tortilla in a lightly oiled skillet, add cheese, a scoop of the beef, and more cheese, then fold it. Cook two to three minutes a side until it's golden and melty. Cut into wedges and serve with sour cream and pepper strips. Picky eater? Just cheese, no beef. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "3575e35d-68fc-4a4a-a0e2-69d79a13fbe2",
+  "730268fb-328c-412a-9082-d0e66b97cea5",
+  "4b94baf2-d859-454c-b8c4-7ecbde5218e3",
+  "c9bb56a6-84a4-4cad-8770-1b7467a64f57",
+  "56da8b96-d9aa-4b56-a044-94b85568f865",
+  "7d5f88ed-ad44-46aa-b781-37cac0b950e5",
+  "35e4394a-ffc6-461d-9913-ea80a1688f71",
+  "85147965-e02b-49d9-a1c6-b66ceaee2081"
+ ]
+}
