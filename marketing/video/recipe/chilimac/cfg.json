@@ -1,0 +1,33 @@
+{
+ "hook": "30-MINUTE DINNER",
+ "hook2": "One pot. Feeds four, about $13",
+ "title": "Cheesy Chili Mac",
+ "slug": "chili-mac-meg2",
+ "ingredients": [
+  "Ground beef + onion",
+  "Elbow macaroni + kidney beans",
+  "Diced tomatoes, sauce, broth",
+  "Chili powder, cumin, cheddar"
+ ],
+ "steps": [
+  "Brown the beef +\nonion, about 7 min\n(160°F). Drain",
+  "Add spices, beans,\ntomatoes, sauce\n+ broth. Boil",
+  "Add macaroni, cover,\nsimmer 12-14 min.\nStir in the cheddar"
+ ],
+ "out": "2026-12-21_RecipeShort_ChiliMac.mp4",
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "d18952db-1ca1-4987-8d2d-04e9859395bd",
+  "113816cf-f26e-440d-a3c1-80d49b645224",
+  "f51a010d-88f2-475e-93f0-84197be5b5af",
+  "a8826eab-69f3-45df-9e40-743fdf006e22",
+  "a86bff52-03c8-472c-8326-08dd2604bcc7",
+  "cddf7735-e672-49ca-a5a0-795f1c527d81",
+  "35e4394a-ffc6-461d-9913-ea80a1688f71",
+  "85147965-e02b-49d9-a1c6-b66ceaee2081"
+ ]
+}

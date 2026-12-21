@@ -1,0 +1,33 @@
+{
+ "hook": "LEFTOVER RICE?",
+ "hook2": "Feeds four for about $11",
+ "title": "Chicken Fried Rice",
+ "slug": "chicken-fried-rice-2ibn",
+ "ingredients": [
+  "Boneless chicken thighs",
+  "Cold cooked rice + 3 eggs",
+  "Frozen peas + carrots",
+  "Green onions, garlic, soy sauce"
+ ],
+ "steps": [
+  "Cook small chicken\npieces 5-6 min\n(165°F). Set aside",
+  "Garlic + onion, then\npeas + carrots 2 min.\nScramble the eggs",
+  "Add cold rice, fry\n3-4 min till crispy.\nChicken + soy sauce"
+ ],
+ "out": "2026-12-22_RecipeShort_ChickenFriedRice.mp4",
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "12cc9f5e-e1a0-4f1a-bc49-af2aa8604405",
+  "b5abffc9-de59-4572-8d3f-7a1e07945668",
+  "e9de9f49-30b8-4514-8a08-787eec105f9e",
+  "a98806a9-ade5-46a0-a8c8-c21a9025ed39",
+  "13cc1db8-2f69-41bc-8484-840c60b7acac",
+  "2fb9ca5c-45ec-4730-90d0-f8c2586ee18a",
+  "35e4394a-ffc6-461d-9913-ea80a1688f71",
+  "85147965-e02b-49d9-a1c6-b66ceaee2081"
+ ]
+}

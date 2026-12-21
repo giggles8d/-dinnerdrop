@@ -1,0 +1,24 @@
+{
+ "presenter": "DinnerDrop-Mom 43682e65-f5f6-4cb3-8ffa-c854db262259",
+ "angle": "5 compare your list's price at your stores",
+ "location": "grocery store parking lot, inside parked car (then kitchen counter, stove)",
+ "start_frames": [
+  "1423ca15-26f7-466d-96fb-86aa25274a23",
+  "8b8f7088-9fca-4afb-93f1-d63020beb21e",
+  "beb64261-387f-443e-90ed-bd85b3008d42"
+ ],
+ "video_jobs": {
+  "c1": "e2e0851e-bacf-4e9b-bcba-d39e14d352e2",
+  "c2": "bc1d044a-4765-48e0-8384-c8fc167b3198",
+  "c3": "53b20c64-ece8-42ba-8d16-d2f674bde2fe"
+ },
+ "lines": {
+  "c1": "Three grocery stores near me. And no idea which one's cheapest this week. Watch this.",
+  "c2": "DinnerDrop plans my dinners, makes the list... then prices that list at each of my stores.",
+  "c3": "Now I know where to shop before I leave the house. Free for fourteen days, no card."
+ },
+ "model": "veo3_1 basic, veo-3-1-fast",
+ "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3F5CX7FQgyc63KXE3gzU1BCzjOk/c066f3c7-fdc4-4b6b-9cc5-801a71fe8190.mp4",
+ "status": "SCHEDULED 2026-12-22 4:30 PM ET on TikTok, YouTube Shorts, Facebook Reels via Publer (by Claude, 12-21)",
+ "build": "python3 mom/build_mom.py mom/2026-12-22"
+}
