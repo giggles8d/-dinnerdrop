@@ -1,3 +1,4 @@
+import { cleanMemberName } from '@/lib/member-name'
 import { NextResponse } from 'next/server'
 import { floorBudget } from '@/lib/budget-math'
 import { createClient } from '@supabase/supabase-js'
@@ -92,7 +93,7 @@ export async function POST(request: Request) {
     const { data: existing } = await admin.from('household_members').select('id, name, profile_id').eq('household_id', hid)
     for (let i = 0; i < people.length; i++) {
       const x = people[i]
-      const name = String(x.name ?? '').trim().slice(0, 40)
+      const name = cleanMemberName(x.name)   // "1" or a phone number typed in the name box is not a name (lib/member-name)
       if (!name && i > 0) continue
       const role = x.role === 'kid' ? 'kid' : 'adult'
       const row = {
@@ -110,7 +111,7 @@ export async function POST(request: Request) {
   // Texting: re-read settings so styles applied above aren't overwritten.
   let texting: unknown = null
   const ownerPhone = people[0]?.phone
-  const family = people.slice(1).filter((x) => String(x.name ?? '').trim() && String(x.phone ?? '').replace(/\D/g, '').length >= 10).map((x) => ({ name: String(x.name).trim(), phone: String(x.phone) }))
+  const family = people.slice(1).filter((x) => cleanMemberName(x.name) && String(x.phone ?? '').replace(/\D/g, '').length >= 10).map((x) => ({ name: cleanMemberName(x.name), phone: String(x.phone) }))
   if ((ownerPhone && ownerPhone.replace(/\D/g, '').length >= 10) || family.length) {
     const { data: fresh } = await admin.from('profiles').select('id, household_id, full_name, settings, subscription_status, is_beta_member, family_until').eq('id', user.id).single()
     if (fresh) {

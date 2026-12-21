@@ -1,5 +1,6 @@
 'use client'
 
+import { cleanMemberName, memberNameHint } from '@/lib/member-name'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { trackOnce } from '@/lib/activation'
@@ -114,7 +115,7 @@ export default function Walkthrough({ onDone, demo = false, initialStep = 0 }: {
   const [saving, setSaving] = useState(false)
   const screen = ORDER[Math.min(Math.max(step, 0), STEPS)]
 
-  const named = people.map((p, i) => ({ ...p, i })).filter((p) => p.name.trim())
+  const named = people.map((p, i) => ({ ...p, i })).filter((p) => cleanMemberName(p.name))
   const familySize = Math.max(people.length, 1)
   const dinners = nights.length + (sunday ? 1 : 0)
   const budgets = budgetOptions(familySize, Math.max(dinners, 1))
@@ -183,7 +184,7 @@ export default function Walkthrough({ onDone, demo = false, initialStep = 0 }: {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             goal, familySize, weeklyBudget: budget, dietaryNeeds: diets, styles,
-            people: people.map((p) => ({ ...p, name: p.name.trim() })),
+            people: people.map((p) => ({ ...p, name: cleanMemberName(p.name) })),
             mix, mixEvery: every, cookDays: nights, busyMinutes: busy,
             sunday: { on: sunday, times: sundayTimes, options: sundayIdeas, extraForMonday: extraMonday },
             storeBrands, voteDay,
@@ -251,6 +252,7 @@ export default function Walkthrough({ onDone, demo = false, initialStep = 0 }: {
                 <Pick on={p.role === 'adult'} onClick={() => setPerson(i, { role: 'adult' })}>Adult</Pick>
                 <Pick on={p.role === 'kid'} onClick={() => setPerson(i, { role: 'kid' })}>Kid</Pick>
                 {i > 0 && <button type="button" aria-label="Remove" onClick={() => setPeople((xs) => xs.filter((_, j) => j !== i))} className="w-11 h-11 -mr-2 inline-flex items-center justify-center text-gray-400 hover:text-gray-700 text-xl">×</button>}
+                {memberNameHint(p.name) && <p className="basis-full text-xs text-amber-700">{memberNameHint(p.name)}</p>}
               </div>
             ))}
           </div>
