@@ -1,0 +1,43 @@
+{
+ "hook": "25-MINUTE DINNER",
+ "hook2": "Feeds four for about $20",
+ "title": "Garlic Butter Steak Bites",
+ "slug": "garlic-butter-steak-bites-with-crispy-asparagus-dk00",
+ "ingredients": [
+  "Sirloin steak, cubed",
+  "Fresh asparagus",
+  "Butter + 6 garlic cloves",
+  "Salt + black pepper"
+ ],
+ "steps": [
+  "Asparagus + butter\non a sheet pan.\nRoast 12 min, 425\u00b0F",
+  "Sear the steak cubes\nin a hot skillet,\n2 min per side",
+  "Garlic + butter, toss\n1 min (145\u00b0F). Rest\n3 min. Picky? Plain"
+ ],
+ "out": "2026-12-22_RecipeShort_GarlicButterSteakBites.mp4",
+ "vo": [
+  "Twenty-five minutes, about twenty dollars, and it feeds four.",
+  "Tonight: garlic butter steak bites with crispy asparagus.",
+  "You need sirloin steak, fresh asparagus, butter, six cloves of garlic, salt and black pepper.",
+  "Cut the steak into one-inch cubes and season them. Toss the asparagus with melted butter on a sheet pan and roast it at four twenty-five for twelve minutes.",
+  "While it roasts, get a big skillet really hot and sear the steak cubes about two minutes per side until they're browned.",
+  "Add the garlic and the rest of the butter and toss for one minute, until the butter foams and the steak hits one forty-five. Let it rest three minutes, then spoon the pan sauce over everything. Picky eater? Plain steak and asparagus, sauce on the side. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "8f11ad31-b1e6-48a0-adae-520727050e92",
+  "82a13ee0-9abc-4f54-acc8-c21cca283e3a",
+  "b6a39183-7f05-4cdf-a372-e24f61303042",
+  "5493c543-8181-45b3-bc89-99030a3edbd6",
+  "1db67ccf-a7eb-4b29-ba32-f720ceaa82ef",
+  "971332d3-915c-4152-9e1f-7c4361de15a6",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

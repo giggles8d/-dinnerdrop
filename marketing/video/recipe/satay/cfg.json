@@ -1,0 +1,43 @@
+{
+ "hook": "25-MINUTE DINNER",
+ "hook2": "Feeds four for about $14",
+ "title": "Chicken Satay",
+ "slug": "grilled-chicken-satay-with-peanut-sauce-njqh",
+ "ingredients": [
+  "Boneless chicken thighs",
+  "Coconut milk + peanut butter",
+  "Soy sauce, curry powder",
+  "Jasmine rice, cucumber, lime"
+ ],
+ "steps": [
+  "Start the rice. Toss\nchicken strips with\nmarinade 10 min",
+  "Peanut butter, coconut\nmilk, soy + lime.\nSimmer 3 min",
+  "Skewer + grill 5-6 min\na side (165\u00b0F). Picky?\nSauce on the side"
+ ],
+ "out": "2026-12-23_RecipeShort_ChickenSatay.mp4",
+ "vo": [
+  "Twenty-five minutes, about fourteen dollars, and it feeds four.",
+  "Tonight: chicken satay with peanut sauce.",
+  "You need boneless chicken thighs, a can of coconut milk, creamy peanut butter, soy sauce, curry powder, brown sugar, garlic, limes, a cucumber, jasmine rice, and wooden skewers.",
+  "Soak the skewers and start the rice. Cut the chicken into strips and toss it with a little coconut milk, soy sauce, curry powder, brown sugar and garlic. Let it sit ten minutes.",
+  "For the sauce, simmer the peanut butter with the rest of the coconut milk, soy sauce, brown sugar and the juice of a lime for three minutes, until it's smooth.",
+  "Thread the chicken onto skewers and grill or broil five to six minutes a side, until it's charred and reaches one sixty-five. Serve with rice, cucumber, lime and the peanut sauce. Picky eater? Plain chicken and rice, sauce on the side. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "7fca8e6d-dd8d-4222-a3c6-4b96643fe80f",
+  "b1f4e08e-7fdb-4803-8319-7380c3da50c0",
+  "9e0dc41a-fb06-4556-bd3f-5db3641f9350",
+  "aac95cd3-2f48-40e2-ad44-1435df617f30",
+  "189ad58d-3276-4970-a24c-05388373cfad",
+  "a7bc0eb7-43b4-4461-92de-c9bc6ab0cb48",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}
