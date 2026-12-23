@@ -1,0 +1,43 @@
+{
+ "hook": "25-MINUTE DINNER",
+ "hook2": "Sticky, sweet + kid-approved",
+ "title": "Honey Garlic Salmon Bites",
+ "slug": "honey-garlic-salmon-bites-stfy",
+ "ingredients": [
+  "Salmon fillets + cornstarch",
+  "Honey, soy sauce, garlic",
+  "Jasmine rice",
+  "Broccoli, green onions"
+ ],
+ "steps": [
+  "Start the rice. Cube\nthe salmon, toss with\ncornstarch + salt",
+  "Sear in hot oil\n2 min a side\n(145\u00b0F or flakes)",
+  "Honey, soy + garlic in.\nSimmer 1-2 min.\nPicky? Set some plain"
+ ],
+ "out": "2026-12-24_RecipeShort_HoneyGarlicSalmonBites.mp4",
+ "vo": [
+  "Twenty-five minutes, and the kids eat these with a toothpick.",
+  "Tonight: honey garlic salmon bites.",
+  "You need a pound and a half of salmon, honey, soy sauce, garlic, cornstarch, jasmine rice, broccoli, a little oil, and green onions.",
+  "Start the rice and steam the broccoli. Cut the salmon into one-inch cubes, pat them dry, and toss them with the cornstarch and a pinch of salt.",
+  "Heat the oil in a big skillet and sear the salmon two minutes a side, until it's golden and flakes easily.",
+  "Stir together the honey, soy sauce and garlic, pour it in, and simmer one to two minutes until it's sticky. Serve over rice with broccoli and green onions. Picky eater? Set a few plain bites aside before the glaze. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "bbc637b1-cfbd-4c0d-946d-3583fd7071dc",
+  "e6fc032f-bdf0-4d2c-9e52-fa66cb8b3f9c",
+  "02ada920-f518-49fc-9bf9-3e0ec36d988e",
+  "de34791b-ad38-457b-bd86-ded168832a9b",
+  "a4db00aa-c66b-40cc-83fa-1045ced1d46b",
+  "87384070-4d2e-461d-aee5-dbb190b7db01",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

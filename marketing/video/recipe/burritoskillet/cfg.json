@@ -1,0 +1,43 @@
+{
+ "hook": "ONE-PAN DINNER",
+ "hook2": "Feeds four for about $14",
+ "title": "Beef Burrito Skillet",
+ "slug": "beef-burrito-skillet-f0na",
+ "ingredients": [
+  "Ground beef + taco seasoning",
+  "White rice + chicken broth",
+  "Black beans, corn, salsa",
+  "Mexican cheese, green onions"
+ ],
+ "steps": [
+  "Brown the beef 6-7 min\n(160\u00b0F). Drain, stir\nin taco seasoning",
+  "Add rice, broth, salsa,\nbeans + corn.\nBring to a boil",
+  "Cover, simmer low\n18-20 min. Cheese on\ntop, 2 min to melt"
+ ],
+ "out": "2026-12-23_RecipeShort_BeefBurritoSkillet.mp4",
+ "vo": [
+  "One pan, thirty minutes, about fourteen dollars, and it feeds four.",
+  "Tonight: a beef burrito skillet.",
+  "You need a pound of ground beef, taco seasoning, long-grain white rice, chicken broth, a can of black beans, frozen corn, salsa, shredded Mexican cheese, and green onions.",
+  "Brown the beef in a big skillet with a lid, six to seven minutes, until it hits one sixty. Drain it and stir in the taco seasoning.",
+  "Add the rice, two cups of broth, the salsa, the drained beans and the corn, and bring it to a boil.",
+  "Cover, turn it to low, and simmer eighteen to twenty minutes, until the rice is tender. Sprinkle on the cheese, cover two minutes to melt, and top with green onions. Eat it from a bowl or scoop it into tortillas. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "e827a5e5-428d-4551-83fa-b57cf90a278a",
+  "087c78e6-660c-4c0e-b00b-b47d1f603e29",
+  "c0f27f0d-e5c5-48fc-a93d-a5c0725c8050",
+  "99b64b6d-3be5-4b02-a600-42341a70ef52",
+  "a2d60289-c9c6-4698-892d-48a6ec663ec8",
+  "67c75f4e-d111-46c6-bf04-9ccd804fb21b",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}
