@@ -1,0 +1,43 @@
+{
+ "hook": "30-MINUTE COMFORT",
+ "hook2": "Cheesy grits, feeds four",
+ "title": "Shrimp and Grits",
+ "slug": "shrimp-and-grits-bz5r",
+ "ingredients": [
+  "Large shrimp + bacon",
+  "Quick grits + milk",
+  "Sharp cheddar + butter",
+  "Garlic, Cajun spice, lemon"
+ ],
+ "steps": [
+  "Simmer grits in\nwater + milk 5-7 min.\nStir in cheese, butter",
+  "Crisp the bacon.\nKeep the drippings\nin the pan",
+  "Cajun shrimp 2 min\na side (145\u00b0F). Garlic,\nbutter, lemon. Serve"
+ ],
+ "out": "2026-12-25_RecipeShort_ShrimpAndGrits.mp4",
+ "vo": [
+  "Thirty minutes to a bowl of pure comfort.",
+  "Tonight: shrimp and grits.",
+  "You need a pound and a quarter of large shrimp, quick grits, milk, sharp cheddar, four slices of bacon, garlic, Cajun seasoning, green onions, a lemon, and butter.",
+  "Bring three cups of water and the milk to a boil, whisk in the grits, and simmer five to seven minutes until thick. Stir in the cheese and a little butter.",
+  "Cook the chopped bacon in a big skillet until it's crisp, then lift it out and leave the drippings.",
+  "Season the shrimp with Cajun spice and cook about two minutes a side, until pink. Add garlic, butter and a squeeze of lemon. Spoon over the grits with bacon and green onions. Picky eater? Plain cheesy grits, shrimp on the side. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "3b657f04-115d-4274-9dbc-07881be3634e",
+  "2e01912a-ca38-406c-b35d-123f123952e1",
+  "b8572be3-6dda-4f3b-84d8-71cf2d36bf7d",
+  "b4066073-beee-4b83-b9a6-e41be1f77d49",
+  "159f7b45-515e-466c-bf5c-8e82b034a543",
+  "ea43d991-5c98-4acf-b783-d26d9d6c196a",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

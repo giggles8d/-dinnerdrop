@@ -1,0 +1,43 @@
+{
+ "hook": "BETTER THAN TAKEOUT",
+ "hook2": "30 minutes, feeds four",
+ "title": "Chicken Lo Mein",
+ "slug": "chicken-lo-mein-uwkj",
+ "ingredients": [
+  "Chicken breast + lo mein noodles",
+  "Soy sauce + oyster sauce",
+  "Carrots, snow peas, garlic",
+  "Green onions, sesame oil"
+ ],
+ "steps": [
+  "Cook noodles, drain.\nToss with sesame oil.\nWhisk the sauce",
+  "Slice chicken thin.\nStir-fry 4-5 min\n(165\u00b0F). Set aside",
+  "Veggies 2-3 min.\nAdd noodles, chicken,\nsauce. Toss + serve"
+ ],
+ "out": "2026-12-24_RecipeShort_ChickenLoMein.mp4",
+ "vo": [
+  "Skip the takeout. This is ready in thirty minutes.",
+  "Tonight: chicken lo mein.",
+  "You need a pound of chicken breast, twelve ounces of lo mein noodles, soy sauce, oyster sauce, sesame oil, a little brown sugar, carrots, snow peas, garlic, and green onions.",
+  "Cook the noodles, drain them, and toss with a little sesame oil so they don't stick. Whisk the soy sauce, oyster sauce, brown sugar and the rest of the sesame oil.",
+  "Slice the chicken thin and stir-fry it in a hot pan four to five minutes, until it's cooked through. Set it aside.",
+  "Stir-fry the carrots, snow peas and garlic two to three minutes. Add the noodles, chicken, sauce and green onions, and toss until it's all hot. Picky eater? Plain noodles and chicken, sauce on the side. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "8c70d9fa-c702-42cf-ad76-8fbbe956f1ea",
+  "044e28d1-a6d1-4aea-bb80-f01f0ab0a498",
+  "991c3c6c-24d6-406e-9c77-f2b9e3da02f0",
+  "17a2f975-98f9-4c47-bd7e-fadaf007be27",
+  "cb5827d7-7373-459c-8b75-a27a100d885d",
+  "ef58174f-3ca9-456f-a999-b66f372cdf15",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

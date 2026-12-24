@@ -1,0 +1,43 @@
+{
+ "hook": "SMASH BURGER NIGHT",
+ "hook2": "25 minutes, feeds four",
+ "title": "Classic Smash Burgers",
+ "slug": "classic-smash-burgers-z7cd",
+ "ingredients": [
+  "Ground beef (90% lean)",
+  "Buns + American cheese",
+  "Onion + pickles",
+  "Mayo + ketchup sauce"
+ ],
+ "steps": [
+  "8 loose beef balls.\nMix mayo + ketchup.\nToast buttered buns",
+  "High heat. Smash\neach ball 1/4 inch.\nSalt + pepper",
+  "2 min, flip, cheese.\n1 min more (160\u00b0F).\nStack two per bun"
+ ],
+ "out": "2026-12-25_RecipeShort_ClassicSmashBurgers.mp4",
+ "vo": [
+  "Crispy edges, melty cheese, twenty-five minutes.",
+  "Tonight: classic smash burgers.",
+  "You need a pound and a half of lean ground beef, four buns, American cheese, an onion, pickles, mayo, ketchup, and butter.",
+  "Roll the beef into eight loose balls, and stir the mayo and ketchup together for a quick sauce. Butter the buns and toast them in a hot skillet.",
+  "Turn the heat to high. Add two or three balls and smash each one flat with a sturdy spatula. Season with salt and pepper.",
+  "Cook two minutes until the edges are crispy, flip, and add half a slice of cheese. One more minute, then stack two patties per bun with sauce, onion and pickles. Picky eater? Plain patty with ketchup. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "e68929db-ef94-4745-b3cb-a79b699c1833",
+  "ecd90de6-2d8a-42ed-ad99-8a3dd52826f2",
+  "0d23b402-de08-444b-ba53-de6a57121e66",
+  "b937eece-712a-46fb-99c8-8ee06ef5d436",
+  "161d2a78-8705-4448-a5c4-5e105d8b13df",
+  "942b4c65-821e-4f12-adb9-fc296360c2d8",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}
