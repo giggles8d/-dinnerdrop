@@ -115,6 +115,44 @@ export async function sendFirstPlanText(admin: SupabaseClient, profile: SetupPro
   return textMember(admin, me, body, 'first_plan')
 }
 
+/** The dinner names in a "your week is ready" text ("1. Mon: Pasta Primavera" → "Pasta Primavera"), in order. */
+export function textedDinnerNames(body: string): string[] {
+  return String(body ?? '').split('\n')
+    .map((l) => l.match(/^\d+\.\s*(?:[A-Za-z]{3}:\s*)?(.+?)\s*$/)?.[1] ?? '')
+    .filter(Boolean)
+}
+
+/** True when the dinners now on the week are not the ones the family was texted (same names, same order). */
+export function weekTextIsStale(textedBody: string, meals: Meal[]): boolean {
+  const was = textedDinnerNames(textedBody)
+  const now = meals.slice(0, 7).map((m) => String(m.name ?? '').trim())
+  return was.length > 0 && now.length > 0 && was.join('|') !== now.join('|')
+}
+
+/**
+ * Dec 24 2026 (lizwinz43 household): "Text me my week" from the starter-week email sent the starter dinners at
+ * 7:07 AM; the family finished setup 36 seconds later, which deleted that week and built one from their answers,
+ * and nothing told them — the first-week text is once per household. Their only text named dinners they did not
+ * have, so SWAP 2 would have swapped a different dinner than the one they meant.
+ * When a texted starter week was replaced, send the new numbers once (intent first_plan_update).
+ */
+export async function sendWeekUpdatedText(admin: SupabaseClient, profile: SetupProfile, meals: Meal[]): Promise<boolean> {
+  if (!smsConfigured() || !isFamilyProfile(profile) || !profile.household_id || !meals.length) return false
+  const settings = mergeSettings(profile.settings)
+  if (!settings.texting.enabled) return false
+  // Only a family whose starter week was replaced by setup (lib/starter-week dropStarterWeek).
+  const { data: kv } = await admin.from('app_kv').select('value').eq('key', `starter_week:${profile.id}`).maybeSingle()
+  if ((kv?.value as { status?: string } | null)?.status !== 'replaced by setup') return false
+  if (await sentBefore(admin, profile.household_id, 'first_plan_update')) return false
+  const { data: last } = await admin.from('sms_messages').select('body').eq('household_id', profile.household_id).eq('intent', 'first_plan').order('created_at', { ascending: false }).limit(1)
+  if (!last?.[0]?.body || !weekTextIsStale(String(last[0].body), meals)) return false
+  const me = await ownerMember(admin, profile)
+  if (!me) return false
+  const lines = meals.slice(0, 7).map((m, i) => `${i + 1}. ${m.day ? `${m.day.slice(0, 3)}: ` : ''}${m.name}`).join('\n')
+  const body = `DinnerDrop: you finished setup right after that text, so your week was rebuilt from your answers 🍽️\n${lines}\n\nSWAP + a number works on this list (like SWAP 2).\nYour list, no sign-in: ${listUrl(profile.id)}`
+  return textMember(admin, me, body, 'first_plan_update')
+}
+
 /**
  * Day-after nudge: the list is built but nothing has gone to a store. One text, once.
  * Called from the daily cron for families whose first plan is 20–72 hours old.
@@ -149,7 +187,10 @@ export async function sendWeekText(admin: SupabaseClient, userId: string): Promi
   if (!p) return false
   const { data: plan } = await admin.from('meal_plans').select('meals').eq('user_id', userId).order('created_at', { ascending: false }).limit(1)
   const meals = (plan?.[0]?.meals ?? []) as Meal[]
-  return meals.length ? sendFirstPlanText(admin, p as SetupProfile, meals) : false
+  if (!meals.length) return false
+  if (await sendFirstPlanText(admin, p as SetupProfile, meals)) return true
+  // Already texted a starter week that setup then replaced? Send the new numbers once.
+  return sendWeekUpdatedText(admin, p as SetupProfile, meals)
 }
 
 export async function sendLateWeekTexts(admin: SupabaseClient, now = new Date()): Promise<number> {

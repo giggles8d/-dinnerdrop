@@ -16,7 +16,7 @@ import { sendSms } from '@/lib/notify'
 
 export const UNKNOWN_TZ = 'America/Los_Angeles'
 const DEFAULT_TZ = 'America/New_York'
-const NOW_INTENTS = new Set(['reply', 'opt_in', 'first_plan', 'last_call', 'relay', 'walmart_pick', 'admin_message', 'reorder_cart', 'owner_message'])
+const NOW_INTENTS = new Set(['reply', 'opt_in', 'first_plan', 'first_plan_update', 'last_call', 'relay', 'walmart_pick', 'admin_message', 'reorder_cart', 'owner_message'])
 
 type Settingsish = { texting?: { quietStart?: string; quietEnd?: string }; tzKnown?: boolean } | null | undefined
 

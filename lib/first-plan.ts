@@ -19,12 +19,13 @@ import { shelfBudget } from '@/lib/budget'
 import type { Meal } from '@/types'
 
 export type FirstPlanResult =
-  | { ok: true; meals: Meal[]; totalCost: number; existing: boolean }
+  | { ok: true; meals: Meal[]; totalCost: number; existing: boolean; replacedStarter?: boolean }
   | { ok: false; reason: string }
 
 export async function buildFirstPlan(admin: SupabaseClient, userId: string, opts: { afterSetup?: boolean } = {}): Promise<FirstPlanResult> {
   // Finished setup after we'd built them a starter week (lib/starter-week)? Rebuild it from their answers.
-  if (opts.afterSetup) await dropStarterWeek(admin, userId).catch(() => false)
+  // Dec 24 2026: the caller is told, because the starter week may already have been texted (lib/texting-setup).
+  const replacedStarter = opts.afterSetup ? await dropStarterWeek(admin, userId).catch(() => false) : false
   // Never overwrite: anyone who already has a plan keeps it.
   const { data: existing } = await admin.from('meal_plans').select('meals, total_estimated_cost').eq('user_id', userId).order('created_at', { ascending: false }).limit(1)
   if (existing?.[0]) return { ok: true, meals: existing[0].meals as Meal[], totalCost: Number(existing[0].total_estimated_cost) || 0, existing: true }
@@ -39,7 +40,7 @@ export async function buildFirstPlan(admin: SupabaseClient, userId: string, opts
   const saved = await savePlan(admin, userId, mondayOf(new Date()), built.meals, built.shape)
   const totalCost = saved.reduce((s, m) => s + (Number(m.estimatedCost) || 0), 0)
   await trackStep(admin, userId, 'first_plan_saved', { source: 'library', count: saved.length })
-  return { ok: true, meals: saved, totalCost, existing: false }
+  return { ok: true, meals: saved, totalCost, existing: false, replacedStarter }
 }
 
 /**

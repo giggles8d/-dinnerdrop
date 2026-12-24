@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { buildFirstPlan, weekOptions, shouldOfferOptions } from '@/lib/first-plan'
 import { attachLibraryImages } from '@/lib/library-images'
-import { sendFirstPlanText, type SetupProfile } from '@/lib/texting-setup'
+import { sendFirstPlanText, sendWeekUpdatedText, type SetupProfile } from '@/lib/texting-setup'
 import { trackStep } from '@/lib/activation'
 
 export const dynamic = 'force-dynamic'
@@ -33,7 +33,11 @@ export async function POST() {
     // their picks (/api/texting/week-picked, or the poll's 30-minute fallback) so the numbers match what they chose.
     if (!r.existing && !options.length) {
       const { data: p } = await admin.from('profiles').select('id, household_id, full_name, settings, subscription_status, is_beta_member, family_until').eq('id', user.id).single()
-      if (p) await sendFirstPlanText(admin, p as SetupProfile, meals).catch((e) => console.error('[first-plan] text', e))
+      if (p) {
+        const sent = await sendFirstPlanText(admin, p as SetupProfile, meals).catch((e) => { console.error('[first-plan] text', e); return false })
+        // Dec 24 2026: the starter week they were texted was just replaced by this one → tell them the new numbers.
+        if (!sent && r.replacedStarter) await sendWeekUpdatedText(admin, p as SetupProfile, meals).catch((e) => console.error('[first-plan] update text', e))
+      }
     }
     return NextResponse.json({ ...r, meals, options, pickCount: meals.length })
   } catch (e) {
