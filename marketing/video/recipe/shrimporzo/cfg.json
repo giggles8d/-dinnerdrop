@@ -1,0 +1,43 @@
+{
+ "hook": "30-MINUTE DINNER",
+ "hook2": "Garlic butter everything",
+ "title": "Garlic Shrimp + Orzo",
+ "slug": "crispy-garlic-shrimp-with-buttered-orzo-j9un",
+ "ingredients": [
+  "Large shrimp",
+  "Orzo pasta",
+  "Butter + parmesan",
+  "Garlic + a lemon"
+ ],
+ "steps": [
+  "Boil the orzo\n10 min. Drain\nand set aside",
+  "Melt butter.\nAdd shrimp + garlic,\nsalt and pepper",
+  "Cook until pink\n(145\u00b0F). Toss with orzo,\nbutter, lemon, parm"
+ ],
+ "out": "2026-12-26_RecipeShort_GarlicShrimpOrzo.mp4",
+ "vo": [
+  "Thirty minutes. Garlic butter everything.",
+  "Tonight: crispy garlic shrimp with buttered orzo.",
+  "You need a pound and a half of large shrimp, a pound of orzo, butter, six cloves of garlic, a lemon, and parmesan.",
+  "Boil the orzo in salted water for about ten minutes, then drain it and set it aside.",
+  "Melt three tablespoons of butter in a big skillet. Add the shrimp and garlic, and season with salt and pepper.",
+  "Cook the shrimp until they're pink and cooked through. Toss the hot orzo with the rest of the butter, the shrimp, a squeeze of lemon and the parmesan. Picky eater? Plain buttered orzo, shrimp on the side. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "a16428bf-9e94-4472-81e8-48704d5cd75a",
+  "33382847-5c74-4bff-947a-a79392ac7d6c",
+  "f9385b7b-8e2b-4484-b799-1380cc54ee15",
+  "18e56be0-bf2b-4157-a858-bc33308bb064",
+  "d948d9a7-b7dc-4f0d-84d4-9132942130cb",
+  "17edf918-7f2a-47c3-8683-44da17f94ba7",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

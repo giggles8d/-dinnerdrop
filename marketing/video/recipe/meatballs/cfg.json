@@ -1,0 +1,44 @@
+{
+ "hook": "25-MINUTE DINNER",
+ "hook2": "One skillet, feeds four",
+ "title": "Meatballs + Polenta",
+ "slug": "skillet-meatballs-with-spinach-marinara-and-polenta-y1kl",
+ "ingredients": [
+  "Lean ground beef + panko",
+  "Italian seasoning, garlic",
+  "Jar of marinara",
+  "Baby spinach",
+  "Polenta tube + broth"
+ ],
+ "steps": [
+  "Mix beef, panko,\nseasoning. Roll\n16 meatballs",
+  "Brown 8 min.\nMash polenta with\nbroth until creamy",
+  "Marinara on, cover\n5-6 min (160\u00b0F).\nWilt in spinach"
+ ],
+ "out": "2026-12-26_RecipeShort_MeatballsPolenta.mp4",
+ "vo": [
+  "Twenty-five minutes, one skillet, feeds four.",
+  "Tonight: skillet meatballs with spinach marinara and creamy polenta.",
+  "You need a pound and a half of lean ground beef, panko, Italian seasoning, garlic powder, a jar of marinara, a bag of baby spinach, a tube of polenta, and chicken broth.",
+  "Mix the beef with the panko, Italian seasoning, garlic powder, salt and pepper. Roll it into sixteen meatballs.",
+  "Brown them in a hot skillet, about eight minutes. Meanwhile, crumble the polenta into a pot with the broth and mash it until it's smooth and creamy.",
+  "Pour the marinara over the meatballs, cover, and simmer five to six minutes until they're cooked through. Pile on the spinach and stir it in as it wilts. Spoon over the polenta. Picky eater? Plain polenta, a few meatballs, sauce on the side. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "b35cb70c-f29b-4408-951b-d965fd0a79ad",
+  "7a29f48b-8789-421e-8999-a76efc7e1ed2",
+  "8fdfd649-19a9-406e-b400-a2ec50279501",
+  "fb1db506-6763-4aec-af51-2b6295044020",
+  "85aad7fb-f6af-4329-903b-d4edfd674b55",
+  "cec527a9-0d5a-4dc2-83ba-4211faa1d96d",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

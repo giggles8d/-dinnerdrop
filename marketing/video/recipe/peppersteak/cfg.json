@@ -1,0 +1,44 @@
+{
+ "hook": "27-MINUTE STIR-FRY",
+ "hook2": "Better than takeout",
+ "title": "Pepper Steak Stir-Fry",
+ "slug": "pepper-steak-stir-fry-5kwv",
+ "ingredients": [
+  "Flank steak",
+  "Green + red peppers, onion",
+  "Soy sauce + beef broth",
+  "Ginger, garlic, cornstarch",
+  "Jasmine rice"
+ ],
+ "steps": [
+  "Start the rice.\nSlice steak thin,\ntoss in soy + cornstarch",
+  "Sear the beef\n2 min, flip 1 min.\nRest it on a plate",
+  "Peppers + onion 3-4 min.\nGinger, garlic.\nBeef + sauce. Serve"
+ ],
+ "out": "2026-12-25_RecipeShort_PepperSteak.mp4",
+ "vo": [
+  "Twenty-seven minutes, and it beats takeout.",
+  "Tonight: pepper steak stir-fry.",
+  "You need a pound and a quarter of flank steak, two green peppers, a red pepper, an onion, soy sauce, beef broth, cornstarch, fresh ginger, garlic, and jasmine rice.",
+  "Start the rice. Slice the steak thin against the grain and toss it with a spoonful of soy sauce and cornstarch. Whisk the rest of the soy sauce with the broth and more cornstarch for the sauce.",
+  "Get a big skillet really hot with a little oil. Sear the beef in one layer for two minutes, flip for one more, then move it to a plate.",
+  "Stir-fry the peppers and onion three to four minutes, add ginger and garlic, then the beef and the sauce. Toss until it's glossy and serve over rice. Picky eater? Plain rice, plain beef strips, sauce on the side. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "46ed1135-4aaa-4dd9-aa15-b3c7d1d5e68c",
+  "7dc85f94-0c72-4eb7-9dfd-04d250faac70",
+  "98821fca-d76d-4434-8961-8659a77dd6cf",
+  "ac98b192-0457-4bc5-b005-c002bc9c9db5",
+  "e80d7b71-b663-43cf-b12e-e369cd17650a",
+  "686d768e-536d-4752-8a3e-2650dee81fea",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}
