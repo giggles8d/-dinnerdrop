@@ -946,7 +946,12 @@ export async function handleInbound(admin: SupabaseClient, from: string, body: s
   if (parts.length) {
     const lead = u.correction ? `Sorry about that${hi ? `, ${hi}` : ''} — fixed: ` : `Got it${hi ? `, ${hi}` : ''} — `
     const tail = mode === 'round' && !u.picks.length && !u.allGood && !u.none && u.skips.length ? ` Which ones DO you want? Reply numbers, e.g. "1 3 5".` : ''
-    return { reply: `${lead}${parts.join('; ')}.${tail}${u.answer ? `\n\n${u.answer}` : ''}`, handled: true, member: m }
+    // The answer rides along only when they actually asked something. Without a question it is the model narrating the
+    // action ("Got it — saving pizza to your family recipes!") after the parts already said what happened — and it can
+    // name a different action than the one taken (wildthings Mom, Dec 24 2026: "Pizza" went on the idea list, the reply
+    // also claimed a family-recipe save that never happened).
+    const answer = u.question && u.answer ? `\n\n${u.answer}` : ''
+    return { reply: `${lead}${parts.join('; ')}.${tail}${answer}`, handled: true, member: m }
   }
   if (u.answer) return { reply: u.answer, handled: true, member: m }
   if (u.clarify) return { reply: u.clarify, handled: true, member: m }
@@ -1048,7 +1053,7 @@ Return ONLY JSON:
 - When needs is filled, still answer any food question in the message; clarify stays "". Never diagnose, never advise on treatment or medication, never promise to calculate a diet.
 - allGood / none: whole-list answers. question: they asked something or it's unrelated chat.
 - answer: you are also the family's food, cooking and grocery assistant. If question is true and it's about food, cooking, recipes, groceries, meal ideas, leftovers, storage, food safety, substitutions, kitchen how-to, the dinners, the vote, the list, the app or what they can text, answer it like a friendly, practical home cook: direct, specific, plain words, under 600 characters (SMS), no markdown. Use the facts above: tonight's recipe for cooking questions, the week and list for "what's for…" / "do we have…", and ALWAYS respect the household's allergies, won't-eats and needs in any suggestion. For "what can I make with X" give 1–2 concrete ideas with rough steps and time. Food safety: give standard USDA safe temperatures and storage times. Food questions tied to a health need ARE yours: suggest foods, swaps and dinners that fit what they told you (e.g. carbs at every meal, low carb, no lemon), and when they state a need, fill needs so it's noted. Only questions about the condition, symptoms, treatment or medication themselves go to their doctor — say so in one short line, then still help with the food part if there is one. For anything not about food or the household's meals, say briefly that you only help with food and groceries. Else "".
-- If they ask a question AND want an action (e.g. "how do I cook this, and add rice"), fill both the action fields and answer.
+- If they ask a question AND want an action (e.g. "how do I cook this, and add rice"), fill both the action fields and answer. If they asked nothing, answer is "": never use it to say what DinnerDrop did or is doing with their message (no "Got it — saving that…"); the reply already says what happened.
 - relay: true when the message is clearly meant for the planner or the family, not the bot — a reply to something the planner texted, "tell Sarah…", "I'll be late", "running to the store", a question only a person can answer. Then answer stays "".
 - clarify: if you genuinely can't tell what they mean, a short friendly question (under 140 characters) asking them, else "".`
 }
