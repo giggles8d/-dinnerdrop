@@ -1,0 +1,43 @@
+{
+ "hook": "30-MINUTE DINNER",
+ "hook2": "$15 for the whole family",
+ "title": "Street Corn Pasta",
+ "slug": "mexican-street-corn-pasta-with-chicken-d1cn",
+ "ingredients": [
+  "Rotini + chicken thighs",
+  "Frozen corn",
+  "Mayo + sour cream",
+  "Cotija, lime, chili powder"
+ ],
+ "steps": [
+  "Boil the rotini.\nSave a splash\nof pasta water",
+  "Chili-season the chicken.\nSear 5-6 min a side\nto 165\u00b0F. Slice",
+  "Char the corn.\nStir in mayo, sour cream,\nlime, cotija + pasta"
+ ],
+ "out": "2026-12-26_RecipeShort_StreetCornPasta.mp4",
+ "vo": [
+  "Thirty minutes. Fifteen dollars for the whole family.",
+  "Tonight: Mexican street corn pasta with chicken.",
+  "You need rotini, chicken thighs, frozen corn, mayo, sour cream, cotija cheese, limes, and chili powder.",
+  "Boil the rotini in salted water. Save half a cup of the pasta water, then drain.",
+  "Season the chicken with chili powder, salt and pepper. Sear it five to six minutes a side, until it hits one sixty-five, then slice it.",
+  "In the same pan, let the corn sit and char for three minutes. Lower the heat, stir in the mayo, sour cream, lime juice and most of the cotija, then toss in the pasta with a splash of pasta water. Top with the chicken and cilantro. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "a2b7c499-9e61-46ce-8fd6-f650cf95fff6",
+  "89170793-811c-45be-8c54-8fc4c398c7f4",
+  "77462479-c916-4cff-9f56-3354e741cc96",
+  "ae8231dd-4d92-4ad4-a1c4-ceb69afe9d1a",
+  "a53e87b9-977f-4ae4-bf05-c1dade35642b",
+  "62238883-b626-404a-9894-4d79d5ffaa16",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

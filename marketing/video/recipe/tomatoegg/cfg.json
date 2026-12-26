@@ -1,0 +1,43 @@
+{
+ "hook": "$8 DINNER",
+ "hook2": "Feeds four in 30 minutes",
+ "title": "Tomato + Egg Stir-Fry",
+ "slug": "chinese-tomato-and-egg-stir-fry-ib3y",
+ "ingredients": [
+  "8 eggs + jasmine rice",
+  "5 ripe tomatoes",
+  "Ketchup + a little sugar",
+  "Green onions + sesame oil"
+ ],
+ "steps": [
+  "Start the rice.\nWedge the tomatoes,\nbeat eggs with salt",
+  "Soft-scramble the eggs\nabout 1 min.\nPull them out early",
+  "Cook tomatoes 3-4 min.\nAdd ketchup, sugar, water,\neggs back in to 160\u00b0F"
+ ],
+ "out": "2026-12-27_RecipeShort_TomatoEggStirFry.mp4",
+ "vo": [
+  "Eight dollars. Feeds four. Thirty minutes.",
+  "Tonight: Chinese tomato and egg stir-fry over rice.",
+  "You need eight eggs, five ripe tomatoes, jasmine rice, green onions, ketchup, a little sugar, and sesame oil.",
+  "Start the rice. While it cooks, cut the tomatoes into wedges, slice the green onions, and beat the eggs with a pinch of salt.",
+  "Heat oil in a skillet and pour in the eggs. Stir gently until big soft curds form, about a minute, and pull them out while they're still a little runny.",
+  "Cook the tomatoes three to four minutes until they get juicy. Stir in the ketchup, sugar and a splash of water, then fold the eggs back in until they're cooked through. Sesame oil, green onions, over rice. Picky eater? Plain rice and egg, tomatoes on the side. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "f6d8516a-7fd3-42dc-94c1-6355acf839ee",
+  "34f716df-b6b9-484d-af6a-6ca98deddbe0",
+  "73c5f61a-774f-417e-b1c5-a78b18c6aaec",
+  "38103d9b-2162-43ca-b1cd-af94d9e54191",
+  "e7f900c4-23c5-4559-83db-bedbfce7a9a2",
+  "ed542e13-cfea-4906-a5c1-88493433e973",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}
