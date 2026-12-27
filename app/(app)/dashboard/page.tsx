@@ -51,6 +51,9 @@ function DashboardContent() {
   // What they'll actually pay vs shelf estimates (Instacart prices + fees, learned store factor, store brands).
   const [payFactor, setPayFactor] = useState(2)
   const [inStoreMode, setInStoreMode] = useState(false)
+  // "Pick first, then the family votes" (settings.plan.pickFirst, Sarah Dec 27 2026): her picks become the family vote.
+  const [pickFirst, setPickFirst] = useState(false)
+  const [voteSent, setVoteSent] = useState<number | null>(null)
   const [budget, setBudget] = useState('$100')
   const [loading, setLoading] = useState(false)
   const [initialLoading, setInitialLoading] = useState(true)
@@ -143,7 +146,7 @@ function DashboardContent() {
         && (profile.signup_source as { c?: string } | null)?.c === 'weekend-receipt'
       if (giftFast) setGiftStart(true)
       const tcfg = tripsConfig(mergeSettings(profile?.settings))
-      { const st = mergeSettings(profile?.settings).stores; setPayFactor(listRatio(st) * storeFactor(st)); setInStoreMode(st.mode === 'instore') }
+      { const ms = mergeSettings(profile?.settings); const st = ms.stores; setPayFactor(listRatio(st) * storeFactor(st)); setInStoreMode(st.mode === 'instore'); setPickFirst(ms.plan.pickFirst > 0 && ms.texting.enabled) }
       const trips = !isClassic(tcfg)
       setTripMode(trips)
       const now = new Date()
@@ -594,6 +597,12 @@ function DashboardContent() {
       })
       // Their first "your week" text waits for their picks, so its numbers match what they chose.
       fetch('/api/texting/week-picked', { method: 'POST' }).catch(() => {})
+      // Pick first: more picks than the week needs go to the family as the vote; the winners become the week.
+      let votedOn = 0
+      if (pickFirst && confirmed.length > planShape.dinnersPerWeek) {
+        const v = await fetch('/api/vote/from-picks', { method: 'POST' }).then((r) => r.json()).catch(() => null) as { voted?: boolean } | null
+        if (v?.voted) votedOn = Math.min(confirmed.length, 12)
+      }
 
       setMeals(confirmed)
       setListSent(false)
@@ -607,7 +616,8 @@ function DashboardContent() {
       const fromOptions = pendingMeals[0]?.day === 'O1'
       setPendingMeals([])
       setSelectedIds(new Set())
-      if (fromOptions) { firstPlanFlow.current = false; track('picked_to_list', { dinners: confirmed.length }); router.push('/grocery-list?picked=1') }
+      if (votedOn) { setVoteSent(votedOn); window.scrollTo({ top: 0 }) }
+      else if (fromOptions) { firstPlanFlow.current = false; track('picked_to_list', { dinners: confirmed.length }); router.push('/grocery-list?picked=1') }
       // First week built by the AI fallback (confirmed here, not from options): also straight to the list (Nov 25 2026).
       else if (firstPlanFlow.current) firstPlanToList()
     } catch (error) {
@@ -661,8 +671,8 @@ function DashboardContent() {
         <div className="fixed bottom-0 inset-x-0 z-40 border-t border-border bg-background/95 backdrop-blur px-4 py-3 print:hidden native-raise">
           <div className="mx-auto max-w-6xl flex items-center gap-3">
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-foreground">{selectedMeals.length} of {planShape.dinnersPerWeek} picked</p>
-              <p className="text-xs text-muted-foreground truncate">{selectedMeals.length ? (inStoreMode ? 'Next: your grocery list for the store' : 'Next: your grocery list, one tap to Instacart or Walmart') : 'Tap the dinners you want'}</p>
+              <p className="text-sm font-semibold text-foreground">{pickFirst ? `${selectedMeals.length} picked for the family vote` : `${selectedMeals.length} of ${planShape.dinnersPerWeek} picked`}</p>
+              <p className="text-xs text-muted-foreground truncate">{pickFirst ? (selectedMeals.length > 12 ? 'Up to 12 go to the vote' : `Pick ${planShape.dinnersPerWeek + 1} to 12. The family votes on ${planShape.dinnersPerWeek}.`) : selectedMeals.length ? (inStoreMode ? 'Next: your grocery list for the store' : 'Next: your grocery list, one tap to Instacart or Walmart') : 'Tap the dinners you want'}</p>
             </div>
             <button
               onClick={confirmPlan}
@@ -670,7 +680,7 @@ function DashboardContent() {
               data-track="pick_bar_confirm"
               className="shrink-0 px-5 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 disabled:opacity-50 transition-colors shadow-sm"
             >
-              Use these {selectedMeals.length || ''} &rarr;
+              {pickFirst && selectedMeals.length > planShape.dinnersPerWeek ? 'Send to family vote' : <>Use these {selectedMeals.length || ''}</>} &rarr;
             </button>
           </div>
         </div>
@@ -678,6 +688,11 @@ function DashboardContent() {
       <div className={`container mx-auto px-4 py-8 max-w-6xl${showListBar || isPickingMeals ? ' pb-32' : ''}`}>
         {/* After a receipt: did every dinner's ingredients arrive? */}
         {hasGenerated && meals.length > 0 && !loading && <WeekCheckCard />}
+        {voteSent !== null && (
+          <div className="mb-6 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm text-foreground">
+            Sent your {voteSent} picks to the family vote. Anyone new gets a &ldquo;reply YES&rdquo; text first. When the votes are in, the top {planShape.dinnersPerWeek} become your week and grocery list.
+          </div>
+        )}
         {/* Family texting in one step — shows once a family has a plan and no numbers yet; ?texting=1 (emails) opens it. */}
         {hasGenerated && meals.length > 0 && !loading && <TextingNudge forceOpen={searchParams.get('texting') === '1'} />}
         {hasGenerated && meals.length > 0 && !loading && <DinnerReminders meals={meals} />}
@@ -786,7 +801,9 @@ function DashboardContent() {
             </h1>
             <p className="text-muted-foreground mt-2">
               {isPickingMeals
-                ? pendingMeals.length >= 12 && pendingMeals[0]?.day === 'O1'
+                ? pickFirst && pendingMeals[0]?.day === 'O1'
+                  ? `Pick the ${planShape.dinnersPerWeek + 1} to 12 you like from these ${pendingMeals.length} dinners. Your family votes on them by text, and the top ${planShape.dinnersPerWeek} become your week · ${selectedMeals.length} picked`
+                  : pendingMeals.length >= 12 && pendingMeals[0]?.day === 'O1'
                   ? `Pick ${planShape.dinnersPerWeek} from these ${pendingMeals.length} dinners. We checked ${planShape.dinnersPerWeek} to start; tap to change · ${selectedMeals.length} picked`
                   : planCount === 0
                   ? `We picked ${planShape.dinnersPerWeek} to get you started — tap any to swap · ${selectedMeals.length} selected`
@@ -829,7 +846,7 @@ function DashboardContent() {
                 disabled={loading || selectedMeals.length === 0}
                 className="px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold hover:bg-primary/90 disabled:opacity-50 transition-colors shadow-sm"
               >
-                {loading ? 'Saving...' : `Confirm ${selectedMeals.length} meal${selectedMeals.length !== 1 ? 's' : ''} →`}
+                {loading ? 'Saving...' : pickFirst && selectedMeals.length > planShape.dinnersPerWeek ? `Send ${Math.min(selectedMeals.length, 12)} to the family vote →` : `Confirm ${selectedMeals.length} meal${selectedMeals.length !== 1 ? 's' : ''} →`}
               </button>
             </div>
           ) : isPartner ? (

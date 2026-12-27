@@ -628,6 +628,7 @@ export default function SettingsPage() {
                 </Field>
                 <div className="space-y-3">
                   <Toggle checked={settings.food.kidFriendly} onChange={(v) => patch((s) => { s.food.kidFriendly = v })} label="Kid-friendly by default" hint="Familiar flavors, components kept separate, one safe thing on every plate." />
+                  <Toggle checked={settings.food.kidOnly} onChange={(v) => patch((s) => { s.food.kidOnly = v })} label="Kid meals only" hint="Every dinner, swap and option comes from our kid-favorite recipes." />
                   <div>
                     <Toggle checked={settings.food.prepped || prepAsk} onChange={(v) => { if (v) setPrepAsk(true); else { setPrepAsk(false); patch((s) => { s.food.prepped = false }) } }} label="Pre-cut shortcuts" hint="When a recipe has you dice, slice, shred or grate something, your list asks for it already done: diced onion, pre-cut peppers, jarred minced garlic, coleslaw mix, shredded cheese, and a rotisserie chicken when the chicken gets shredded." />
                     {prepAsk && !settings.food.prepped && (
@@ -664,6 +665,7 @@ export default function SettingsPage() {
                     <Select value={String(settings.plan.dinnersPerWeek)} onChange={(v) => patch((s) => { s.plan.dinnersPerWeek = Number(v) })} options={['3', '4', '5', '6', '7'].map((n) => ({ value: n, label: n }))} />
                   </Field>
                   <div className="sm:col-span-3"><Toggle checked={settings.plan.pickMyOwn} onChange={(v) => patch((s) => { s.plan.pickMyOwn = v })} label="I pick my dinners each week" hint="Every week your dashboard shows 12–15 dinners that fit your family, and your week is only the ones you choose. Off: we pick the week and you swap what you don't love." /></div>
+                  <div className="sm:col-span-3"><Toggle checked={settings.plan.pickFirst > 0} onChange={(v) => patch((s) => { s.plan.pickFirst = v ? 30 : 0 })} label="I pick from 30, then the family votes" hint="Each week your dashboard shows 30 dinners. Pick the ones you like (up to 12) and they go to your family by text to vote on; the top ones become your week. Needs family texting on." /></div>
                   <Field label="Options to choose from" hint="How many ideas the planner offers before you pick.">
                     <Select value={String(settings.plan.optionsCount)} onChange={(v) => patch((s) => { s.plan.optionsCount = Number(v) })} options={['5', '6', '8', '10', '12'].map((n) => ({ value: n, label: n }))} />
                   </Field>

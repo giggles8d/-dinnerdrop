@@ -1164,7 +1164,7 @@ export function voteBody(familyName: string, round: VoteRound, showCarbs = false
  *  3. the candidates to everyone who has, asking for their picks
  * When everyone has answered (or after 24h) the top picks become the week.
  */
-export async function startVoteCycle(admin: SupabaseClient, ownerId: string, opts: { now?: Date; force?: boolean; resend?: boolean; sendDraft?: boolean; weekStart?: string } = {}): Promise<CycleReport> {
+export async function startVoteCycle(admin: SupabaseClient, ownerId: string, opts: { now?: Date; force?: boolean; resend?: boolean; sendDraft?: boolean; weekStart?: string; candidates?: Meal[] } = {}): Promise<CycleReport> {
   const now = opts.now ?? new Date()
   const { data: o } = await admin
     .from('profiles')
@@ -1189,11 +1189,23 @@ export async function startVoteCycle(admin: SupabaseClient, ownerId: string, opt
   const sundayN = !trip || trip.nights.some((n) => n.day === 'sun') ? sundayOptions(settings) : 0
   const count = Math.min(Math.max(settings.texting.optionsToText, picksNeeded, 5), 12) + sundayN
   let round = await openRound(admin, o.household_id)
+  // "Pick first, then the family votes" (settings.plan.pickFirst, Sarah Dec 27 2026): the ballot is only ever the
+  // dinners the planner picked on the dashboard (opts.candidates). Vote day, the first YES and the other triggers
+  // don't build a ballot of their own; they can still (re)send one that's already open.
+  if (settings.plan.pickFirst > 0 && !opts.candidates && !round) { report.skipped.push('planner picks the ballot first'); return report }
   // A family's first vote can be for next week (opened mid-week, see startFirstVote): it stays open until that week.
   if (round && round.week_start !== weekStart && (trip || round.week_start < weekStart)) { await admin.from('vote_rounds').update({ status: 'closed', closed_at: new Date().toISOString() }).eq('id', round.id); round = null }
   if (round && !trip && round.week_start > weekStart) report.weekStart = round.week_start
   if (opts.resend && !round) { report.skipped.push('no open vote to resend'); return report }
-  if (!round || opts.force) {
+  if (opts.candidates?.length) {
+    // The planner's own picks are the ballot (no generated ideas, no family-idea extras); the family votes the week down
+    // to the dinners it needs.
+    if (round) await admin.from('vote_rounds').update({ status: 'closed', closed_at: new Date().toISOString() }).eq('id', round.id)
+    const candidates = opts.candidates.slice(0, 12)   // a vote text holds 12 at most
+    const { data: created } = await admin.from('vote_rounds').insert({ household_id: o.household_id, user_id: o.id, week_start: weekStart, candidates, picks_needed: Math.min(picksNeeded, candidates.length) }).select('*').single()
+    round = created as VoteRound
+    report.planned = true
+  } else if (!round || opts.force) {
     if (round) await admin.from('vote_rounds').update({ status: 'closed', closed_at: new Date().toISOString() }).eq('id', round.id)
     const { meals } = await generateCandidates(admin, o, count, trip?.key)
     if (!meals.length) { report.skipped.push('could not generate dinner ideas'); return report }
@@ -1218,7 +1230,7 @@ export async function startVoteCycle(admin: SupabaseClient, ownerId: string, opt
   if (!opts.resend && !opts.sendDraft) {
     const draft = await getDraft(admin, o.household_id)
     if (draft && draft.roundId === round.id) { report.skipped.push('waiting for review'); return report }
-    if (report.planned && settings.texting.reviewFirst) {
+    if (report.planned && settings.texting.reviewFirst && !opts.candidates) {   // picks from the dashboard are already reviewed
       const sendAt = new Date(now.getTime() + Math.min(Math.max(settings.texting.reviewHours, 1), 12) * 3600000)
       await setDraft(admin, o.household_id, { roundId: round.id, ownerId: o.id, sendAt: sendAt.toISOString() })
       const at = new Intl.DateTimeFormat('en-US', { timeZone: o.timezone || 'America/New_York', hour: 'numeric', minute: '2-digit' }).format(sendAt)

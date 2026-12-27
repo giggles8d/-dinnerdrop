@@ -225,6 +225,8 @@ export async function pickLibraryRecipes(
     ignoreKept?: boolean
     /** Core dinners only, never the wider library (swaps: Sarah, Nov 14 2026 "only swap with core"). */
     coreOnly?: boolean
+    /** Kid-favorite dinners only (settings.food.kidOnly — Sarah, Dec 27 2026). */
+    kidOnly?: boolean
   }
 ): Promise<RecipeRow[]> {
   if (opts.limit <= 0) return []
@@ -241,6 +243,7 @@ export async function pickLibraryRecipes(
     .lte('cook_time', opts.maxCookTime)
     .limit(2000)
   if (opts.dietary.length) q = q.contains('dietary', opts.dietary)
+  if (opts.kidOnly) q = q.contains('tags', ['kid-favorite'])
   const { data } = await q
   type Lite = Pick<RecipeRow, 'id' | 'normalized_name' | 'name' | 'cuisine' | 'protein' | 'ingredients' | 'kept_count' | 'skipped_count' | 'image_url' | 'nutrition' | 'tags'>
   const quota = opts.quota && Object.values(opts.quota).some((n) => n > 0) ? opts.quota : null

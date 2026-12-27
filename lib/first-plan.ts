@@ -101,6 +101,7 @@ export async function libraryWeek(admin: SupabaseClient, userId: string, exclude
   let picks: Awaited<ReturnType<typeof pickLibraryRecipes>> = []
   for (const step of relaxSteps(p.dietary_needs ?? [], softCuisine ? [] : settings.food.cuisines)) {
     picks = await pickLibraryRecipes(admin, {
+      kidOnly: settings.food.kidOnly,
       boost: (r) => -overusePenalty(usage, r.name) + firstWeekBoost(r) - dislikePenalty(r as never),
       limit: dinners + 24,
       maxCookTime: maxCook,
@@ -176,13 +177,18 @@ export function relaxSteps(dietary: string[], cuisines: string[]): { dietary: st
  * under the first-week rules (familiar favorites, no seafood unless asked). Keys O1…On; [] if fewer than 12.
  */
 export async function weekOptions(admin: SupabaseClient, userId: string, current: Meal[], opts: { firstWeek?: boolean } = { firstWeek: true }): Promise<Meal[]> {
-  const pool: Meal[] = [...current]
-  for (let i = 0; i < 3 && pool.length < 15; i++) {
+  // "Pick first, then the family votes" (settings.plan.pickFirst, Sarah Dec 27 2026): that many options (12–30), not 15.
+  const { data: prof } = await admin.from('profiles').select('settings').eq('id', userId).maybeSingle()
+  const ps = mergeSettings(prof?.settings)
+  const target = ps.plan.pickFirst || 15
+  // Pick first: a fresh set each week that follows today's settings (kid meals only, say), not last week's dinners on top.
+  const pool: Meal[] = ps.plan.pickFirst ? [] : [...current]
+  for (let i = 0; i < (target > 15 ? 10 : 3) && pool.length < target; i++) {
     const more = await libraryWeek(admin, userId, pool.map((m) => m.name), { firstWeek: opts.firstWeek !== false }).catch(() => null)
     if (!more || !more.ok || !more.meals.length) break
     pool.push(...more.meals.filter((m) => !pool.some((x) => x.name === m.name)))
   }
-  return pool.length >= 12 ? pool.slice(0, 15).map((m, i) => ({ ...m, day: `O${i + 1}` })) : []
+  return pool.length >= 12 ? pool.slice(0, target).map((m, i) => ({ ...m, day: `O${i + 1}` })) : []
 }
 
 /**
@@ -208,7 +214,8 @@ export async function shouldOfferOptions(admin: SupabaseClient, userId: string, 
 /** "I pick my dinners" is on for this family (the plan owner's setting). */
 export async function picksOwn(admin: SupabaseClient, userId: string): Promise<boolean> {
   const { data } = await admin.from('profiles').select('settings').eq('id', userId).maybeSingle()
-  return mergeSettings(data?.settings).plan.pickMyOwn === true
+  const s = mergeSettings(data?.settings)
+  return s.plan.pickMyOwn === true || s.plan.pickFirst > 0
 }
 
 /** Won't-eats that a single word can't catch (Nov 11 2026: a mom who won't eat spicy food got Blackened Cod). */
