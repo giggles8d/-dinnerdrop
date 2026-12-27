@@ -1193,6 +1193,12 @@ export async function startVoteCycle(admin: SupabaseClient, ownerId: string, opt
   // dinners the planner picked on the dashboard (opts.candidates). Vote day, the first YES and the other triggers
   // don't build a ballot of their own; they can still (re)send one that's already open.
   if (settings.plan.pickFirst > 0 && !opts.candidates && !round) { report.skipped.push('planner picks the ballot first'); return report }
+  // Pick first: the planner's ballot is never thrown away for being dated a different week (Dec 27 2026: a YES reply
+  // closed Caitlin's picks as "last week" and built a new ballot she never chose). Move it to the week being voted on.
+  if (settings.plan.pickFirst > 0 && !opts.candidates && round && round.week_start !== weekStart) {
+    await admin.from('vote_rounds').update({ week_start: weekStart }).eq('id', round.id)
+    round = { ...round, week_start: weekStart }
+  }
   // A family's first vote can be for next week (opened mid-week, see startFirstVote): it stays open until that week.
   if (round && round.week_start !== weekStart && (trip || round.week_start < weekStart)) { await admin.from('vote_rounds').update({ status: 'closed', closed_at: new Date().toISOString() }).eq('id', round.id); round = null }
   if (round && !trip && round.week_start > weekStart) report.weekStart = round.week_start

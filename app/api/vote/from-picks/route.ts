@@ -29,12 +29,13 @@ export async function POST(req: Request) {
   if (!(settings.plan.pickFirst > 0)) return NextResponse.json({ voted: false, reason: 'pick-first is off' })
   if (!settings.texting.enabled) return NextResponse.json({ voted: false, reason: 'texting is off' })
 
-  const { data: plan } = await admin.from('meal_plans').select('meals, week_start').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle()
+  const { data: plan } = await admin.from('meal_plans').select('meals').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle()
   const picks = ((plan?.meals ?? []) as Array<Meal & { pickedByFamily?: boolean }>).filter((m) => m.pickedByFamily)
   // Picked only as many as the week needs: nothing to vote on, the week stands as picked.
   if (picks.length <= settings.plan.dinnersPerWeek) return NextResponse.json({ voted: false, reason: 'picked exactly the week' })
 
   const ballot = picks.map((m) => { const c = { ...m }; delete c.pickedByFamily; return c as Meal })
-  const r = await startVoteCycle(admin, user.id, { candidates: ballot, weekStart: plan!.week_start as string })
+  // The vote is for the week being voted on (vote-day rules), not the week the picks were saved under.
+  const r = await startVoteCycle(admin, user.id, { candidates: ballot })
   return NextResponse.json({ voted: r.planned, sent: r.voteTextsSent, optIns: r.optInsSent, skipped: r.skipped })
 }
