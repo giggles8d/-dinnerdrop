@@ -1,0 +1,43 @@
+{
+ "hook": "$15 DINNER",
+ "hook2": "Feeds four in 30 minutes",
+ "title": "Beef + Green Bean Bowls",
+ "slug": "skillet-beef-and-green-bean-rice-bowl-ntld",
+ "ingredients": [
+  "1.5 lb ground beef",
+  "Green beans + red pepper",
+  "Garlic, ginger, soy sauce",
+  "Jasmine rice"
+ ],
+ "steps": [
+  "Start the rice.\nTrim beans, cut pepper,\nmince garlic + ginger",
+  "Brown the beef\n6-8 min to 160\u00b0F.\nBreak it up as it cooks",
+  "Veggies in 4-5 min.\nSoy sauce, 1 min more.\nSpoon over rice"
+ ],
+ "out": "2026-12-28_RecipeShort_BeefGreenBeanBowls.mp4",
+ "vo": [
+  "About fifteen dollars. Feeds four. Thirty minutes.",
+  "Tonight: skillet beef and green bean rice bowls.",
+  "You need ground beef, a pound of green beans, a red bell pepper, garlic, fresh ginger, soy sauce, and jasmine rice.",
+  "Start the rice. While it cooks, trim the green beans, cut the pepper into bite-size pieces, and mince the garlic and ginger.",
+  "Brown the beef in a hot skillet until it's no longer pink, about six to eight minutes, breaking it up as it cooks.",
+  "Add the garlic, ginger, green beans and pepper. Stir-fry four to five minutes until the beans are tender-crisp, then stir in the soy sauce. Spoon it over rice. Picky eater? Plain rice, plain beef, beans on the side. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "030d5b6b-9836-497a-9984-5290c88e81ee",
+  "3cc515a1-20a9-4627-837e-f53424f4b9ae",
+  "40f20885-6d1b-4f8b-89e9-852b8834542e",
+  "38a7df65-c38b-498d-9cc2-f11daab44721",
+  "dab251f0-48fe-4d6f-abba-4d4cd3ffacbd",
+  "c286c472-e050-487e-8a71-05af9eb74217",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

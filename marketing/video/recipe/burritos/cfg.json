@@ -1,0 +1,43 @@
+{
+ "hook": "$11 DINNER",
+ "hook2": "8 burritos in 30 minutes",
+ "title": "Bean + Cheese Burritos",
+ "slug": "bean-and-cheese-burritos-8eaj",
+ "ingredients": [
+  "2 cans refried beans",
+  "8 big flour tortillas",
+  "Cheddar + instant rice",
+  "Salsa, cumin, sour cream"
+ ],
+ "steps": [
+  "Instant rice + salsa.\nWarm beans with cumin\nabout 5 min",
+  "Beans, rice, cheese.\nFold in the sides,\nroll up tight",
+  "Toast seam-side down\n2 min per side.\nSalsa + sour cream"
+ ],
+ "out": "2026-12-27_RecipeShort_BeanCheeseBurritos.mp4",
+ "vo": [
+  "Eleven dollars. Eight burritos. Thirty minutes.",
+  "Tonight: crispy bean and cheese burritos.",
+  "You need two cans of refried beans, eight big flour tortillas, cheddar, instant rice, salsa, cumin, and sour cream.",
+  "Cook the instant rice and stir in a little salsa. Warm the beans with the cumin and a splash of water until they're smooth, about five minutes.",
+  "Warm the tortillas so they fold. Spread beans down the middle, add a scoop of rice and a handful of cheese, fold in the sides and roll them up tight.",
+  "Toast them seam-side down in an oiled skillet, about two minutes a side, until golden. Salsa and sour cream on the side. Picky eater? Just beans and cheese, rice on the side. Freeze the extras for a busy night. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "f325b7f8-5528-4093-9645-16a36509c1c6",
+  "8f4442db-5f36-4c0f-bfab-11dc2dd22bbc",
+  "f4225b7f-138a-42ec-ac1d-4afdf6a98844",
+  "3e1495c2-3daa-49a7-9740-c76b5f12073c",
+  "16a200d0-9603-4a8f-8e30-e528956ceffe",
+  "44c8d7cf-0939-4aba-8479-2551a0bf97f3",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

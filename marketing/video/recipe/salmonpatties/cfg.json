@@ -1,0 +1,43 @@
+{
+ "hook": "$14 DINNER",
+ "hook2": "Feeds four in 26 minutes",
+ "title": "Crispy Salmon Patties",
+ "slug": "easy-canned-salmon-patties-v0su",
+ "ingredients": [
+  "2 cans salmon + 2 eggs",
+  "Panko, mayo, Dijon",
+  "Lemon + green onions",
+  "Frozen peas"
+ ],
+ "steps": [
+  "Flake the salmon.\nMix eggs, panko, mayo,\nDijon, onion, lemon",
+  "Shape 8 patties.\nFry 3-4 min per side\nto 160\u00b0F inside",
+  "Microwave the peas.\nMayo + lemon = sauce.\nServe it up"
+ ],
+ "out": "2026-12-28_RecipeShort_SalmonPatties.mp4",
+ "vo": [
+  "About fourteen dollars. Feeds four. Twenty-six minutes.",
+  "Tonight: crispy salmon patties, made from two cans of salmon.",
+  "You need two cans of salmon, two eggs, panko, mayo, Dijon mustard, a lemon, green onions, and frozen peas.",
+  "Drain the salmon and flake it into a bowl. Mix in the eggs, panko, a little mayo, the mustard, green onions and a squeeze of lemon. Shape eight patties.",
+  "Fry them in two batches over medium heat, three to four minutes a side, until they're deep golden.",
+  "Microwave the peas while they cook. Stir the rest of the mayo with lemon juice for a quick dipping sauce. Picky eater? A plain patty with peas, no sauce. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "8698203a-97cf-4676-9507-237c7794579d",
+  "2ce050ee-3e68-48bd-a35b-75787afa33b2",
+  "610dd599-d986-4fbf-a238-33e838b7842a",
+  "4a78aad9-c671-4b24-acef-fd7a3abb3d8b",
+  "915c1f03-1b6e-49c7-a1fb-6709a5881a3b",
+  "8452609b-dac6-4882-a08e-8aaf07daefec",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}
