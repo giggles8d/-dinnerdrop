@@ -306,6 +306,7 @@ export async function POST(request: Request) {
     if (mode === 'fresh') {
       try {
         const libOpts = {
+          kidOnly: settings.food.kidOnly,
           limit: optionsCount + 16,
           maxCookTime: slowestNight,
           maxCalories: settings.food.maxCalories,
@@ -398,6 +399,7 @@ export async function POST(request: Request) {
         try {
           const sundayish = (r: { name: string; tags?: string[] | null }) => SUNDAY_LIKE.test(r.name) || (r.tags ?? []).some((t) => t === 'comfort-food' || t === 'slow-cooker')
           const rows = await pickLibraryRecipes(supabase, {
+      kidOnly: settings.food.kidOnly,
             limit: sundaySlots + 12, maxCookTime: Math.max(slowestNight, ...sundayTimes) + 30, maxCalories: settings.food.maxCalories,
             dietary: profile.dietaryNeeds, excludeWords: hardWords, allergies: allergyList, excludeNames: [...recentNames, ...taken(), ...skippedNames],
             boost: (r) => (sundayish(r) ? 4 : 0),
@@ -410,6 +412,7 @@ export async function POST(request: Request) {
       if (libraryMeals.length < optionsCount) {
         try {
           const rows = await pickLibraryRecipes(supabase, {
+      kidOnly: settings.food.kidOnly,
             limit: optionsCount - libraryMeals.length + 10, maxCookTime: slowestNight + 30, maxCalories: 0,
             dietary: profile.dietaryNeeds, excludeWords: hardWords, allergies: allergyList, excludeNames: [...taken(), ...skippedNames],
           })
@@ -426,6 +429,7 @@ export async function POST(request: Request) {
       if (libraryMeals.length < optionsCount && hardDiets.length < profile.dietaryNeeds.length) {
         try {
           const rows = await pickLibraryRecipes(supabase, {
+      kidOnly: settings.food.kidOnly,
             limit: optionsCount - libraryMeals.length + 10, maxCookTime: slowestNight + 30, maxCalories: 0,
             dietary: hardDiets, excludeWords: hardWords, allergies: allergyList, excludeNames: [...taken(), ...skippedNames],
           })

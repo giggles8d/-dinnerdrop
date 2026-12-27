@@ -95,6 +95,7 @@ async function pickHero(admin: SupabaseClient, p: DropProfile | null, settings: 
     allergies = allergies.filter((a) => a && a.trim()); dislikes = dislikes.filter((d) => d && d.trim().length > 2)
   }
   const rows = await pickLibraryRecipes(admin, {
+      kidOnly: settings.food.kidOnly,
     limit: 40,
     maxCookTime: Math.max(20, Math.min(p?.max_cook_time || 45, 60)),
     dietary: p?.dietary_needs ?? [],

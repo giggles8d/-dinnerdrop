@@ -153,9 +153,9 @@ export async function runDailyReminders(admin: SupabaseClient, now: Date = new D
           const meals = await autoPlan(admin, p, settings, voteTrip.key)
           if (meals) {
             report.autoPlans++
-            if (!wantsSms(settings.schedule.reminders.planReady) && settings.schedule.reminders.planReady !== 'off' && await reorderByText(admin, p, settings, family)) {
+            if (!settings.plan.pickFirst && !wantsSms(settings.schedule.reminders.planReady) && settings.schedule.reminders.planReady !== 'off' && await reorderByText(admin, p, settings, family)) {
               await textAdults(admin, p, settings, reorderText(meals, p.id), REORDER_ASK)
-            } else if (wantsSms(settings.schedule.reminders.planReady) && family) {
+            } else if (wantsSms(settings.schedule.reminders.planReady) && family && !settings.plan.pickFirst) {
               // Ordered before → the one-tap reorder text (lib/reorder): YES gets the Instacart cart link.
               if (settings.plan.pickMyOwn) await textAdults(admin, p, settings, `DinnerDrop: your dinner choices for the week are ready. Pick the ones you want: ${APP}/dashboard`, 'plan_ready')
               else if (await hasOrdered(admin, p.id)) await textAdults(admin, p, settings, reorderText(meals, p.id), REORDER_ASK)
@@ -214,9 +214,9 @@ export async function runDailyReminders(admin: SupabaseClient, now: Date = new D
               await sendEmail(p.email!, planReadySubject(withPhotos), planReadyHtml({ firstName: firstName(p), meals: withPhotos, weekLabel, unsubscribeUrl: `${APP}/unsubscribe?uid=${p.id}`, shopUrl: shopUrl(p.id, 'plan_ready'), listLink: listUrl(p.id) }))
               await logFollowup(admin, p.id, 'plan_ready')
             }
-            if (!wantsSms(settings.schedule.reminders.planReady) && settings.schedule.reminders.planReady !== 'off' && await reorderByText(admin, p, settings, family)) {
+            if (!settings.plan.pickFirst && !wantsSms(settings.schedule.reminders.planReady) && settings.schedule.reminders.planReady !== 'off' && await reorderByText(admin, p, settings, family)) {
               await textAdults(admin, p, settings, reorderText(meals, p.id), REORDER_ASK)
-            } else if (wantsSms(settings.schedule.reminders.planReady) && family) {
+            } else if (wantsSms(settings.schedule.reminders.planReady) && family && !settings.plan.pickFirst) {
               if (settings.plan.pickMyOwn) await textAdults(admin, p, settings, `DinnerDrop: your dinner choices for the week are ready. Pick the ones you want: ${APP}/dashboard`, 'plan_ready')
               else if (await hasOrdered(admin, p.id)) await textAdults(admin, p, settings, reorderText(meals, p.id), REORDER_ASK)
               else await textAdults(admin, p, settings, `DinnerDrop: this week's dinners are planned:\n${names.join('\n')}\n${planTextLinks(p, settings)}`, 'plan_ready')

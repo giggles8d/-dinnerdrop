@@ -21,6 +21,7 @@ export interface Settings {
     dinnersPerWeek: number          // 3–7 cooked dinners
     optionsCount: number            // 5–10 options to pick from
     pickMyOwn: boolean              // every week, show 12–15 dinners to choose from instead of an assigned week (Nov 10 2026)
+    pickFirst: number               // 0 = off. Else the planner picks from this many dinners (12–30) on the dashboard and the family votes only on those picks (Sarah, Dec 27 2026)
     leftoverNight: boolean          // plan one fewer cook and mark a leftover night
     includeLunches: boolean         // add simple lunches to the grocery list
     includeBreakfasts: boolean
@@ -39,6 +40,7 @@ export interface Settings {
     spice: 'mild' | 'medium' | 'hot'
     equipment: string[]             // 'air fryer' | 'instant pot' | 'slow cooker' | 'sheet pan' | 'grill'
     kidFriendly: boolean            // one safe thing on every plate
+    kidOnly: boolean                // only the library's kid-favorite dinners, every week (Sarah, Dec 27 2026)
     nutritionInfo: boolean          // show calories/protein per serving
     maxCalories: number             // per-serving calorie cap for planned dinners (0 = no cap)
     useSales: boolean               // build the week around this week's store sales when a flyer is loaded
@@ -116,6 +118,7 @@ export const DEFAULT_SETTINGS: Settings = {
     dinnersPerWeek: 5,
     optionsCount: 10,
     pickMyOwn: false,
+    pickFirst: 0,
     leftoverNight: false,
     includeLunches: false,
     includeBreakfasts: false,
@@ -134,6 +137,7 @@ export const DEFAULT_SETTINGS: Settings = {
     spice: 'medium',
     equipment: [],
     kidFriendly: false,
+    kidOnly: false,
     nutritionInfo: true,
     maxCalories: 0,
     useSales: true,
@@ -231,6 +235,10 @@ export function mergeSettings(stored: unknown): Settings {
   if (sd && !Array.isArray(sd.times)) out.plan.sundayDinner.times = [out.plan.sundayDinner.minutes]
   // The old default texting hours (no texts 9 PM–7 AM) were never a family's choice: show and use 9 AM–8 PM.
   if (out.texting.quietStart === '21:00' && out.texting.quietEnd === '07:00') { out.texting.quietStart = '20:00'; out.texting.quietEnd = '09:00' }
+  // "Pick first, then the family votes": off (0) or 12–30 dinners to pick from.
+  const pf = Math.round(Number(out.plan.pickFirst) || 0)
+  out.plan.pickFirst = pf <= 0 ? 0 : Math.min(Math.max(pf, 12), 30)
+  out.food.kidOnly = out.food.kidOnly === true
   return out
 }
 

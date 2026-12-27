@@ -93,7 +93,9 @@ export async function POST(request: Request) {
         allergies: allergyPeople.flatMap((p) => p.allergies),
         excludeNames: [...onPlan, currentMeal?.name ?? ''],
         cuisines: settings.food.cuisines,
-        coreOnly: true,
+        // Kid meals only (Dec 27 2026): swap within the kid-favorite dinners instead of the core list.
+        coreOnly: !settings.food.kidOnly,
+        kidOnly: settings.food.kidOnly,
       }
       let rows = await pickLibraryRecipes(supabase, baseOpts)
       if (!rows.length) rows = await pickLibraryRecipes(supabase, { ...baseOpts, cuisines: [], maxCookTime: maxCook + 20, maxCalories: 0 })

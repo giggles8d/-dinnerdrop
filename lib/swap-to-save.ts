@@ -85,6 +85,7 @@ export async function suggestSwaps(admin: SupabaseClient, ownerId: string, opts:
   }
   const dietary: string[] = Array.isArray(prof?.dietary_needs) ? (prof!.dietary_needs as string[]) : []
   const rows: RecipeRow[] = await pickLibraryRecipes(admin, {
+      kidOnly: settings.food.kidOnly,
     limit: 40,
     maxCookTime: Number(prof?.max_cook_time) || 45,
     maxCalories: settings.food.maxCalories,
