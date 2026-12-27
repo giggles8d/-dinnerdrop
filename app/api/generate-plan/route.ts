@@ -20,7 +20,7 @@ import { pickWithOverlap, isFresh } from '@/lib/overlap'
 import { hasMix, scaleMix, mixLabel, proteinGroup, MIX_GROUPS, mixForThisWeek } from '@/lib/protein-mix'
 import { computeTastes, householdBoost, learned, likeScore, type MemberTaste } from '@/lib/tastes'
 import { activeNeeds, applyNeeds, needsPromptLines } from '@/lib/member-needs'
-import { varietyLimits, varietyOk, pickVaried, recentUsage, overusePenalty } from '@/lib/variety'
+import { varietyLimits, varietyOk, pickVaried, recentUsage, overusePenalty, freshFirst } from '@/lib/variety'
 import { completePlates } from '@/lib/full-plate'
 import { libraryWeek, weekOptions } from '@/lib/first-plan'
 import { pendingSuggestions, resolveSuggestion, markSuggestionsUsed } from '@/lib/suggestions'
@@ -201,6 +201,10 @@ export async function POST(request: Request) {
     const recentNames = Array.from(new Set(
       (recentPlans ?? []).flatMap((p) => ((p.meals as Meal[]) ?? []).map((m) => m.name)).filter(Boolean)
     ))
+    // Last week by itself: when the library runs short, the older weeks' dinners come back before last week's, and
+    // any of last week's that still get in go to the end of the list (lib/variety freshFirst), so a family that
+    // never votes doesn't get the same week again (Dec 27 2026: the same 4 dinners three weeks running).
+    const lastWeekNames = Array.from(new Set((((recentPlans ?? [])[0]?.meals as Meal[]) ?? []).map((m) => m.name).filter(Boolean)))
 
     // ---------- variety + listening to the family (Sarah, Nov 7 2026) ----------
     // At most one taco-style dinner a week, no more than two of one dish type or cuisine (lib/variety), dinners lots of
@@ -331,11 +335,13 @@ export async function POST(request: Request) {
         let picks = await pickLibraryRecipes(supabase, libOpts)
         let affordable = toAffordable(picks, 1.4)
         const need = libTarget - bringBack.length
+        // Last week's dinners stay out through every step; the top-up below lets them in last if the week is still short.
+        const notLastWeek = [...lastWeekNames, ...keepMeals.map((m) => m.name), ...skippedNames]
         const relaxations: Array<[string, Partial<typeof libOpts>, number]> = [
           ['cuisines', { cuisines: [] }, 1.4],
-          ['recent repeats', { cuisines: [], excludeNames: [...keepMeals.map((m) => m.name), ...skippedNames] }, 1.4],
-          ['cook time', { cuisines: [], excludeNames: [...keepMeals.map((m) => m.name), ...skippedNames], maxCookTime: slowestNight + 20, maxCalories: 0 }, 1.6],
-          ['budget', { cuisines: [], excludeNames: [...keepMeals.map((m) => m.name), ...skippedNames], maxCookTime: slowestNight + 30, maxCalories: 0 }, 2.5],
+          ['older repeats', { cuisines: [], excludeNames: notLastWeek }, 1.4],
+          ['cook time', { cuisines: [], excludeNames: notLastWeek, maxCookTime: slowestNight + 20, maxCalories: 0 }, 1.6],
+          ['budget', { cuisines: [], excludeNames: notLastWeek, maxCookTime: slowestNight + 30, maxCalories: 0 }, 2.5],
         ]
         for (const [label, extra, slack] of relaxations) {
           if (affordable.length >= need) break
@@ -438,6 +444,9 @@ export async function POST(request: Request) {
         } catch (e) { console.error('[generate-plan] relaxed top-up failed', e) }
       }
       if (!libraryMeals.length) return Response.json({ error: "We couldn't find dinners that fit all of your settings. Try a longer cook time or fewer food limits." }, { status: 422 })
+      // Bring-backs and family recipes lead; last week's dinners (only there because the library ran short) go last,
+      // so the first N — the no-vote default and the auto-plan — are fresh.
+      libraryMeals = freshFirst(libraryMeals, lastWeekNames, bringBack.length)
       return Response.json({
         meals: plate(fitNeeds(libraryMeals)),
         totalEstimatedCost: libraryMeals.reduce((s, m) => s + (Number(m.estimatedCost) || 0), 0),

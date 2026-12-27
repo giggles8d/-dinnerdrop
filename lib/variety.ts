@@ -91,6 +91,21 @@ export function pickVaried<T extends Lite>(pool: T[], n: number, seed: Lite[], l
   return out
 }
 
+/**
+ * Last week's dinners go to the back of the line. When the library runs short and the recent-repeat window has to
+ * be relaxed, last week's dinners come back in the same order every week, and the no-vote default (the first N
+ * candidates) and the auto-plan (the first N options) serve the same week again (Dec 27 2026: one family had the
+ * same 4 dinners and the same 11-dinner ballot three weeks running; Sarah's house the same 3 dinners twice).
+ * Stable: everything else keeps its order; the first `keep` entries (bring-backs, family recipes) never move.
+ */
+export function freshFirst<T extends Lite>(meals: T[], lastWeek: Iterable<string>, keep = 0): T[] {
+  const last = new Set(Array.from(lastWeek, normalizeName))
+  if (!last.size || meals.length <= keep) return meals
+  const head = meals.slice(0, keep)
+  const rest = meals.slice(keep)
+  return [...head, ...rest.filter((m) => !last.has(normalizeName(m.name))), ...rest.filter((m) => last.has(normalizeName(m.name)))]
+}
+
 // ---------- "everyone gets the same dinners": how often each recipe went out this week ----------
 let usageCache: { at: number; counts: Map<string, number> } | null = null
 
