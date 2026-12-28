@@ -1,0 +1,43 @@
+{
+ "hook": "$15 TACO NIGHT",
+ "hook2": "Feeds four in 30 minutes",
+ "title": "Pork al Pastor Tacos",
+ "slug": "pork-al-pastor-tacos-with-pineapple-wity",
+ "ingredients": [
+  "Pork tenderloin",
+  "Chipotle in adobo + spices",
+  "Pineapple + limes",
+  "Corn tortillas, onion, cilantro"
+ ],
+ "steps": [
+  "Slice pork thin.\nToss with chipotle,\nspices + lime",
+  "Char the pineapple.\nSear the pork\nto 145\u00b0F",
+  "Warm tortillas.\nPork, pineapple,\nonion + cilantro"
+ ],
+ "out": "2026-12-29_RecipeShort_AlPastorTacos.mp4",
+ "vo": [
+  "About fifteen dollars. Feeds four. Thirty minutes.",
+  "Tonight: pork al pastor tacos with charred pineapple.",
+  "You need pork tenderloin, chipotle peppers in adobo, chili powder, cumin, garlic, pineapple, limes, corn tortillas, onion, and cilantro.",
+  "Slice the pork thin and toss it with chopped chipotle, chili powder, cumin, garlic, lime juice and a little oil. Let it sit ten minutes.",
+  "Char the pineapple in a very hot dry skillet, then sear the pork in batches over high heat for three to four minutes, until browned at the edges.",
+  "Warm the tortillas and pile on pork, pineapple, onion and cilantro, with lime on the side. Less chipotle for kids who don't like heat. Picky eater? Warm tortillas with the pineapple.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "5fe4054c-425b-4afc-a138-ef1a815cf88f",
+  "018b0036-f0fb-4152-abb4-4df0e7cd71e8",
+  "9acfe1ed-591b-4c13-85b2-d9305aca501e",
+  "521529b7-283d-4e3b-8a3a-ad6edb1d89b0",
+  "872497eb-fa0a-496c-b440-36950adbd012",
+  "2d740cde-4686-41d0-b9b6-c38d6da67c8b",
+  "174235_897795d7-542a-409c-b8dc-f801cacb4797",
+  "174236_4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "hook": "$10 DINNER",
+ "hook2": "Feeds four in 30 minutes",
+ "title": "Garlic Spaghetti + Beans",
+ "slug": "spaghetti-aglio-e-olio-with-broccoli-and-white-beans-ooj3",
+ "ingredients": [
+  "Spaghetti + broccoli",
+  "Can of white beans",
+  "6 garlic cloves + olive oil",
+  "Lemon + parsley"
+ ],
+ "steps": [
+  "Boil the spaghetti.\nBroccoli goes in\nfor the last 3 min",
+  "Warm sliced garlic\nin olive oil till golden.\nAdd the beans",
+  "Toss it all with\npasta water,\nlemon + parsley"
+ ],
+ "out": "2026-12-29_RecipeShort_AglioOlio.mp4",
+ "vo": [
+  "About ten dollars. Feeds four. Thirty minutes.",
+  "Tonight: garlicky spaghetti with broccoli and white beans. No meat, nobody misses it.",
+  "You need spaghetti, broccoli, a can of white beans, six cloves of garlic, olive oil, a lemon, and parsley.",
+  "Boil the spaghetti in salty water, and drop the broccoli in for the last three minutes. Save a cup of the pasta water.",
+  "Meanwhile, warm thin-sliced garlic in olive oil over low heat until it's just golden. Add the rinsed beans for two minutes.",
+  "Toss in the pasta and broccoli with a splash of pasta water until it's glossy. Lemon, parsley, salt. Picky eater? Plain spaghetti with a little olive oil, beans on the side.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "4cf03463-eb34-4848-a70b-0415a251466c",
+  "91356314-fc90-4ab4-8ec4-466a54ddfd55",
+  "f2fe6c75-acc8-42e5-a5d3-ca4e0d960983",
+  "6644eac2-d5cb-4ecd-b026-759d15c8ddf2",
+  "de771b51-ef68-434c-a36c-ec6bb190b3da",
+  "696e3b96-a362-4cdc-9c0b-a1e546dc878c",
+  "174235_897795d7-542a-409c-b8dc-f801cacb4797",
+  "174236_4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

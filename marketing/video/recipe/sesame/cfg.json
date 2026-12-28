@@ -1,0 +1,43 @@
+{
+ "hook": "$13 DINNER",
+ "hook2": "Feeds four in 30 minutes",
+ "title": "Sticky Sesame Chicken",
+ "slug": "sesame-chicken-wc6v",
+ "ingredients": [
+  "Chicken breast + cornstarch",
+  "Soy sauce, honey, vinegar",
+  "Sesame oil + garlic",
+  "Rice, sesame, green onion"
+ ],
+ "steps": [
+  "Start the rice.\nCube the chicken,\ntoss in cornstarch",
+  "Fry 6-7 minutes\nuntil crisp\nand 165\u00b0F inside",
+  "Pour on the sauce.\nSimmer till sticky.\nSesame on top"
+ ],
+ "out": "2026-12-28_RecipeShort_SesameChicken.mp4",
+ "vo": [
+  "About thirteen dollars. Feeds four. Thirty minutes.",
+  "Tonight: sticky sesame chicken that beats takeout.",
+  "You need chicken breasts, cornstarch, soy sauce, honey, rice vinegar, sesame oil, garlic, sesame seeds, green onions, and rice.",
+  "Start the rice first. Cut the chicken into bite-size pieces and toss it in cornstarch.",
+  "Fry it in a hot nonstick pan for six to seven minutes, turning, until it's crisp and cooked through.",
+  "Whisk soy sauce, honey, vinegar, sesame oil and garlic with a little water, pour it over, and simmer until sticky. Sesame seeds, green onions, over rice. Picky eater? Plain chicken, sauce on the side.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "75a6537d-4c4e-4b9a-b5df-b6ba1a089796",
+  "4e61df7f-78b0-4f92-b5ed-6e9fbe076561",
+  "8c3742bd-2f4a-4b0b-b971-0c327f00361b",
+  "30a7f814-7e64-41eb-a334-06eb27ba7149",
+  "c0f7a0aa-a9cd-4b8f-b8be-40c8ff766584",
+  "fd0547ae-1cab-4194-aaf5-3aefea15bde6",
+  "174235_897795d7-542a-409c-b8dc-f801cacb4797",
+  "174236_4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}
