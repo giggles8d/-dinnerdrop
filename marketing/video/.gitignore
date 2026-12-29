@@ -7,3 +7,5 @@ __pycache__/
 **/*.jpg
 **/*.webp
 **/*.txt
+**/*.mp3
+**/build.log
