@@ -55,6 +55,20 @@ export function mondayOf(d: Date): string {
   return x.toISOString().split('T')[0]
 }
 
+/**
+ * The week a plan made right now is for: this week, or the coming Monday when it is already Saturday or Sunday
+ * where the family lives (`weekday` from localNow). Same rule as a weekend vote (lib/texting targetWeekFor).
+ * Dec 27 2026 (a Sunday): 20 families who signed up that day got a first week dated to the Monday that had just
+ * passed, and on Monday the dashboard told them "Your plan is from last week" (also Nov 15 2026, 15 families).
+ */
+export function planWeekFor(now: Date, weekday: string): string {
+  if (weekday === 'sat' || weekday === 'sun') {
+    const d = new Date(now); d.setUTCDate(d.getUTCDate() + (weekday === 'sat' ? 2 : 1))
+    return mondayOf(d)
+  }
+  return mondayOf(now)
+}
+
 /** Local weekday key + hour for a timezone right now. */
 export function localNow(timezone: string, at: Date = new Date()): { weekday: Weekday; hour: number; minute: number; dateStr: string } {
   let parts: Intl.DateTimeFormatPart[]

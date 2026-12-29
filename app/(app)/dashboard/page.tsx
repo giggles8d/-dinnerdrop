@@ -32,7 +32,7 @@ import SavingsCard from '@/components/SavingsCard'
 import ShareWeekButton from '@/components/ShareWeekButton'
 import { pickWithOverlap, overlapWith, sharedSummary } from '@/lib/overlap'
 import { varietyLimits, varietyOk } from '@/lib/variety'
-import { repeatPlan, lastWeekPlan, mondayISO } from '@/lib/repeat-plan'
+import { repeatPlan, lastWeekPlan, mondayISO, planWeekISO } from '@/lib/repeat-plan'
 import { mergeSettings, tripsConfig } from '@/lib/settings'
 import { listRatio, storeFactor } from '@/lib/budget-math'
 import { isClassic, currentKey } from '@/lib/trips'
@@ -442,7 +442,7 @@ function DashboardContent() {
             signal: controller.signal,
             body: JSON.stringify({
               familySize: profile.family_size,
-              weekStart: mondayISO(),
+              weekStart: planWeekISO(),
               weeklyBudget: profile.weekly_budget,
               maxCookTime: profile.max_cook_time,
               cuisinePreference: profile.cuisine_preference,
@@ -512,7 +512,7 @@ function DashboardContent() {
   /** One tap: plan last week's dinners again for this week (asks first if this week already has a plan). */
   async function repeatLastWeek() {
     if (!prevWeek) return
-    if (currentWeekStart === mondayISO() && !confirmRepeat) { setConfirmRepeat(true); return }
+    if (currentWeekStart === planWeekISO() && !confirmRepeat) { setConfirmRepeat(true); return }
     setConfirmRepeat(false)
     setLoading(true)
     try {
@@ -526,7 +526,7 @@ function DashboardContent() {
       setHasGenerated(true)
       setIsPlanStale(false)
       setListSent(false)
-      setCurrentWeekStart(mondayISO())
+      setCurrentWeekStart(planWeekISO())
       setPlanCount((n) => n + 1)
       localStorage.setItem('current-meals', JSON.stringify(withImages))
     } finally {
@@ -588,9 +588,10 @@ function DashboardContent() {
       const user = session?.user ?? null
       if (!user) { router.push('/login'); return }
 
+      // Saturday or Sunday: the picks are for the coming week, not the one ending (Dec 27 2026, lib/repeat-plan).
       await supabase.from('meal_plans').insert({
         user_id: user.id,
-        week_start: tripKey ?? mondayISO(),
+        week_start: tripKey ?? planWeekISO(),
         meals: confirmed,
         grocery_list: {},
         total_estimated_cost: confirmedCost,
