@@ -1,0 +1,43 @@
+{
+ "hook": "ONE-POT DINNER",
+ "hook2": "Feeds four in 30 minutes",
+ "title": "Creamy Sausage Tortellini",
+ "slug": "instant-pot-creamy-sausage-tortellini-1rtf",
+ "ingredients": [
+  "Italian sausage + garlic",
+  "Dried cheese tortellini",
+  "Broth + diced tomatoes",
+  "Cream, spinach, parmesan"
+ ],
+ "steps": [
+  "Saute the sausage\nand garlic.\nDrain the fat",
+  "Broth, tortellini,\ntomatoes on top.\n3 min high pressure",
+  "Stir in cream,\nspinach + parmesan.\nRest 2 minutes"
+ ],
+ "out": "2026-12-29_RecipeShort_SausageTortellini.mp4",
+ "vo": [
+  "About sixteen dollars. Feeds four. Thirty minutes, one pot.",
+  "Tonight: creamy sausage tortellini in the Instant Pot.",
+  "You need Italian sausage, garlic, dried cheese tortellini, chicken broth, a can of diced tomatoes, Italian seasoning, heavy cream, baby spinach, and parmesan.",
+  "On saute, brown the sausage about five minutes until it's cooked through. Add the garlic for thirty seconds, then drain the extra fat.",
+  "Pour in the broth and scrape the bottom clean. Stir in the tortellini and seasoning, pour the tomatoes on top without stirring, and cook on high pressure for three minutes. Quick release.",
+  "Stir in the cream, spinach and parmesan, and let it sit two minutes to thicken. Picky eater? Give them tortellini with a little cheese, sauce on the side.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "e25ba781-2065-4342-b745-d089c1b34967",
+  "1b2606c8-d206-457b-8927-fb32f88e74e8",
+  "44da2469-c299-442a-bb6b-e66c151cca92",
+  "c18bfb41-a2be-467a-b3e1-b36ae441b19a",
+  "bc5435d6-b883-4023-a2e5-6132a28687a7",
+  "8e17e21b-3702-4b59-9287-009aa99ea614",
+  "174235_897795d7-542a-409c-b8dc-f801cacb4797",
+  "174236_4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

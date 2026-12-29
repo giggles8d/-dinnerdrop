@@ -1,0 +1,43 @@
+{
+ "hook": "$20 STEAK NIGHT",
+ "hook2": "Feeds four in 30 minutes",
+ "title": "Steak Tips + Herb Butter",
+ "slug": "grilled-steak-tips-with-herb-butter-and-roasted-potatoes-lo5m",
+ "ingredients": [
+  "Sirloin steak tips",
+  "Baby potatoes",
+  "Butter, garlic, rosemary",
+  "Olive oil, salt, pepper"
+ ],
+ "steps": [
+  "Halve potatoes.\nOil, salt, pepper.\nRoast 400\u00b0F, 20 min",
+  "Sear steak tips\n3-4 min per side\nto 145\u00b0F. Rest",
+  "Melt butter with\ngarlic + rosemary.\nDrizzle on top"
+ ],
+ "out": "2026-12-30_RecipeShort_SteakTips.mp4",
+ "vo": [
+  "About twenty dollars. Feeds four. Thirty minutes.",
+  "Today: steak tips with garlic herb butter and roasted potatoes.",
+  "You need sirloin steak tips, baby potatoes, butter, garlic, fresh rosemary, olive oil, salt, and pepper.",
+  "Halve the potatoes, toss them with olive oil, salt and pepper, and roast at four hundred degrees for twenty minutes, until golden.",
+  "Meanwhile, get a grill pan really hot and sear the steak tips three to four minutes per side, to one hundred forty five degrees. Let them rest three minutes.",
+  "Melt the butter with minced garlic and chopped rosemary, and drizzle it over the steak and potatoes. Picky eater? Plain steak and potatoes, no herb butter.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "88649d3e-9e70-4f4e-b084-995e20fc3798",
+  "02a97e30-264c-4324-9dd9-1b0e9282ffe1",
+  "30b675cf-7196-4ffb-80d4-7bef98ecb0c9",
+  "b266aea8-5732-41fa-b56a-bf4ea86bd177",
+  "3464bd16-0daa-4a5e-a9c3-913b4944c4c8",
+  "8d23102d-1e3d-4c94-be4f-a315a20cc80a",
+  "174235_897795d7-542a-409c-b8dc-f801cacb4797",
+  "174236_4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

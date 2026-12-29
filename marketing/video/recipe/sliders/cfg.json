@@ -1,0 +1,43 @@
+{
+ "hook": "PIZZA SLIDERS",
+ "hook2": "Feeds four in 30 minutes",
+ "title": "Pepperoni Pizza Sliders",
+ "slug": "pepperoni-pizza-slider-bake-l2bf",
+ "ingredients": [
+  "Hawaiian rolls",
+  "Pizza sauce + pepperoni",
+  "Mozzarella + parmesan",
+  "Butter, garlic, Italian herbs"
+ ],
+ "steps": [
+  "Halve the rolls.\nBottom half goes\nin a baking dish",
+  "Sauce, cheese,\npepperoni, cheese.\nTop half on",
+  "Garlic butter +\nparmesan. Bake\n15 covered, 5 open"
+ ],
+ "out": "2026-12-30_RecipeShort_PizzaSliders.mp4",
+ "vo": [
+  "About thirteen dollars. Feeds four. Thirty minutes.",
+  "Tonight: pepperoni pizza sliders, baked in one pan.",
+  "You need a pack of Hawaiian rolls, pizza sauce, sliced pepperoni, shredded mozzarella, parmesan, butter, garlic, Italian seasoning, and a bagged salad.",
+  "Heat the oven to three fifty. Slice the whole slab of rolls in half across, and set the bottom half in a baking dish.",
+  "Spread on the pizza sauce, then half the mozzarella, the pepperoni, and the rest of the cheese. Put the top half back on.",
+  "Brush with butter melted with garlic and Italian seasoning, sprinkle on parmesan, then bake covered fifteen minutes and uncovered five. Cut into sliders, salad on the side. Picky eater? A plain cheese roll, no pepperoni.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "7b1be42b-10ac-4951-923e-247c29c60128",
+  "9b155566-5f12-46e2-a338-3c3392de6506",
+  "07106945-c822-4c8d-9b63-e194a106ad45",
+  "88667235-591f-4d41-968c-99d368c0a94e",
+  "c7be5053-645f-4230-b747-2a30767f99c9",
+  "98365623-ec9e-4e92-abf9-d65e1ccf2e52",
+  "174235_897795d7-542a-409c-b8dc-f801cacb4797",
+  "174236_4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}
