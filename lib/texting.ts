@@ -950,6 +950,11 @@ export async function handleInbound(admin: SupabaseClient, from: string, body: s
   }
   if (u.answer) return { reply: u.answer, handled: true, member: m }
   if (u.clarify) return { reply: u.clarify, handled: true, member: m }
+  // A thank-you or goodbye with nothing to act on gets a warm line back, not the help menu and not a relay to the planner
+  // (Lorraine, Dec 30 2026: "It's just me but thank you have a nice holiday" got "Text MENU for this week's dinners…").
+  if (SIGN_OFF_RE.test(body) && !u.question) {
+    return { reply: `Anytime${hi ? `, ${hi}` : ''} 🙂 Text MENU or LIST whenever you need me.`, handled: true, member: m }
+  }
   // A real sentence we couldn't act on goes to the planner instead of a canned help line (Carson, Nov 3 2026: "I wanted to
   // cook chicken bacon and Brussels sprouts ... over whatever carb" got "Text MENU for this week's dinners…").
   if (body.trim().length >= 25 && owner) {
@@ -965,6 +970,9 @@ export async function handleInbound(admin: SupabaseClient, from: string, body: s
   if (u.question) return { reply: `I can help with dinners, the vote and the list — for anything else, text ${family} directly. ${helpFor(mode, family)}`, handled: true, member: m }
   return { reply: helpFor(mode, family), handled: true, member: m }
 }
+
+/** "thank you have a nice holiday", "thanks anyway", "ok bye", "merry christmas": a sign-off, once nothing else in it was actionable. */
+export const SIGN_OFF_RE = /\b(thank(s| you)|thx|ty|bye|goodbye|good ?night|take care|have a (nice|good|great|lovely|wonderful|blessed) (day|night|evening|week|weekend|holiday|one)|happy (holidays?|new year|thanksgiving|easter)|merry christmas|god bless)\b/i
 
 /** The help line that fits what we last asked. */
 function helpFor(mode: 'round' | 'again' | 'week', family: string): string {
