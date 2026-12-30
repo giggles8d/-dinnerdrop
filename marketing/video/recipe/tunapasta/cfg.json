@@ -1,0 +1,43 @@
+{
+ "hook": "PANTRY PASTA",
+ "hook2": "Feeds four in 25 minutes",
+ "title": "Mediterranean Tuna Pasta",
+ "slug": "mediterranean-tuna-pasta-eqnv",
+ "ingredients": [
+  "Spaghetti",
+  "Tuna in olive oil",
+  "Cherry tomatoes, olives, capers",
+  "Garlic, lemon, parsley"
+ ],
+ "steps": [
+  "Boil spaghetti,\nsave pasta water.\nWarm oil + garlic",
+  "Cherry tomatoes,\n4 minutes. Then\nolives + capers",
+  "Tuna, pasta, splash\nof pasta water.\nLemon + parsley"
+ ],
+ "out": "2026-12-31_RecipeShort_TunaPasta.mp4",
+ "vo": [
+  "About thirteen dollars. Feeds four. Twenty-five minutes.",
+  "Tonight: Mediterranean tuna pasta, straight from the pantry.",
+  "You need spaghetti, two cans of tuna in olive oil, cherry tomatoes, kalamata olives, capers, garlic, a lemon, and parsley.",
+  "Boil the spaghetti and save a cup of the pasta water. Warm olive oil and sliced garlic in a big skillet.",
+  "Add halved cherry tomatoes for four minutes, then stir in the olives and capers.",
+  "Toss in the tuna with its oil, the pasta, and a splash of pasta water. Finish with lemon and parsley. Picky eater? Plain spaghetti, with tuna and tomatoes on the side.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "a816a346-7c22-44b3-99ce-5b98fd87a5b9",
+  "756b8feb-e6e2-4892-9ce9-bc412fd3bfd1",
+  "e6a6dbdf-38bb-461d-a2f4-d1ce9147823c",
+  "77f50df8-2df7-40d3-a67b-21898959005c",
+  "66dfa600-3316-4640-9c53-5559cfe77e9e",
+  "7d7e764d-a945-4a27-ba1d-92972e64d5b4",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}

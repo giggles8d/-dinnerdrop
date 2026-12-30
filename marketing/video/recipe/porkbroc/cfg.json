@@ -1,0 +1,43 @@
+{
+ "hook": "PORK + BROCCOLI",
+ "hook2": "Feeds four in 30 minutes",
+ "title": "Pork + Broccoli Stir-Fry",
+ "slug": "stir-fried-pork-and-broccoli-with-rice-4ygt",
+ "ingredients": [
+  "Pork tenderloin",
+  "Broccoli + white rice",
+  "Soy sauce",
+  "Garlic + fresh ginger"
+ ],
+ "steps": [
+  "Start the rice.\nSlice the pork\nthin",
+  "Stir-fry hot with\ngarlic + ginger,\nabout 6 minutes",
+  "Broccoli + soy,\n5 more minutes.\nServe over rice"
+ ],
+ "out": "2026-12-30_RecipeShort_PorkBroccoli.mp4",
+ "vo": [
+  "About seventeen dollars. Feeds four. Thirty minutes.",
+  "Tonight: pork and broccoli stir-fry over rice.",
+  "You need a pork tenderloin, broccoli, white rice, low-sodium soy sauce, garlic, fresh ginger, and a little oil.",
+  "Start the rice first. Then slice the pork thin.",
+  "Stir-fry it over high heat with garlic and ginger, about six minutes, until it's cooked through.",
+  "Add the broccoli and soy sauce for five more minutes, then serve it over rice. Picky eater? Plain pork, plain broccoli, sauce on the side.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ],
+ "vo_jobs": [
+  "d71daa89-5d56-49e4-b3c3-b06fd43766a3",
+  "904c5d5e-611e-46d4-b83a-f6180360ff6a",
+  "4761c42b-7ffb-4ab8-8041-ab3419b65778",
+  "8d2109aa-0e4d-43c9-86da-a8cca53f0629",
+  "00dd0b6d-dff4-4d48-8ae7-935328dc7ed4",
+  "b71ea291-4319-4204-8cfc-56e339bff99a",
+  "897795d7-542a-409c-b8dc-f801cacb4797",
+  "4791aa05-f07e-4b28-a429-107ccaf9750b"
+ ]
+}
