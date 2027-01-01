@@ -1,0 +1,33 @@
+{
+ "hook": "30-MINUTE DINNER",
+ "hook2": "Feeds four for about $21",
+ "title": "Teriyaki Salmon Bowls",
+ "slug": "teriyaki-salmon-rice-bowls-srwd",
+ "ingredients": [
+  "Salmon + jasmine rice",
+  "Soy, honey, rice vinegar",
+  "Garlic + cornstarch",
+  "Cucumber, edamame, sesame"
+ ],
+ "steps": [
+  "Start the rice.\nWhisk a quick\nteriyaki sauce",
+  "Cube + sear salmon\n2 min a side.\nSauce in, simmer",
+  "Rice, salmon, cucumber,\nedamame, sesame.\nPicky? Sauce on side"
+ ],
+ "out": "2027-01-02_RecipeShort_TeriyakiSalmonBowls.mp4",
+ "vo": [
+  "Thirty minutes, about twenty-one dollars, and it feeds four.",
+  "Today: teriyaki salmon rice bowls.",
+  "You need salmon fillets, jasmine rice, soy sauce, honey, rice vinegar, garlic, cornstarch, a cucumber, frozen edamame, and sesame seeds.",
+  "Start the rice. Whisk soy sauce, honey, rice vinegar, garlic, cornstarch and a splash of water into a quick teriyaki sauce.",
+  "Cube the salmon and sear it in a hot skillet, two minutes a side. Pour in the sauce and simmer until it's glossy and the salmon flakes easily.",
+  "Build the bowls: rice, salmon, cucumber, edamame, extra sauce and sesame seeds. Picky eater? Plain rice, cucumber and edamame, sauce on the side. Dinner's done.",
+  "Want four more dinners like this? DinnerDrop plans your week, and the whole grocery list lands in your Instacart or Walmart cart in one tap. We don't deliver food. New families get fourteen days free, no card.",
+  "Follow for a new dinner every day."
+ ],
+ "speed": 1.12,
+ "end_lines": [
+  "14 days of Family free. No card.",
+  "We don't deliver food. We plan it."
+ ]
+}
