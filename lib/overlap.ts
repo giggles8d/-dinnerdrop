@@ -80,16 +80,20 @@ export function overlapWith(meal: Meal, chosen: Meal[]): string[] {
  * Greedy: start from the pool's order (the planner's ranking), then each step takes the dinner
  * that adds the most shared fresh items, with a penalty for repeating a protein.
  */
-export function pickWithOverlap(pool: Meal[], n: number, seed: Meal[] = [], ok?: (m: Meal, chosen: Meal[]) => boolean): Meal[] {
+export function pickWithOverlap(pool: Meal[], n: number, seed: Meal[] = [], ok?: (m: Meal, chosen: Meal[]) => boolean, strict = false): Meal[] {
   const picked: Meal[] = []
   const seedNames = new Set(seed.map((s) => s.name.toLowerCase()))
   const left = pool.filter((m) => !seedNames.has(m.name.toLowerCase()))
   while (picked.length < n && left.length) {
     const chosen = [...seed, ...picked]
     let best = -1, bestScore = -Infinity
-    // Variety rules (lib/variety) first; if nothing left passes them, take the best of what's left.
+    // Variety rules (lib/variety) first; if nothing left passes them, take the best of what's left — unless `strict`,
+    // which stops short instead (Jan 1 2027: a protein group's share of a vote was filled from a pool that had only taco
+    // dishes left, so a gluten-free family's 11-dinner ballot carried 4 taco dinners and the voted week 3; the caller
+    // fills the gap from every protein with the variety rules on).
     const allowed = ok ? left.map((m) => ok(m, chosen)) : left.map(() => true)
     const anyAllowed = allowed.some(Boolean)
+    if (strict && !anyAllowed) break
     left.forEach((m, i) => {
       if (anyAllowed && !allowed[i]) return
       const shared = chosen.length ? overlapWith(m, chosen).length : freshKeys(m).filter((k) => left.some((o) => o !== m && freshKeys(o).some((x) => sameIngredient(x, k)))).length

@@ -349,13 +349,19 @@ export async function POST(request: Request) {
         const fresh = affordable.filter((m) => !backNames.has(normalizeName(m.name)) && notSkipped(m))
         if (quota) {
           // Fill each protein group's count (bring-backs use up their group's slots), still favoring shared ingredients.
+          // A group whose pool has only rule-breaking dinners left (Jan 1 2027: a gluten-free family's turkey share was
+          // two taco dishes on top of two chicken tacos — 4 taco dinners on an 11-dinner ballot, 3 in the voted week)
+          // stops short; the top-up below fills the gap from every protein with the variety rules on.
           const left = { ...quota }
           for (const b of bringBack) { const g = proteinGroup(b.protein, b.name); if ((left[g] ?? 0) > 0) left[g]-- }
           const picked: Meal[] = []
           for (const g of MIX_GROUPS.map((x) => x.key)) {
             const n = left[g] ?? 0
-            if (n > 0) picked.push(...pickWithOverlap(fresh.filter((m) => proteinGroup(m.protein, m.name) === g), n, [...keepMeals, ...bringBack, ...picked], vOk))
+            if (n > 0) picked.push(...pickWithOverlap(fresh.filter((m) => proteinGroup(m.protein, m.name) === g), n, [...keepMeals, ...bringBack, ...picked], vOk, true))
           }
+          // Whatever the groups left open, from the whole pool, rules still on (never past the taco cap while anything else fits).
+          const open = libTarget - bringBack.length - picked.length
+          if (open > 0) picked.push(...pickVaried(fresh.filter((m) => !picked.includes(m)), open, [...keepMeals, ...bringBack, ...picked], lim))
           libraryMeals = [...bringBack, ...picked].slice(0, libTarget)
         } else {
           libraryMeals = [...bringBack, ...pickWithOverlap(fresh, libTarget - bringBack.length, [...keepMeals, ...bringBack], vOk)]

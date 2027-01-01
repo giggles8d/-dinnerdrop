@@ -84,9 +84,12 @@ export function pickVaried<T extends Lite>(pool: T[], n: number, seed: Lite[], l
     if (out.length >= n) break
     if (varietyOk(m, [...seed, ...out], lim)) out.push(m)
   }
-  for (const m of pool) {
+  // Relaxed fill: plain dinners before taco/Mexican-style ones, so a short pool never stacks a third taco night while
+  // anything else is left (Jan 1 2027: a gluten-free family's ballot carried 4 taco dinners; the voted week had 3).
+  const rest = pool.filter((m) => !out.includes(m) && !seed.some((s) => normalizeName(s.name) === normalizeName(m.name)))
+  for (const m of [...rest.filter((m) => !isMexicanStyle(m)), ...rest.filter(isMexicanStyle)]) {
     if (out.length >= n) break
-    if (!out.includes(m) && !seed.some((s) => normalizeName(s.name) === normalizeName(m.name))) out.push(m)
+    out.push(m)
   }
   return out
 }
